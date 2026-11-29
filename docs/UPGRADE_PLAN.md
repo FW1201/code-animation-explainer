@@ -1,6 +1,6 @@
 # edu-motion-studio v3 升級計劃（舊名 code-animation-explainer）
 
-> 狀態：**第一輪完成**（Phase 1–4、8，加上改名與 README）。第二輪：Phase 5–7＋9。
+> 狀態：**第一輪、第二輪完成**。未完成：Veo 素材層（等可用模型確認）、繪本彩色鉛筆變體。
 
 ## 0. 已確認的決策
 

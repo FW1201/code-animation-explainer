@@ -39,6 +39,8 @@ python scripts/setup_keys.py gemini
    | Gemini（Veo） | `generativelanguage.googleapis.com` | `x-goog-api-key` |
    | ElevenLabs | `api.elevenlabs.io` | `xi-api-key` |
 
+**Header 一定要填 `x-goog-api-key`，不要選 `Authorization`、不要加 `Bearer`**：Gemini API 不接受 `Authorization: Bearer <API key>`，會回 `CREDENTIALS_MISSING`。設定頁不能自訂 Header 時，改在 Environment variables 加 `GEMINI_API_KEY=…`（明文、同環境的 session 都讀得到），再開新 session。
+
 3. 存檔後回來說「好了」；Agent 跑 `python scripts/setup_keys.py --check gemini` 驗證（代理會在送出時填上 key，Agent 看不到值）。
 
 ## 常見錯誤（精靈與 `--check` 會自動翻譯）
@@ -46,6 +48,7 @@ python scripts/setup_keys.py gemini
 | 錯誤碼 | 意思 | 修法 |
 |---|---|---|
 | `API_KEY_SERVICE_BLOCKED` | key 有 API 限制、不允許 Gemini API（常見於在 Cloud Console 建的 key） | **在 AI Studio 重建一把 key**；或在 Cloud Console 憑證頁把 Generative Language API 加進允許清單 |
+| `CREDENTIALS_MISSING` | 請求沒帶到 key；雲端環境多半是 Header 設成 Authorization | Header 改成 `x-goog-api-key` |
 | `API_KEY_INVALID` | key 打錯、刪除 | 重新複製或重建 |
 | `SERVICE_DISABLED` | 專案沒啟用 Gemini API | AI Studio 建 key 會自動啟用 |
 | 看得到 key 但沒有 Veo 模型 | 專案沒開帳單 | AI Studio → Billing 開啟帳單 |

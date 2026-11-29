@@ -49,7 +49,7 @@ GEMINI_REASONS = {
                                '或到 Cloud Console → API 和服務 → 憑證 → 這把 key → API 限制，勾選 Generative Language API',
     'API_KEY_INVALID': 'key 打錯或已刪除：重新複製一次，或在 AI Studio 建新的',
     'SERVICE_DISABLED': '這個專案沒有啟用 Gemini API：在 AI Studio 建 key 會自動啟用，或到 Cloud Console 啟用 Generative Language API',
-    'CREDENTIALS_MISSING': '請求沒有帶到 key',
+    'CREDENTIALS_MISSING': '請求沒有帶到 key：雲端環境的 Network secret 要把 Header 設成 x-goog-api-key（不是 Authorization）；本機請跑 setup_keys.py gemini',
     'PERMISSION_DENIED': 'key 所屬專案沒有權限：確認專案沒被停用、帳單正常',
 }
 

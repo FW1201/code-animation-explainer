@@ -37,23 +37,26 @@
 | `whiteboard` | 白板講解 | 中性 | 自然科學、「X 怎麼運作」、數學應用題 | 照筆順寫出、筆帶著鏡頭、磁鐵 | roughness 0.8 | `previews/whiteboard.jpg` |
 <!-- catalog:end -->
 
+3D 風格（low-poly、cinematic-3d）用 `three-3d.md`；外部畫風配方與案例見 `style-recipes.md`。
+
 每張卡的**風格語法**（辨識特徵、不是什麼、原生招式、運鏡詞彙、媒材陷阱、變化空間）見 `style-system.md` §1.2；寫分鏡前先讀選定那張卡的這幾欄。
 
 ## 依科目與年級挑候選（方向板用）
 
 | 科目 \ 年級 | 國小 | 國中 | 高中以上／教師研習 |
 |---|---|---|---|
-| 國語文 | picture-book、chalkboard | chalkboard、ink-wash、magazine | ink-wash、magazine、vox-paper |
-| 古詩詞、成語、典故 | puppet-shadow、picture-book | ink-wash、puppet-shadow | ink-wash |
-| 華語文（TOCFL） | picture-book、sketch-board | chalkboard、whiteboard | data-journal（語料量化）、sketch-board |
-| 數學 | chalkboard、isotype | chalkboard、whiteboard、math-dark | math-dark、data-journal |
-| 自然科學 | picture-book、flat-geo | whiteboard、iso-infographic、flat-geo | iso-infographic、data-journal |
-| 社會（史地公） | puppet-shadow、isotype | iso-infographic、isotype、vox-paper | vox-paper、data-journal |
-| 科技（資訊、生科） | flat-geo、sketch-board | blueprint、sketch-board、living-screencast | living-screencast、neon-circuit |
-| 數位工具與 AI 研習 | — | living-screencast | living-screencast、sketch-board、neon-circuit |
+| 國語文 | picture-book、chalkboard、kinetic-type | chalkboard、ink-wash、magazine、kinetic-type | ink-wash、magazine、vox-paper、kinetic-type |
+| 古詩詞、成語、典故 | puppet-shadow、picture-book | ink-wash、puppet-shadow、lacquer-gold | ink-wash、lacquer-gold |
+| 華語文（TOCFL） | picture-book、sketch-board、pixel-8bit | chalkboard、whiteboard、kinetic-type | data-journal（語料量化）、sketch-board、kinetic-type |
+| 數學 | chalkboard、isotype、pixel-8bit | chalkboard、whiteboard、math-dark、data-physics | math-dark、data-journal、data-physics |
+| 自然科學 | picture-book、flat-geo、felt-craft、low-poly | whiteboard、iso-infographic、flat-geo、low-poly | iso-infographic、data-journal、cinematic-3d |
+| 社會（史地公） | puppet-shadow、isotype | iso-infographic、isotype、vox-paper、lacquer-gold、data-physics | vox-paper、data-journal、data-physics |
+| 科技（資訊、生科） | flat-geo、sketch-board、pixel-8bit | blueprint、sketch-board、living-screencast、retro-terminal | living-screencast、neon-circuit、retro-terminal、cinematic-3d |
+| 數位工具與 AI 研習 | — | living-screencast | living-screencast、product-ui、sketch-board、neon-circuit |
 | 研究方法與統計 | — | isotype | data-journal、math-dark |
+| 生活、健康、情緒教育 | felt-craft、picture-book | picture-book、flat-geo | — |
 
-挑三個時要**拉開溫度**：一個安靜、一個中性、一個大膽。三個都落在「米白底＋留白＋一個點綴色」是最常見的失敗。容易混淆的幾組（黑板／白板／手繪草圖、藍圖／等距、水墨／繪本）不要同時放進三張方向板，選它們之間差最多的那一個。
+挑三個時要**拉開溫度**：一個安靜、一個中性、一個大膽。三個都落在「米白底＋留白＋一個點綴色」是最常見的失敗。容易混淆的幾組（黑板／白板／手繪草圖、藍圖／等距、水墨／繪本／玄底泥金、低多邊形／電影感 3D、實機錄影／產品 UI、復古終端／Neon Circuit）不要同時放進三張方向板，選它們之間差最多的那一個。
 
 ## 方向板輪盤（邏輯 ①）
 

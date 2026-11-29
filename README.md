@@ -14,7 +14,13 @@
 - **Taste profile 三旋鈕**：畫面變化、運動強度、資訊密度（1–10），依年級給預設值；每幕畫面字數上限跟著密度走。
 - **交付承諾**：老師講解、資料敘事、操作示範、互動教材…在提案時鎖定，做不到要先問，不會默默降級成字卡＋配音。
 - **參考影片分析**：貼一支喜歡的影片（本地檔或網址），`ref_analyze.py` 抽出鏡頭切點、平均鏡頭長、節奏、每鏡頭動態類型、色盤、響度起伏、語速與關鍵幀總覽圖，變成方向板第四套邏輯「照這支做」：保留節奏與結構、換成你的主題與風格。
-- **自動測試與 CI**：16 張風格卡、lint、分鏡體檢、字幕同步、參考影片分析、逐格渲染都有測試。
+- **25 種風格卡**（新增 9 種）：像素 8-bit、動態排版、低多邊形、電影感 3D、復古終端、產品 UI、玄底泥金＋紋樣演進、資料實體化／物理沙盒、毛氈黏土。
+- **Three.js 決定性 3D**（`three-kit.js`）：可拆解模型、分階段組裝、X 光透視、環繞運鏡；同一時間點渲染兩次逐位元組相同。
+- **配樂節拍格線**：`bgm.py --beats`（另有 8-bit `--mode chip`），`BEAT(n)／SNAP(t)` 錨點，`build_captions --beats` 讓切點踩拍。
+- **Remotion 範本**：`style_to_remotion.py` 把同一張風格卡、分鏡、字幕轉成 Remotion props。
+- **API 設定精靈**：`setup_keys.py` 開網頁拿 key、在自己的終端機貼上、立刻驗證、錯誤翻成中文。
+- **風格配方庫**：12 類外部配方對應到風格卡，附教學精選案例。
+- **自動測試與 CI**：25 張風格卡、lint、分鏡體檢、字幕與節拍同步、參考影片分析、逐格渲染與 3D 決定性都有測試。
 
 **風格系統**。風格不再是一段形容詞，而是一張機器可讀的**風格卡**：
 - **參數層**：色彩、字型、版面、材質、動態、運鏡、聲音、素材、手寫感。`style_apply.py` 把它套成 `tokens.css／tokens.js`，每一幕只能用 token；`style_lint.py` 抓出寫死的色碼、字型、字級、easing。
@@ -22,7 +28,7 @@
 - **素材對齊**：照片、圖示、插畫透過 `assets.js` 自動依風格處理（水墨風照片轉水墨、藍圖風轉線稿、手寫風圖示重畫成手繪線），標籤、數字、引文、強調用同一組 class、外觀跟著風格切換。
 - **手寫感**：Rough.js（Excalidraw 背後的手繪引擎）包成 `sketch.js`，seed 固定、可逐筆畫出；老師在 Excalidraw 畫好的圖可以直接匯入做成動畫。
 
-內建 16 種教學風格：
+內建 25 種教學風格（★ 為 v3 新增）：
 
 | | | |
 |---|---|---|
@@ -31,11 +37,21 @@
 | 等距資訊圖 `iso-infographic` | 藍圖工程 `blueprint` | 剪紙皮影 `puppet-shadow` |
 | 水墨 `ink-wash` | 深底數學 `math-dark` | 繪本水彩 `picture-book` |
 | 雜誌撞色 `magazine` | 圖形統計 `isotype` | 實機錄影（重繪）`living-screencast` |
-| Neon Circuit `neon-circuit` | 自訂：複製一張卡改 | |
+| Neon Circuit `neon-circuit` | ★ 像素 8-bit `pixel-8bit` | ★ 動態排版 `kinetic-type` |
+| ★ 低多邊形 `low-poly` | ★ 電影感 3D `cinematic-3d` | ★ 復古終端 `retro-terminal` |
+| ★ 產品 UI `product-ui` | ★ 玄底泥金 `lacquer-gold` | ★ 資料實體化 `data-physics` |
+| ★ 毛氈黏土 `felt-craft` | 自訂：複製一張卡改 | |
 
 預覽（同一段內容套不同風格）在 [`skills/edu-motion-studio/assets/styles/previews/`](skills/edu-motion-studio/assets/styles/previews/)。
 
 ![Vox 紙張拼貼風格板](skills/edu-motion-studio/assets/styles/previews/vox-paper.jpg)
+
+v3 新範例（[`examples/`](examples/)）：
+- [`kinetic-type-synonyms`](examples/kinetic-type-synonyms/)：跟／對／給 近義介詞，9:16 動態排版。
+- [`lowpoly-water-cycle`](examples/lowpoly-water-cycle/)：低多邊形 3D 水循環（three-kit）。
+- [`pixel-quiz-interactive`](examples/pixel-quiz-interactive/)：像素風闖關測驗，同一頁可出影片也可讓學生點選。
+
+![v3 新風格卡](skills/edu-motion-studio/assets/styles/previews/pixel-8bit.jpg)
 
 它來自一支實際做完的影片《用程式碼拍動畫：Claude 做教學動畫的底層邏輯》（7 分 48 秒，Vox 解說風），完整腳本、分鏡與字幕放在 [`examples/`](examples/claude-opus-animation-explainer/)。
 
@@ -155,19 +171,16 @@ python3 -m pytest tests -v
 
 渲染測試另外需要 `npm ci --prefix skills/edu-motion-studio/scripts` 與 `npm ci --prefix examples/handdrawn-skill-demo`。GitHub Actions 在每個 PR 自動跑全部測試（`.github/workflows/ci.yml`）。
 
-## 路線圖（v3 第二輪）
+## 路線圖
 
-- 新風格卡 9 張（16 → 25）：像素 8-bit、動態排版（語文、字詞、近義詞）、低多邊形、電影感 3D、復古終端、產品 UI、玄底泥金＋紋樣演進、資料實體化／物理沙盒、毛氈黏土；繪本加彩色鉛筆變體。
-- Three.js 決定性 3D 路線與「可拆解互動模型」（心臟、引擎、地層…）。
-- 配樂節拍格線：`BEAT(n)` 錨點，切點踩在拍子上。
-- Remotion 範本，同一張風格卡兩個引擎都能用。
-- 新範例：跟／對／給 動態排版（9:16）、像素互動測驗、低多邊形水循環。
+- Google Veo 影片素材層（`veo_gen.py`：估價關卡、快取、提示詞與成本紀錄、經 `AS.*` 套風格濾鏡）：等確認可用模型後加入；目前已有唯讀掃描 `google_video_scan.py` 與金鑰精靈。
+- 繪本風格的彩色鉛筆變體。
 
 完整計劃見 [`docs/UPGRADE_PLAN.md`](docs/UPGRADE_PLAN.md)。
 
 ## 安全與授權原則
 
-- API key 只放 `.env`，不貼進對話、不進版控。
+- API key 用 `setup_keys.py` 存在 `~/.config/edu-motion-studio/.env` 或專案 `.env`（自動加進 `.gitignore`），不貼進對話、不進版控（`references/api-keys.md`）。
 - 網頁截圖僅作教學評論引用並標註來源；遇到機器人驗證不嘗試繞過。
 - 發布、上傳、建立外部資源前，Agent 會先摘要並等你確認。
 

@@ -1,6 +1,6 @@
 ---
 name: edu-motion-studio
-description: 引導使用者（特別是老師）用「程式碼」製作有配音字幕的教學／解說動畫影片或互動教材：腳本與分鏡 JSON → 分鏡體檢（反投影片評分）→ 三張方向板選風格（16 種教學風格卡寫成可檢查的 tokens，照片圖示自動對齊風格、手寫筆順標題；可貼參考影片「照這支做」）→ ElevenLabs 配音與中文讀音檢核（連聲調錯誤都抓得到）→ 字級對時字幕 → 混音、重疊檢查、渲染 MP4 與標註出處。使用者提到「用程式碼／Claude／AI 做教學影片或動畫」「解說動畫」「Vox 風」「程式動畫」「explainer animation」「畫面很像 PPT」「風格跑掉」「素材跟風格不搭」「手寫感」「Excalidraw」「配音太機械」「AI 配音唸錯字」「字幕對齊配音」「互動教材」「動態圖解」「資料動畫」「做得像這支影片」「參考這支 YouTube」，或想把文章、教材變成動畫影片時使用，即使沒有明說要用程式碼。舊名 code-animation-explainer。
+description: 引導使用者（特別是老師）用「程式碼」製作有配音字幕的教學／解說動畫影片或互動教材：腳本與分鏡 JSON → 分鏡體檢（反投影片評分）→ 三張方向板選風格（25 種教學風格卡寫成可檢查的 tokens，含像素、動態排版、3D 可拆解模型、玄底泥金，照片圖示自動對齊風格、手寫筆順標題；可貼參考影片「照這支做」）→ ElevenLabs 配音與中文讀音檢核（連聲調錯誤都抓得到）→ 字級對時字幕 → 混音、重疊檢查、渲染 MP4 與標註出處。使用者提到「用程式碼／Claude／AI 做教學影片或動畫」「解說動畫」「Vox 風」「程式動畫」「explainer animation」「畫面很像 PPT」「風格跑掉」「素材跟風格不搭」「手寫感」「Excalidraw」「配音太機械」「AI 配音唸錯字」「字幕對齊配音」「互動教材」「動態圖解」「資料動畫」「做得像這支影片」「參考這支 YouTube」「像素風」「動態排版」「3D 模型拆解」「低多邊形」「終端機風」「軟體操作介紹」「歷史紋樣」「資料彈珠」「毛氈黏土」「配樂踩拍」「Remotion」「設定 API key」，或想把文章、教材變成動畫影片時使用，即使沒有明說要用程式碼。舊名 code-animation-explainer。
 ---
 
 # 教學動態影像工作室（Edu Motion Studio）
@@ -84,7 +84,7 @@ description: 引導使用者（特別是老師）用「程式碼」製作有配�
 | 參考影片分析 | `reference-analysis.md` |
 | 分鏡卡、構圖、景別、教學能量骨架、轉場、閱讀時間 | `storyboard-craft.md` |
 | 方向板流程與四套邏輯 | `direction-boards.md` |
-| 16 種風格總覽、依科目年級挑候選、輪盤 | `style-library.md`（參數 `assets/styles/*.json`，預覽 `assets/styles/previews/`） |
+| 25 種風格總覽、依科目年級挑候選、輪盤；外部畫風配方 `style-recipes.md` | `style-library.md`（參數 `assets/styles/*.json`，預覽 `assets/styles/previews/`） |
 | 套 tokens、自訂風格、中文字型、反 AI 模板感 | `style-system.md` |
 | hero 貫穿、運動語法、運鏡預算、逐格渲染陷阱 | `motion-language.md` |
 | 元件庫、素材對齊、開放授權素材 | `visual-resources.md` |

@@ -1,5 +1,21 @@
 # Changelog
 
+## v3.0 第二輪（2026-11）
+
+新增
+- 9 張風格卡（共 25 張）：`pixel-8bit`、`kinetic-type`、`low-poly`、`cinematic-3d`、`retro-terminal`、`product-ui`、`lacquer-gold`、`data-physics`、`felt-craft`，各附預覽板與素材校樣；kit.css 新材質（pixelgrid、lowpoly、film、scanline、lacquer＋`.paper`、felt＋`.stitch`）與直式 `.stage.portrait`。
+- Three.js 決定性 3D：`three-kit.js`（`TK.stage／track／label`、explode、assemble、xray、orbit、dolly、sweep、reveal、voxels），`render_seek.mjs --gl`，`references/three-3d.md`；附 three.js r159（MIT）。
+- 配樂節拍格線：`bgm.py --beats`、`--mode chip`；`beat.js`（`BEAT／BAR／SNAP`）；`build_captions.py --beats`、`sync_check.py --beats`。
+- 輔助工具：`patterns.js`（六種朝代紋樣帶）、`physics.js`（預先模擬的決定性堆疊與碰撞事件）、`pixel.js`（320×180 像素畫布、精靈、點陣字）。
+- Remotion 範本 `templates/remotion/` 與 `style_to_remotion.py`。
+- `references/style-recipes.md`：外部畫風配方（CC BY 4.0）與教學精選案例。
+- API 金鑰：`setup_keys.py` 設定精靈、`keys.py`、`references/api-keys.md`；`google_video_scan.py` 唯讀掃描可用的 Veo／Gemini 影片模型。
+- 範例：`kinetic-type-synonyms`（9:16）、`lowpoly-water-cycle`（3D）、`pixel-quiz-interactive`（影片＋互動）。
+
+修正
+- kit.css 字幕條在直式畫面超出寬度。
+- `three-kit` 的 `TK.stage` 相機高度參數改名 `camHeight`（原本和畫布高度衝突）。
+
 ## v3.0 第一輪（2026-11）
 
 **改名**：`code-animation-explainer` → `edu-motion-studio`（skill 資料夾、`SKILL.md` 的 `name`、repo）。升級步驟見 README「從舊版升級」。
