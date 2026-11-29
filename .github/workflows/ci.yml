@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: System packages
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Python packages
+        run: python -m pip install --upgrade pip && python -m pip install pytest numpy
+
+      - name: Node packages (render_seek and example)
+        run: |
+          npm ci --prefix skills/code-animation-explainer/scripts
+          npm ci --prefix examples/handdrawn-skill-demo
+          npx --prefix skills/code-animation-explainer/scripts playwright install --with-deps chromium
+
+      - name: Tests
+        run: python -m pytest tests -v -rs

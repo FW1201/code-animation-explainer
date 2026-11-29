@@ -11,3 +11,5 @@ examples/*/variants/*.jpg
 examples/*/vo/raw/
 examples/*/vo/*.wav
 .venv/
+.pytest_cache/
+ref/

@@ -1,0 +1,10 @@
+{
+  "style": "vox-paper",
+  "hero_elements": [],
+  "scenes": [
+    {"id": "a", "shot": "全景", "camera": "靜止", "visual_intent": "精彩震撼的畫面", "composition": "標題上方，三點條列", "transition_out": "淡出", "on_screen": [{"text": "第一點：這是一段很長很長很長的說明文字，學生要一直讀", "kind": "card"}]},
+    {"id": "b", "shot": "全景", "camera": "靜止", "composition": "標題上方，三點條列", "transition_out": "淡出", "on_screen": [{"text": "第二點：這也是一段很長很長很長的說明文字，學生要一直讀", "kind": "card"}]},
+    {"id": "c", "shot": "全景", "camera": "", "composition": "標題上方，三點條列", "transition_out": "淡出", "visual_intent": "酷炫的科技感動態效果", "on_screen": [{"text": "第三點：還是一段很長很長很長的說明文字，學生要一直讀", "kind": "card"}]},
+    {"id": "d", "shot": "全景", "camera": "靜止", "composition": "標題上方，三點條列", "transition_out": "淡出", "on_screen": [{"text": "結論", "kind": "title"}]}
+  ]
+}

@@ -1,0 +1,169 @@
+import glob
+import json
+import os
+import shutil
+import subprocess
+import wave
+
+import pytest
+
+from conftest import EXAMPLE, FIXTURES, SCRIPTS, SKILL, STYLES
+
+STYLE_IDS = sorted(os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(STYLES, '*.json')))
+TEMPLATE = os.path.join(SKILL, 'assets', 'storyboard.template.json')
+has_ffmpeg = shutil.which('ffmpeg') and shutil.which('ffprobe')
+
+
+# ---------- 風格系統 ----------
+
+def test_style_list(run):
+    r = run('style_apply.py', '--list')
+    assert r.returncode == 0
+    for sid in STYLE_IDS:
+        assert sid in r.stdout
+
+
+@pytest.mark.parametrize('sid', STYLE_IDS)
+def test_style_apply_every_card(run, tmp_path, sid):
+    r = run('style_apply.py', sid, '--out', tmp_path)
+    assert r.returncode == 0, r.stderr
+    for f in ('tokens.css', 'tokens.js', 'tokens.json', 'kit.css', 'board.html', 'sketch.js', 'assets.js'):
+        assert (tmp_path / f).exists(), f
+    json.loads((tmp_path / 'tokens.json').read_text(encoding='utf-8'))
+
+
+def test_style_lint_example_clean(run):
+    r = run('style_lint.py', os.path.join(EXAMPLE, 'style', 'tokens.json'), os.path.join(EXAMPLE, 'compositions'))
+    assert r.returncode == 0, r.stdout
+
+
+def test_style_lint_catches_hardcoded(run, tmp_path):
+    bad = tmp_path / 'bad.html'
+    bad.write_text('<div style="color:#123456;font-family:Arial">x</div><script>Math.random()</script>', encoding='utf-8')
+    r = run('style_lint.py', os.path.join(EXAMPLE, 'style', 'tokens.json'), bad)
+    assert r.returncode == 1
+
+
+# ---------- 分鏡體檢 ----------
+
+def test_slideshow_risk_template_passes(run):
+    r = run('slideshow_risk.py', TEMPLATE, '--json')
+    assert r.returncode == 0, r.stdout
+    assert json.loads(r.stdout)['verdict'] in ('strong', 'acceptable')
+
+
+def test_slideshow_risk_flags_slides(run):
+    r = run('slideshow_risk.py', os.path.join(FIXTURES, 'storyboard-slideshow.json'), '--json')
+    res = json.loads(r.stdout)
+    assert r.returncode == 1
+    assert res['verdict'] in ('revise', 'fail')
+    assert res['dimensions']['typography_overreliance']['score'] >= 2.5
+
+
+def test_variation_check_template_passes(run):
+    r = run('variation_check.py', TEMPLATE)
+    assert r.returncode == 0, r.stdout
+
+
+def test_variation_check_flags_slides(run):
+    r = run('variation_check.py', os.path.join(FIXTURES, 'storyboard-slideshow.json'), '--json')
+    res = json.loads(r.stdout)
+    assert r.returncode == 1
+    text = '\n'.join(res['violations'])
+    for needle in ('景別', '靜態', 'native_move', '空話', '轉場', 'hero_elements', 'delivery_promise'):
+        assert needle in text, needle
+
+
+def test_sb_fields_shot_parsing():
+    import sb_fields as F
+    assert F.shot_size({'shot': '全景 1.04x→1x'}) == 'FS'
+    assert F.shot_size({'shot': '大特寫'}) == 'ECU'
+    assert F.shot_size({'shot': 'MS push'}) == 'MS'
+    assert F.shot_size({}) == 'unspecified'
+    assert F.camera_moves({'camera': '定場微推'}) is True
+    assert F.camera_moves({'camera': '靜止'}) is False
+
+
+# ---------- 字幕與同步 ----------
+
+def test_captions_read_sync(run, tmp_path):
+    vo = tmp_path / 'vo'
+    vo.mkdir()
+    for f in glob.glob(os.path.join(EXAMPLE, 'vo', '*.align.json')):
+        shutil.copy(f, vo)
+        w = wave.open(str(vo / (os.path.basename(f).split('.')[0] + '.wav')), 'wb')
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(8000); w.writeframes(b'\0\0' * 800); w.close()
+    sb = os.path.join(EXAMPLE, 'storyboard.json')
+    cap = tmp_path / 'cap'
+    r = run('build_captions.py', sb, '--vo', vo, '--out', cap)
+    assert r.returncode == 0, r.stderr
+    assert (cap / 'captions.srt').read_text(encoding='utf-8').startswith('1\n')
+    r = run('read_check.py', cap / 'cues.json', '--storyboard', sb, '--timeline', cap / 'timeline.json')
+    assert r.returncode == 0, r.stdout
+    r = run('sync_check.py', sb, '--html', os.path.join(EXAMPLE, 'compositions'), '--cues', cap / 'cues.json', '--vo', vo)
+    assert r.returncode == 0, r.stdout
+
+
+# ---------- 素材與配樂 ----------
+
+def test_excalidraw_prep(run, tmp_path):
+    r = run('excalidraw_prep.py', os.path.join(EXAMPLE, 'photosynthesis.excalidraw'), '--out', tmp_path)
+    assert r.returncode == 0, r.stderr
+    steps = json.loads((tmp_path / 'photosynthesis.steps.json').read_text(encoding='utf-8'))
+    assert steps
+
+
+@pytest.mark.parametrize('mode,channels', [('general', 2), ('qin', 1)])
+def test_bgm_modes(run, tmp_path, mode, channels):
+    pytest.importorskip('numpy')
+    out = tmp_path / f'{mode}.wav'
+    r = run('bgm.py', 6, out, '--mode', mode)
+    assert r.returncode == 0, r.stderr
+    w = wave.open(str(out))
+    assert w.getnchannels() == channels and abs(w.getnframes() / w.getframerate() - 6) < 0.01
+
+
+def test_doctor_json(run):
+    r = run('doctor.py', '--json')
+    groups = {c['group'] for c in json.loads(r.stdout)['checks']}
+    assert {'基本出片', '參考影片'} <= groups
+
+
+# ---------- 參考影片分析 ----------
+
+@pytest.mark.skipif(not has_ffmpeg, reason='需要 ffmpeg')
+def test_ref_analyze(run, tmp_path):
+    vid = tmp_path / 'ref clip.mp4'
+    subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=red:s=320x180:d=3', '-f', 'lavfi',
+                    '-i', 'color=c=blue:s=320x180:d=4', '-f', 'lavfi', '-i', 'testsrc2=s=320x180:d=3', '-f', 'lavfi',
+                    '-i', 'sine=f=440:d=10', '-filter_complex', '[0][1][2]concat=n=3:v=1:a=0[v]', '-map', '[v]',
+                    '-map', '3', '-shortest', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', str(vid)], check=True)
+    srt = tmp_path / 'ref.srt'
+    srt.write_text('1\n00:00:00,500 --> 00:00:03,000\n今天我們來看三個介詞\n', encoding='utf-8')
+    out = tmp_path / 'out'
+    r = run('ref_analyze.py', vid, '--out', out, '--transcript', srt)
+    assert r.returncode == 0, r.stderr
+    res = json.loads((out / 'reference-analysis.json').read_text(encoding='utf-8'))
+    assert res['cuts'] == pytest.approx([3.0, 7.0], abs=0.15)
+    assert res['shots_stats']['count'] == 3
+    assert res['speech_rate']['unit'] == '字／秒'
+    assert (out / 'contact.jpg').exists() and (out / 'reference-analysis.md').exists()
+    assert len(list((out / 'frames').glob('*.jpg'))) == len(res['keyframes'])
+
+
+# ---------- 逐格渲染 ----------
+
+def _playwright_ready():
+    if not shutil.which('node'):
+        return False
+    r = subprocess.run(['node', '-e', "require('playwright')"], capture_output=True, cwd=SCRIPTS)
+    return r.returncode == 0 and os.path.isdir(os.path.join(EXAMPLE, 'node_modules', 'gsap'))
+
+
+@pytest.mark.skipif(not _playwright_ready(), reason='需要 node、playwright 與範例的 npm ci')
+def test_render_seek_smoke(run, tmp_path):
+    r = run('render_seek.mjs', os.path.join(EXAMPLE, 'compositions', 'demo.html'), str(tmp_path) + '/', '--at', '2,30',
+            '--overlap', runner=['node'])
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert '重疊問題 0 個' in r.stdout
+    assert len(list(tmp_path.glob('*.png'))) == 2
