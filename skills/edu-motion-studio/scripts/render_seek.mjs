@@ -11,6 +11,7 @@
 //   node render_seek.mjs compositions/demo.html out/stills/ --at 3,12.5,40      # 只截指定時間點（檢查用），輸出 PNG
 //   node render_seek.mjs compositions/demo.html out/stills/ --at 3,12.5 --overlap   # 截圖＋檢查重疊（文字疊文字、物件壓字、線條穿字、字出畫面）
 //   node render_seek.mjs compositions/demo.html - --scan 0.25                   # 不截圖，整支片每 0.25 秒檢查一次重疊
+//   node render_seek.mjs page.html out.mp4 --gl                              # 3D（three-kit）：開 WebGL（SwiftShader），headless 也能畫
 //   刻意的重疊（便利貼貼在視窗上、標籤疊在圖上）在元素上加 data-overlap-ok 就不報；
 //   刻意蓋住整個畫面的圖層（片尾卡、全螢幕插入畫面）加 data-cover：它底下被蓋住的字不報，它自己裡面的東西照樣檢查
 // 需求：ffmpeg、playwright（npm i playwright；雲端環境可設 PLAYWRIGHT_PATH 指向已安裝的模組）
@@ -33,7 +34,9 @@ const opt = (k, d) => { const i = args.indexOf('--' + k); return i > 0 ? args[i 
 const fps = +opt('fps', 30), [W, H] = opt('size', '1920x1080').split('x').map(Number);
 const at = opt('at'), scan = opt('scan'), overlap = args.includes('--overlap') || !!scan;
 
-const browser = await pw.chromium.launch({ args: ['--hide-scrollbars', '--force-color-profile=srgb'] });
+const gl = args.includes('--gl');
+const browser = await pw.chromium.launch({ args: ['--hide-scrollbars', '--force-color-profile=srgb',
+  ...(gl ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl'] : [])] });
 const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
 page.on('pageerror', e => console.error('頁面錯誤：', e.message));
 await page.goto('file://' + path.resolve(page_));

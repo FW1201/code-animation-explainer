@@ -14,6 +14,7 @@
   tokens.json  解析後的風格卡（style_lint.py 用它檢查場景有沒有偏離風格）
   kit.css      視覺元件庫（材質、卡片、截圖卡、螢光筆、手繪線、字幕條…）
   assets.js    素材對齊：AS.photo（照片濾鏡＋外框）、AS.icon（圖示線寬顏色、手寫重畫）、AS.recolor（插畫換風格色）
+  three-kit.js＋three.min.js  3D 風格（engine: three，或加 --three）：TK.stage／TK.orbit／TK.explode／TK.xray…，逐格決定性
   sketch.js＋rough.js  手寫感圖層：SK.rect／SK.arrow／SK.text…（參數讀風格卡 sketch 欄，seed 固定），SK.excalidraw 匯入 Excalidraw 圖
   board.html   1920×1080 風格板：範例畫面＋色票（含對比度）＋字級＋動態參數。截圖後就是方向板
 sample.json 欄位：kicker, title（[[ ]] 標螢光筆重點、| 手動分行）, body, stat, unit, stat_label, nodes[2], relation, caption, breath。
@@ -579,6 +580,7 @@ def main():
     ap.add_argument('--sample'); ap.add_argument('--colors-from'); ap.add_argument('--type-from')
     ap.add_argument('--set', action='append', default=[], metavar='路徑=值')
     ap.add_argument('--list', action='store_true')
+    ap.add_argument('--three', action='store_true', help='附上 three.min.js 與 three-kit.js（3D 風格卡會自動附上）')
     ap.add_argument('--local-fonts', action='store_true', help='不寫 Google Fonts @import；改用 font_subset.py 產生的本機字型（正式渲染用）')
     a = ap.parse_args()
     if a.list or not a.style:
@@ -613,7 +615,12 @@ def main():
     shutil.copy(os.path.join(STYLES, 'assets.js'), os.path.join(a.out, 'assets.js'))
     shutil.copy(os.path.join(STYLES, 'sample-photo.jpg'), os.path.join(a.out, 'sample-photo.jpg'))
     open(os.path.join(a.out, 'board.html'), 'w', encoding='utf-8').write(board_html(s, smp))
-    print(f'已套用「{s["name"]}」→ {a.out}/（tokens.css、tokens.js、tokens.json、kit.css、sketch.js、rough.js、assets.js、board.html）')
+    extra = ''
+    if s.get('engine') == 'three' or a.three:  # 3D 風格：附上 three.js 與 three-kit.js
+        shutil.copy(os.path.join(STYLES, '..', 'vendor', 'three.min.js'), os.path.join(a.out, 'three.min.js'))
+        shutil.copy(os.path.join(STYLES, 'three-kit.js'), os.path.join(a.out, 'three-kit.js'))
+        extra = '、three.min.js、three-kit.js（渲染加 --gl）'
+    print(f'已套用「{s["name"]}」→ {a.out}/（tokens.css、tokens.js、tokens.json、kit.css、sketch.js、rough.js、assets.js、board.html{extra}）')
     for fg, bg, r, need in contrast_report(s):
         if r < need:
             print(f'  ⚠ 對比度不足：{fg} 在 {bg} 上只有 {r:.1f}:1（需要 {need}:1）→ 這個顏色只能用在大字或圖形，或調整色值')

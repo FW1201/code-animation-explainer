@@ -167,3 +167,20 @@ def test_render_seek_smoke(run, tmp_path):
     assert r.returncode == 0, r.stdout + r.stderr
     assert '重疊問題 0 個' in r.stdout
     assert len(list(tmp_path.glob('*.png'))) == 2
+
+
+@pytest.mark.skipif(not _playwright_ready(), reason='需要 node 與 playwright')
+def test_three_kit_deterministic(run, tmp_path):
+    r = run('style_apply.py', 'low-poly', '--out', tmp_path / 'style')
+    assert r.returncode == 0 and (tmp_path / 'style' / 'three-kit.js').exists()
+    shutil.copy(os.path.join(FIXTURES, 'three-smoke.html'), tmp_path / 'page.html')
+    shots = []
+    for i in (1, 2):
+        out = tmp_path / f'run{i}'
+        r = run('render_seek.mjs', tmp_path / 'page.html', str(out) + '/', '--at', '0.5,2.5', '--gl', '--size', '1280x720', runner=['node'])
+        assert r.returncode == 0, r.stdout + r.stderr
+        shots.append(sorted(out.glob('*.png')))
+    assert len(shots[0]) == 2
+    for a, b in zip(*shots):
+        assert a.read_bytes() == b.read_bytes(), a.name   # 同一時間點兩次渲染逐位元組相同
+        assert a.stat().st_size > 20000                    # 不是空白畫面

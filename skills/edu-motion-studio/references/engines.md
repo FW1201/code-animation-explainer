@@ -9,7 +9,7 @@
 | **Manim** | Python，數學物件動畫 | 公式推導、幾何、圖形 | Python、LaTeX（選用） |
 | **D3.js** | 資料綁定＋transition 在狀態間插值 | 資料敘事、圖表轉換 | 瀏覽器；影片化時由時間軸驅動 transition 進度 |
 | **p5.js／Canvas** | `setup()`＋逐幀 `draw()` | 粒子、生成藝術、簡易物理 | 瀏覽器；影片化需固定種子與步長，改成依 t 計算 |
-| **Three.js** | 場景、相機、AnimationMixer | 3D 空間、分子、天文 | 瀏覽器（WebGL）；時間由時間軸提供 |
+| **Three.js（three-kit）** | `TK.stage`＋`K.track(t0,t1,apply)`，招式 `TK.explode／xray／orbit…` | 3D 空間、可拆解模型、天文、地科（low-poly、cinematic-3d 風格） | 瀏覽器（WebGL）；`render_seek.mjs --gl`；見 `three-3d.md` |
 | **Lottie** | 播放 AE 匯出的 JSON 向量動畫 | 現成角色、圖示動畫 | lottie-web；以 `goToAndStop(frame)` 對時 |
 | **單一 HTML＋GSAP** | 一個檔案、主時間軸 paused，頁面提供 `__seek`／`__duration`／`__ready` | 單一連續畫布（鏡頭在大畫布上移動）、不想裝 HyperFrames | 瀏覽器；用 `scripts/render_seek.mjs` 逐格渲染成 MP4 |
 

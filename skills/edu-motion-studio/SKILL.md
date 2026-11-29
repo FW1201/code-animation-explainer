@@ -22,6 +22,7 @@ description: 引導使用者（特別是老師）用「程式碼」製作有配�
 | 歷史、典故、民俗 | 候選含 puppet-shadow（`references/puppet-style.md`） |
 | 素材跟風格不搭 | `references/visual-resources.md` §2；`scripts/style_proof.py` |
 | 要手寫感、Excalidraw | `references/sketch-layer.md` |
+| 要 3D、可拆解模型 | `references/three-3d.md`（low-poly、cinematic-3d） |
 | 風格不明顯、很像 PPT | 先跑 `slideshow_risk.py`＋`variation_check.py`；再做 `style-system.md` §2 與 `motion-language.md` §1 |
 | 幫我看看／評分 | `references/critique-guide.md` |
 | 「直接產出」 | 自主模式：不逐步詢問、方向板自己選，但 gate 檔照寫、體檢照跑，最後一次回報選擇與理由 |
@@ -90,6 +91,7 @@ description: 引導使用者（特別是老師）用「程式碼」製作有配�
 | 手寫感圖層、Excalidraw | `sketch-layer.md` |
 | 動畫流派與互動教材 | `animation-styles.md` |
 | 引擎選擇（HTML＋GSAP、HyperFrames、Remotion、Manim） | `engines.md` |
+| 3D 模型、可拆解、X 光透視（three-kit） | `three-3d.md` |
 | 8 參數提示詞 | `prompt-framework.md`、`assets/prompt-template.md` |
 | 配音、讀音檢核與校正 | `voice-tts.md` |
 | 字幕與音畫同步 | `captions-sync.md` |

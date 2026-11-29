@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="style/tokens.css"><link rel="stylesheet" href="style/kit.css">
+<style>html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:var(--bg)}#gl{position:absolute;inset:0}
+.lbl{position:absolute;left:0;top:0;font:600 28px var(--font-body);color:var(--ink)}</style></head>
+<body><div id="gl"></div><div class="lbl el-label" id="lbl">地殼</div>
+<script src="style/tokens.js"></script><script src="style/three.min.js"></script><script src="style/three-kit.js"></script>
+<script>
+const T = TK.THREE, K = TK.stage('#gl', { width: 1280, height: 720, distance: 7 });
+const layers = ['accent-2', 'accent', 'primary'].map((tok, i) =>
+  K.add(TK.lowpoly(new T.SphereGeometry(1.6 - i * 0.45, 12, 8), { seed: 7 + i, jitter: 0.08 }), TK.mat(tok), [0, 0, 0]));
+K.track(0, 1, p => layers.forEach(m => m.scale.setScalar(0.2 + 0.8 * p)), 'back.out');
+K.track(0, 4, TK.orbit(K.camera, { radius: 7, from: -30, to: 50, height: 1.5 }), 'sine.inOut');
+K.track(1.5, 3.5, TK.explode(layers, { dirs: [[1, 0, 0], [0, 1, 0], [-1, 0, 0]], dist: 1.6 }), 'power3.out');
+K.label('#lbl', layers[0], [0, 1.8, 0]);
+window.__duration = 4; window.__seek = t => { K.seek(t); }; window.__ready = true;
+</script></body></html>

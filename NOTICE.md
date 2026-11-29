@@ -25,6 +25,7 @@ v2 以前（commit `b6c1241` 之前）的版本以 MIT 發布，已取得那些�
 | 項目 | 授權 | 位置 |
 |---|---|---|
 | [Rough.js](https://github.com/rough-stuff/rough) © Preet Shihn | MIT | `assets/vendor/rough.js`、`rough.LICENSE` |
+| [three.js](https://github.com/mrdoob/three.js) r159 © three.js authors | MIT | `assets/vendor/three.min.js`、`three.LICENSE` |
 | [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data)（Make Me a Hanzi，字形 AR PL KaitiM） | Arphic Public License | `vendor/hanzi/ARPHICPL.TXT` |
 | [huashu-design](https://github.com/alchaincyf/huashu-design) © alchaincyf | MIT | 風格構築方法（改寫） |
 | [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) © LemoLab | MIT | 風格語法層、四種風格（改寫） |
