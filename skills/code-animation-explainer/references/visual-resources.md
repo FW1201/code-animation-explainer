@@ -120,7 +120,7 @@ SK.hide("#s2-ic-sun-r"); SK.draw(tl, "#s2-ic-sun-r", AT("陽光"));  // 手寫�
 | 照片 | Unsplash、Pexels | 各自授權（可商用、免標註但建議標） | vox-paper、magazine |
 | 開放資料 | 政府資料開放平臺（data.gov.tw）、教育部統計處 | 政府資料開放授權 | data-journal、isotype |
 | 字型 | Google Fonts（見 `style-system.md` §4） | OFL | 全部 |
-| 配樂 | `scripts/bgm.py`、`scripts/bgm_qin.py` 程式合成 | 無授權問題 | 全部 |
+| 配樂 | `scripts/bgm.py`（`--mode general｜qin`）程式合成 | 無授權問題 | 全部 |
 
 **取圖的誠實測試**：「拿掉這張圖，資訊有沒有少？」沒少就是裝飾，不要放。內容必需的圖（講鳥就要有鳥、講器物就要有器物）一定要用真圖，不要用色塊或自己畫的 SVG 代替；真的取不到就放誠實的佔位並告訴使用者「這張圖待補」。
 

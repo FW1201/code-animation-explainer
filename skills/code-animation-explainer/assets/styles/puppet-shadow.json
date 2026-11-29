@@ -139,7 +139,7 @@
     "world": "木框下緣的戲台字幕（幕布色字、深木色底）"
   },
   "sound": {
-    "bgm": "scripts/bgm_qin.py 五聲音階琴音",
+    "bgm": "scripts/bgm.py --mode qin 五聲音階琴音",
     "sfx_density": "0–2 個／10 秒",
     "sfx": [
       "鑼一聲（開場、轉折）",

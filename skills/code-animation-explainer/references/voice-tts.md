@@ -110,4 +110,4 @@ python scripts/pron_check.py vo/s0.mp3 "請 AI 做一支手繪風的教學動畫
 語速因聲音差很多，腳本長度要依選定聲音校正。內建聲音多為英文母語，唸中文可能帶口音；先試聽，或到 Voice Library 篩選中文母語聲音。
 
 ## 舊工具
-`scripts/verify_vo.py`（兩個 Whisper 模型、無聲調拼音比對）能抓到整個字唸錯（澱→沼、鋁→雲），但**抓不到聲調錯誤**，也需要另外安裝 whisper.cpp。新專案改用 `pron_check.py`；`--t2s`（送簡體字形）只在使用 multilingual_v2 遇到罕用繁體字時才考慮。
+舊版的 Whisper 讀音檢核 `verify_vo.py` 抓不到聲調錯誤，v3 已移除，一律用 `pron_check.py`。`--t2s`（送簡體字形）只在使用 multilingual_v2 遇到罕用繁體字時才考慮。

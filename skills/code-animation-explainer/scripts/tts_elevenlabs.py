@@ -5,7 +5,7 @@
   python tts_elevenlabs.py storyboard.json --voice <VOICE_ID> --out vo/ [scene-01 ...]
   選項：
     --model eleven_v3        --lang zh（中文預設 eleven_v3，送繁體原文）
-    --takes 0.5 1.0          每幕用這些 stability 各生成一版，跑讀音檢核（pron_check.py；沒裝才退回 verify_vo），保留讀錯最少的一版。
+    --takes 0.5 1.0          每幕用這些 stability 各生成一版，跑讀音檢核（pron_check.py，需要 sherpa-onnx），保留讀錯最少的一版。
     --t2s                    送簡體字形（字數不變，時間戳逐字對回繁體）。只在用 multilingual_v2 遇到罕用繁體字（澱、鋁…）時才考慮；
                              eleven_v3 送繁體原文讀音較準，不建議開。
     --sample "一段文字"       只生成試聽檔 vo/sample-<voice>.mp3；--voice 可給多個 id 一次比較多個聲音，
@@ -72,15 +72,13 @@ def make_take(key, a, text, stability, path, voice=None, caption=None):
 
 
 def take_judge():
-    """多版本擇優用的讀音檢核：優先 pron_check（看得出聲調），沒裝才退回 verify_vo（Whisper，只看得出整字唸錯）"""
+    """多版本擇優用的讀音檢核：pron_check（離線 CTC，看得出聲調）"""
     try:
         import pron_check as pc
-        recs = pc.recognizers()
-        return lambda p, t: [f"{x['char']}→{'/'.join(x['heard'].values())}" for x in pc.check(p, t, recs)['rows'] if x['level'] == 'wrong']
     except ImportError:
-        from verify_vo import check
-        print('  （沒有 sherpa-onnx，改用 verify_vo；它抓不到聲調錯誤）')
-        return lambda p, t: [f'{f[0]}→{f[1]}' for f in check(p, t)[0] if f[3] == 'misread']
+        sys.exit('--takes 需要讀音檢核：python3 -m pip install sherpa-onnx pypinyin numpy（或先拿掉 --takes）')
+    recs = pc.recognizers()
+    return lambda p, t: [f"{x['char']}→{'/'.join(x['heard'].values())}" for x in pc.check(p, t, recs)['rows'] if x['level'] == 'wrong']
 
 
 def main():

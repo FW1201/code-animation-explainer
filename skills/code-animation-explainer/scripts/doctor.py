@@ -10,7 +10,10 @@
   基本出片     python3、ffmpeg／ffprobe、Node.js 22+、playwright＋chromium（render_seek.mjs、style_catalog.py --render）
   配音與讀音   numpy、pypinyin、sherpa-onnx（pron_check.py、align_audio.py --asr、bgm.py）
   素材與截圖   puppeteer-core（shoot.mjs）、npm（hanzi_prep.py 下載筆順資料）
-  舊工具       opencc、whisper-cli（verify_vo.py、tts_elevenlabs.py --t2s），新專案不需要
+  參考影片     yt-dlp（貼網址才需要）、scenedetect＋opencv（切點更準、動態分類；沒有就用 ffmpeg）、
+               youtube-transcript-api（抓 YouTube 字幕）——ref_analyze.py
+  分鏡體檢     只要 Python（slideshow_risk.py、variation_check.py）
+  選用         opencc（tts_elevenlabs.py --t2s）
 """
 import argparse, importlib.util, json, os, platform, re, shutil, subprocess, sys
 
@@ -91,8 +94,10 @@ def checks():
     add('配音與讀音', 'sherpa-onnx', has_py('sherpa_onnx'), False, how('pip', 'sherpa-onnx'), '讀音檢核、逐字對時（第一次執行自動下載約 400 MB 模型）')
     add('素材與截圖', 'npm', shutil.which('npm'), False, how('node'), 'hanzi_prep.py 下載筆順資料')
     add('素材與截圖', 'puppeteer-core', node_module('puppeteer-core'), False, how('puppeteer-core'), '批次截網頁 shoot.mjs')
-    add('舊工具（可略）', 'opencc', has_py('opencc'), False, how('pip', 'opencc-python-reimplemented'), 'verify_vo.py、--t2s')
-    add('舊工具（可略）', 'whisper-cli', shutil.which(os.environ.get('WHISPER_CLI', 'whisper-cli')), False, 'https://github.com/ggml-org/whisper.cpp', 'verify_vo.py')
+    add('參考影片', 'yt-dlp', has_py('yt_dlp') or shutil.which('yt-dlp'), False, how('pip', 'yt-dlp'), 'ref_analyze.py 分析網址（本地影片不需要）')
+    add('參考影片', 'scenedetect＋opencv', has_py('scenedetect') and has_py('cv2'), False, how('pip', '"scenedetect[opencv]"'), '切點更準、每鏡頭動態分類（沒有就退回 ffmpeg）')
+    add('參考影片', 'youtube-transcript-api', has_py('youtube_transcript_api'), False, how('pip', 'youtube-transcript-api'), '抓 YouTube 字幕（沒有就用 yt-dlp 字幕）')
+    add('選用（可略）', 'opencc', has_py('opencc'), False, how('pip', 'opencc-python-reimplemented'), 'tts_elevenlabs.py --t2s')
     if os.path.exists('.env'):
         gi = open('.gitignore', encoding='utf-8').read() if os.path.exists('.gitignore') else ''
         add('安全', '.env 已列入 .gitignore', re.search(r'^\.env\b', gi, re.M), True, "echo .env >> .gitignore", 'API key 不能進版控')
@@ -118,7 +123,7 @@ def main():
         if not r['ok']:
             print(f"      安裝：{r['fix']}")
     miss = [r for r in res if r['required'] and not r['ok']]
-    opt = [r for r in res if not r['required'] and not r['ok'] and not r['group'].startswith('舊工具')]
+    opt = [r for r in res if not r['required'] and not r['ok'] and not r['group'].startswith('選用')]
     print(f"\n必要項目缺 {len(miss)} 個" + (f"；選用項目缺 {len(opt)} 個（要用到那條路線再裝）" if opt else ''))
     sys.exit(1 if miss else 0)
 

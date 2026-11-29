@@ -166,7 +166,7 @@
     "world": "題跋：楷書墨色、沒有底框、放在每個畫面的留白處，每行前一個小朱紅方塊"
   },
   "sound": {
-    "bgm": "古琴為主，簫、低鼓；五聲音階（可用 scripts/bgm_qin.py）",
+    "bgm": "古琴為主，簫、低鼓；五聲音階（可用 scripts/bgm.py --mode qin）",
     "sfx_density": "0–2 個／10 秒",
     "sfx": [
       "滴墨",
