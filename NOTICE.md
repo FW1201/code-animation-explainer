@@ -29,4 +29,5 @@ v2 以前（commit `b6c1241` 之前）的版本以 MIT 發布，已取得那些�
 | [huashu-design](https://github.com/alchaincyf/huashu-design) © alchaincyf | MIT | 風格構築方法（改寫） |
 | [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) © LemoLab | MIT | 風格語法層、四種風格（改寫） |
 | [awesome-opus-5-5-video-styles](https://github.com/HiAPIAI/awesome-opus-5-5-video-styles) © HiAPI，commit `66740f9` | CC BY 4.0 | 風格配方（v3 第二輪的 `references/style-recipes.md`） |
+| [awesome-opus5-5-videos](https://github.com/yihui-dev/awesome-opus5-5-videos) © yihui-dev，commit `92aee2f` | MIT | 風格方向參考與案例連結（v3 第二輪） |
 | 範例中的網頁截圖 | 著作權屬原網站 | `examples/` |

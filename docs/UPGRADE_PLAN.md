@@ -1,6 +1,6 @@
 # code-animation-explainer v3 升級計劃
 
-> 狀態：**待確認**。確認後下一輪依 Phase 順序執行，每個 Phase 一個 commit，推到 `claude/trusting-fermat-8vwo89` 並開 draft PR。
+> 狀態：**已確認，第一輪執行中**（Phase 1–4＋8 骨架）。第二輪：Phase 5–7＋9。
 
 ## 0. 已確認的決策
 
@@ -10,11 +10,13 @@
 | 新增風格卡 | 像素 8-bit、動態排版、低多邊形／體素＋電影感 3D、復古終端＋產品 UI |
 | 吸收 OpenMontage 機制 | 反投影片評分器、參考影片分析、Taste profile 三旋鈕、Remotion 引擎範本 |
 | 畫風圖鑑提示詞 | 只收 12 段風格配方＋每類 2–3 個精選案例連結（CC BY 4.0 標註） |
+| 第三個參考 yihui-dev/awesome-opus5-5-videos（MIT） | 納入：3D 可拆解互動模型、玄底泥金＋紋樣演進、資料實體化／物理沙盒、彩色鉛筆繪本＋毛氈黏土、配樂節拍格線切點 |
 | 上一輪盤點的問題 | 全部納入（SKILL.md 瘦身、清理舊腳本、範例不足、無測試／CI） |
 
 來源版本鎖定（寫進 NOTICE）：
 - OpenMontage `2e003e65fa99a0f329478a2c1cdcf26bc481933a`（AGPL-3.0）
 - awesome-opus-5-5-video-styles `66740f923b09546a6da7f7b4fbb63a8b74c227e3`（CC BY 4.0）
+- awesome-opus5-5-videos `92aee2f586ac0715cb3cbcb6384834f98a33383d`（MIT；703 條，其中 293 條與上一份重複）
 
 ---
 
@@ -58,7 +60,7 @@
 - 方向板新增**第四套邏輯「照這支做」**：從分析結果長出一張風格卡（色盤 → tokens、鏡頭長 → `motion` 參數、節奏 → 分鏡骨架）。
 - 守則：只分析結構與節奏，不複製畫面、角色、音樂；寫進 `facts.md` 參考來源。
 
-## Phase 5：新風格卡 × 6（畫風圖鑑配方延伸）
+## Phase 5：新風格卡 × 9（兩份畫風清單延伸）
 
 每張都完整做：風格卡 JSON（參數層＋風格語法：essence / not / native_moves / camera_vocab / pitfalls / assets / detail / caption）、`style_lint` 通過、預覽圖、真實素材校樣、`style_catalog.py --render` 更新。
 
@@ -70,17 +72,24 @@
 | `cinematic-3d` | 電影感 3D | 科學、天文、立體結構 | 同上，加燈光／景深 token；運鏡預算更嚴 |
 | `retro-terminal` | 復古終端・老電影 | 資訊課、程式教學、歷史影像 | CRT 掃描線、磷光色、打字機進場；移植 `verify_scene_pacing.py` 讓指令輸出對齊旁白 |
 | `product-ui` | 產品 UI 宣傳片 | 教 AI 工具／軟體操作 | 與 `living-screencast` 的分界寫進 `not`；游標路徑、點擊漣漪、介面縮放鏡頭 |
+| `lacquer-gold` | 玄底泥金＋紋樣演進（yihui-dev） | 歷史、國文、文化課 | 黑底金線與宣紙白描兩種版面可交替；`assets/styles/patterns/` 收一組程式畫的紋樣（彩陶紋→饕餮紋→雲氣紋→捲草紋→纏枝紋→回紋），依朝代切換；書法大字逐詞出場；配樂用 `bgm.py --mode qin` |
+| `data-physics` | 資料實體化／物理沙盒（yihui-dev） | 社會、地科、數學 | 資料變成實體（1 顆彈珠＝100 萬人）落下堆疊；**決定性物理**：固定步長預先模擬、逐格查表，不在渲染時即時算；碰撞音效由事件表產生 |
+| `felt-craft` | 毛氈／黏土／果凍軟體（yihui-dev） | 國小低年級、生活課 | 毛氈材質濾鏡、squash & stretch、呼吸眨眼閒置動作；彈簧緩動用閉式解（seek-safe） |
 
 **Three.js 3D 路線**（`low-poly`、`cinematic-3d` 共用）：
 - `assets/styles/three-kit.js`：決定性場景（固定 seed、時間驅動 `render(t)`、禁用 `requestAnimationFrame` 時鐘）、tokens → 材質／燈光、相機運鏡 helper。
 - `render_seek.mjs` 增加 WebGL 支援（`preserveDrawingBuffer`、headless GL flag）並驗證逐格一致。
 - vendor 鎖版 three.js（MIT）。
 
-**舊卡補強**（重疊類別的配方與案例併入）：手繪 → `sketch-board` / `whiteboard`；拼貼 → `vox-paper`；科普圖解 → `data-journal` / `iso-infographic`；霓虹 → `neon-circuit`。
+**3D 可拆解互動模型**（yihui-dev）：併進 `cinematic-3d`／`low-poly` 當原生招式「爆炸圖拆解」「分階段組裝」「X 光透視」，部件有標籤；互動教材模式可拖曳旋轉、點部件看說明，影片模式由時間軸驅動同一組拆解狀態。適合心臟、引擎、火箭、地層、房屋結構。
 
-**配方庫**：`references/style-recipes.md`，收 12 段英文配方原文（CC BY 4.0 標註）＋中文說明＋對應的本 skill 風格卡 id＋每類 2–3 個精選案例（標題、作者、原帖連結，**不搬提示詞全文**）。`photoreal` 只列出、不做卡（與「程式畫的教學動畫」定位不合）。
+**舊卡補強**（重疊類別的配方與案例併入）：`picture-book` 加彩色鉛筆筆觸變體（紙紋＋鉛筆排線濾鏡）；手繪 → `sketch-board` / `whiteboard`；拼貼 → `vox-paper`；科普圖解 → `data-journal` / `iso-infographic`；霓虹 → `neon-circuit`。
 
-風格總數：16 → **22**。`style-library.md` 的科目×年級推薦表、輪盤一併更新。
+**配方庫**：`references/style-recipes.md`，收 HiAPI 的 12 段英文配方原文（CC BY 4.0 標註）＋ yihui-dev 清單的教學相關精選（MIT，只放作者與原帖連結）＋中文說明＋對應的本 skill 風格卡 id＋每類 2–3 個精選案例（標題、作者、原帖連結，**不搬提示詞全文**）。`photoreal` 只列出、不做卡（與「程式畫的教學動畫」定位不合）。
+
+風格總數：16 → **25**。`style-library.md` 的科目×年級推薦表、輪盤一併更新。
+
+**配樂節拍格線切點**（yihui-dev「配樂當時鐘」）：`bgm.py` 加 `--beats out.json` 輸出節拍時間；動畫新增 `BEAT(n)`／`BAR(n)` 錨點（和 `AT()` 一樣在建置時換成秒數）；`sync_check.py` 檢查轉場與關鍵動作是否落在拍點 ±1 格內。配音仍是第一優先，節拍只用在沒有旁白的段落與轉場。
 
 ## Phase 6：Remotion 引擎範本（OpenMontage 移植）
 
@@ -129,7 +138,7 @@
 | 2 清理 | SKILL.md 重寫、刪 1 支、合併 1 支 | 中 |
 | 3 分鏡體檢 | 2 支腳本＋1 份 reference＋模板欄位 | 中 |
 | 4 參考影片 | 1 支 CLI（約 600–800 行，移植改寫） | 大 |
-| 5 風格卡 | 6 張卡＋three-kit.js＋render_seek WebGL＋配方庫 | **最大** |
+| 5 風格卡 | 9 張卡＋3D 拆解招式＋three-kit.js＋render_seek WebGL＋配方庫＋節拍格線 | **最大** |
 | 6 Remotion | 範本專案＋轉換腳本 | 中 |
 | 7 範例 | 3 個短範例 | 大 |
 | 8 測試 CI | pytest＋workflow | 中 |
