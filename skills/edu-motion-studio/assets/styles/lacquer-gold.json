@@ -1,0 +1,323 @@
+{
+  "id": "lacquer-gold",
+  "name": "玄底泥金＋紋樣演進",
+  "temperature": "大膽·暖",
+  "positioning": "黑漆底金線白描與宣紙白描交替；每個朝代一套紋樣，書法大字逐詞出場",
+  "fits": [
+    "歷史（朝代、文明演進）",
+    "國文（古文、文化教材）",
+    "藝術與工藝",
+    "節慶與民俗"
+  ],
+  "avoid_for": [
+    "數學",
+    "科技操作"
+  ],
+  "benchmarks": [
+    "《中華文明史》編年片（yihui-dev 清單：宣紙白描＋玄底泥金、紋樣演進）",
+    "故宮漆器與青銅器紋樣"
+  ],
+  "rationale": "紋樣是時代的指紋：彩陶紋→饕餮紋→雲氣紋→捲草紋→纏枝紋→回紋，換紋樣就是換朝代，不用每次打字說明。兩種版面交替（玄底／宣紙）製造節奏。",
+  "color": {
+    "bg": "#14100C",
+    "surface": "#221A12",
+    "ink": "#F3E6C4",
+    "ink-2": "#C7B48A",
+    "primary": "#D4A637",
+    "accent": "#B23A2B",
+    "accent-2": "#4F7A6B",
+    "hl": "#D4A63740"
+  },
+  "color_semantics": {
+    "primary": "泥金：紋樣、主字",
+    "accent": "朱砂：印章、重點",
+    "accent-2": "石綠：地理、自然",
+    "hl": "選取"
+  },
+  "type": {
+    "display": {
+      "family": "\"LXGW WenKai TC\", \"Noto Serif TC\", serif",
+      "weight": 700
+    },
+    "body": {
+      "family": "\"Noto Serif TC\", serif",
+      "weight": 400
+    },
+    "mono": "\"Noto Serif TC\", serif",
+    "hand": "\"LXGW WenKai TC\", serif",
+    "google": [
+      "LXGW WenKai TC:wght@400;700",
+      "Noto Serif TC:wght@400;700"
+    ],
+    "scale": {
+      "h1": 112,
+      "h2": 80,
+      "h3": 58,
+      "body": 42,
+      "label": 30,
+      "small": 26,
+      "stat": 190,
+      "breath": 150,
+      "caption": 46
+    },
+    "lh_display": 1.2,
+    "lh_body": 1.7,
+    "ls_display": "0.12em",
+    "ls_body": "0.06em"
+  },
+  "layout": {
+    "safe": 110,
+    "caption_zone": 170,
+    "radius": 0,
+    "stroke": 2,
+    "offset": 0,
+    "tilt": "0deg",
+    "shadow": "none",
+    "tex_opacity": 0.25,
+    "ink_width": 3,
+    "cap_radius": 0,
+    "composition": [
+      "紋樣帶固定在上下 10%，像器物的邊飾",
+      "書法大字直排或置中，旁邊一枚朱印",
+      "玄底幕與宣紙幕交替，不連續三幕同底；宣紙幕在場景根元素加 .paper（kit.css 換成宣紙底、墨色字）"
+    ]
+  },
+  "texture": [
+    "tex-lacquer"
+  ],
+  "components": [
+    "callout",
+    "seal"
+  ],
+  "motion": {
+    "ease": {
+      "enter": "power2.out",
+      "exit": "power2.in",
+      "pop": "power3.out",
+      "move": "sine.inOut",
+      "draw": "power1.inOut"
+    },
+    "dur": {
+      "enter": 0.8,
+      "exit": 0.5,
+      "pop": 0.5,
+      "move": 1.6,
+      "draw": 1.8,
+      "hold": 0.9
+    },
+    "stagger": 0.12,
+    "idle": "金線紋樣極慢地沿邊飾流動（有限次數）",
+    "signature": [
+      "紋樣沿邊飾畫出",
+      "書法大字逐詞出現",
+      "朱印蓋下"
+    ]
+  },
+  "camera": {
+    "establish": 1.0,
+    "max_zoom": 1.8,
+    "budget": "15 秒內 ≤2 次",
+    "moves": [
+      "沿長卷橫移",
+      "推進到紋樣細部"
+    ]
+  },
+  "camera_vocab": [
+    {
+      "move": "沿長卷橫移",
+      "expresses": "時間往前走",
+      "serves": "年表"
+    },
+    {
+      "move": "推進到紋樣",
+      "expresses": "細看這個時代",
+      "serves": "細節"
+    },
+    {
+      "move": "拉遠看整卷",
+      "expresses": "整段歷史",
+      "serves": "統整"
+    }
+  ],
+  "transition": {
+    "default": "紋樣帶變形成下一個朝代的紋樣（共享元素）",
+    "chapter": "玄底↔宣紙翻轉"
+  },
+  "caption": {
+    "bg": "transparent",
+    "ink": "var(--ink)",
+    "kw": "var(--primary)",
+    "world": "金色楷書字幕，像器物題款"
+  },
+  "sound": {
+    "bgm": "bgm.py --mode qin 五聲音階；可加節拍格線讓切點踩拍",
+    "sfx_density": "1–2 個／10 秒",
+    "sfx": [
+      "編鐘",
+      "磬",
+      "毛筆落紙"
+    ],
+    "foley": [
+      "編鐘",
+      "磬",
+      "毛筆落紙"
+    ],
+    "palette": "bgm.py --mode qin 五聲音階；可加節拍格線讓切點踩拍"
+  },
+  "essence": [
+    "黑漆底金線",
+    "紋樣＝時代",
+    "書法大字逐詞",
+    "朱印點題"
+  ],
+  "not": [
+    "不是水墨（不是墨暈與留白，是工藝紋樣與金線）",
+    "不是皮影（沒有角色表演）"
+  ],
+  "native_moves": [
+    {
+      "name": "紋樣演進",
+      "how": "邊飾紋樣依朝代變形：彩陶紋→饕餮紋→雲氣紋→捲草紋→纏枝紋→回紋",
+      "fits": [
+        "朝代更替",
+        "文化演變",
+        "藝術史"
+      ]
+    },
+    {
+      "name": "逐詞書法",
+      "how": "關鍵詞以書法大字一個詞一個詞出現",
+      "fits": [
+        "名句",
+        "朝代名",
+        "關鍵概念"
+      ]
+    },
+    {
+      "name": "朱印點題",
+      "how": "重點出現時朱印蓋下",
+      "fits": [
+        "結論",
+        "名言出處",
+        "定義"
+      ]
+    }
+  ],
+  "pitfalls": [
+    {
+      "issue": "金色用漸層與光暈，變得俗氣",
+      "fix": "金只用單色 primary，靠線條粗細表現"
+    },
+    {
+      "issue": "紋樣時代錯置",
+      "fix": "紋樣與朝代對照寫進 facts.md，查證後才用"
+    },
+    {
+      "issue": "玄底上小字太暗",
+      "fix": "ink 用米色 #F3E6C4，說明字不小於 body"
+    }
+  ],
+  "variation": {
+    "structures": [
+      "朝代長卷",
+      "一件器物的故事",
+      "一個字的演變"
+    ],
+    "openings": [
+      "金線從一點畫出紋樣",
+      "宣紙上一個大字",
+      "器物剪影"
+    ],
+    "endings": [
+      "整卷紋樣排列",
+      "朱印蓋下",
+      "回紋收邊"
+    ]
+  },
+  "do": [
+    "一個朝代一套紋樣",
+    "玄底與宣紙交替",
+    "書法字逐詞出現"
+  ],
+  "dont": [
+    "金色漸層與光暈",
+    "紋樣亂混時代",
+    "每幕都蓋印"
+  ],
+  "board": "scroll",
+  "assets": {
+    "icon": {
+      "mode": "line",
+      "stroke": 2,
+      "cap": "round",
+      "color": "primary",
+      "accent": "accent",
+      "source": "patterns.js 程式畫紋樣；圖示少用"
+    },
+    "photo": {
+      "treatment": "duotone",
+      "frame": "none",
+      "allowed": true,
+      "tones": [
+        "bg",
+        "primary"
+      ]
+    },
+    "illustration": {
+      "recolor": true,
+      "max_colors": 2
+    },
+    "chart": {
+      "axis": "ink-2",
+      "grid": "none",
+      "mark": "line",
+      "label": "label"
+    },
+    "text": {
+      "label": "inscription",
+      "emphasis": "seal",
+      "number": "hand",
+      "quote": "kai"
+    },
+    "avoid": [
+      "彩色照片",
+      "卡通圖示",
+      "emoji"
+    ],
+    "note": "文物照片轉玄底金色雙色調；故宮 Open Data 標出處"
+  },
+  "detail": {
+    "object": {
+      "surface": "flat",
+      "edge": "clean",
+      "border": "double",
+      "shadow": "none",
+      "grain": 0.05
+    },
+    "photo": {
+      "mode": "map",
+      "map": [
+        "bg",
+        "primary",
+        "ink"
+      ],
+      "map_mix": 1,
+      "tone": {
+        "contrast": 1.2
+      },
+      "grain": 0.05,
+      "edge": "none",
+      "overlay": "none"
+    },
+    "illustration": {
+      "mode": "duotone",
+      "tones": [
+        "bg",
+        "primary"
+      ]
+    }
+  },
+  "graphic_only": [
+    "accent-2"
+  ]
+}

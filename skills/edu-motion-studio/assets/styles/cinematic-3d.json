@@ -1,0 +1,325 @@
+{
+  "id": "cinematic-3d",
+  "name": "電影感 3D",
+  "temperature": "大膽·冷靜",
+  "positioning": "Three.js 決定性 3D：深色舞台、主光＋輪廓光、慢運鏡，讓一個科學物件像紀錄片主角",
+  "fits": [
+    "天文",
+    "物理（力、光、波）",
+    "生物（心臟、細胞）",
+    "工程結構"
+  ],
+  "avoid_for": [
+    "國小低年級",
+    "語文字詞"
+  ],
+  "benchmarks": [
+    "Kurzgesagt 的 3D 段落",
+    "Apple 產品片的物件特寫",
+    "互動 3D 心臟／渦扇引擎（yihui-dev 清單）"
+  ],
+  "rationale": "電影感來自光與運鏡，不是特效：一個主體、一盞主光、一條慢運鏡。slideshow_risk 會檢查每幕有沒有寫 lighting 與運鏡。",
+  "color": {
+    "bg": "#07090D",
+    "surface": "#12161E",
+    "ink": "#EEF2F6",
+    "ink-2": "#9AA6B2",
+    "primary": "#F2B544",
+    "accent": "#4CC3FF",
+    "accent-2": "#FF6F59",
+    "hl": "#F2B54433"
+  },
+  "color_semantics": {
+    "primary": "主光、能量、主角",
+    "accent": "冷輪廓光、對照",
+    "accent-2": "警示、熱",
+    "hl": "選取"
+  },
+  "type": {
+    "display": {
+      "family": "\"Noto Serif TC\", serif",
+      "weight": 700
+    },
+    "body": {
+      "family": "\"Noto Sans TC\", sans-serif",
+      "weight": 400
+    },
+    "mono": "\"JetBrains Mono\", monospace",
+    "hand": "\"Noto Sans TC\", sans-serif",
+    "google": [
+      "Noto Serif TC:wght@400;700",
+      "Noto Sans TC:wght@300;400;700",
+      "JetBrains Mono:wght@400"
+    ],
+    "scale": {
+      "h1": 84,
+      "h2": 62,
+      "h3": 46,
+      "body": 36,
+      "label": 26,
+      "small": 22,
+      "stat": 150,
+      "breath": 112,
+      "caption": 40
+    },
+    "lh_display": 1.2,
+    "lh_body": 1.55,
+    "ls_display": "0.08em",
+    "ls_body": "0.04em"
+  },
+  "layout": {
+    "safe": 120,
+    "caption_zone": 170,
+    "radius": 4,
+    "stroke": 1,
+    "offset": 0,
+    "tilt": "0deg",
+    "shadow": "none",
+    "tex_opacity": 0.06,
+    "ink_width": 2,
+    "cap_radius": 4,
+    "composition": [
+      "主體在三分線，留出負空間給標題",
+      "標題字距大、小字級，像片名",
+      "每個鏡頭只亮一個主體"
+    ]
+  },
+  "texture": [
+    "tex-film",
+    "tex-vignette"
+  ],
+  "components": [
+    "callout",
+    "chip"
+  ],
+  "motion": {
+    "ease": {
+      "enter": "power2.out",
+      "exit": "power2.in",
+      "pop": "power3.out",
+      "move": "sine.inOut",
+      "draw": "power1.inOut"
+    },
+    "dur": {
+      "enter": 0.9,
+      "exit": 0.6,
+      "pop": 0.6,
+      "move": 2.4,
+      "draw": 1.6,
+      "hold": 1.0
+    },
+    "stagger": 0.08,
+    "idle": "主光緩慢掃過物件表面（有限次數）",
+    "signature": [
+      "慢推進＋主光掃過",
+      "剪影到全亮",
+      "爆炸圖拆解（慢）"
+    ]
+  },
+  "camera": {
+    "establish": 1.0,
+    "max_zoom": 2.5,
+    "budget": "每個鏡頭一條運鏡；15 秒內 ≤2 次",
+    "moves": [
+      "慢推（dolly in）",
+      "環繞（orbit）",
+      "升降（crane）揭示全景"
+    ]
+  },
+  "transition": {
+    "default": "剪影→全亮（同一物件換鏡頭）",
+    "chapter": "光源熄滅切黑"
+  },
+  "caption": {
+    "bg": "transparent",
+    "ink": "var(--ink)",
+    "kw": "var(--primary)",
+    "world": "片名式字幕：小字級、寬字距、下方置中"
+  },
+  "sound": {
+    "bgm": "低頻弦樂鋪底＋環境",
+    "sfx_density": "1–2 個／10 秒",
+    "sfx": [
+      "低頻 whoosh",
+      "金屬共鳴",
+      "心跳"
+    ],
+    "foley": [
+      "低頻 whoosh",
+      "金屬共鳴",
+      "心跳"
+    ],
+    "palette": "低頻弦樂鋪底＋環境"
+  },
+  "do": [
+    "每幕寫 lighting（主光方向、色溫）",
+    "一條運鏡、慢",
+    "主體以外都暗"
+  ],
+  "dont": [
+    "鏡頭光暈與粒子濫用",
+    "快切",
+    "多個光源搶戲"
+  ],
+  "board": "center",
+  "essence": [
+    "深色舞台、單一主體",
+    "主光＋輪廓光",
+    "慢運鏡",
+    "片名式字體"
+  ],
+  "not": [
+    "不是 Neon Circuit（沒有電路走線、不是科技品牌）",
+    "不是黑板（向量乾淨，不是粉筆）"
+  ],
+  "native_moves": [
+    {
+      "name": "主光掃過",
+      "how": "光從側面掃過物件，結構一條一條浮出來",
+      "fits": [
+        "器官構造",
+        "行星表面",
+        "機械細節"
+      ]
+    },
+    {
+      "name": "剪影到全亮",
+      "how": "先只看輪廓，旁白講到時才打亮",
+      "fits": [
+        "揭示答案",
+        "主角登場",
+        "比例感"
+      ]
+    },
+    {
+      "name": "慢速拆解",
+      "how": "部件慢慢分離、標籤淡入",
+      "fits": [
+        "引擎",
+        "心臟",
+        "火箭"
+      ]
+    }
+  ],
+  "camera_vocab": [
+    {
+      "move": "慢推",
+      "expresses": "專心看這裡",
+      "serves": "重點"
+    },
+    {
+      "move": "環繞",
+      "expresses": "它的全貌",
+      "serves": "結構"
+    },
+    {
+      "move": "升起揭示",
+      "expresses": "原來這麼大",
+      "serves": "尺度"
+    }
+  ],
+  "pitfalls": [
+    {
+      "issue": "號稱電影感但每幕靜止",
+      "fix": "每幕都寫 camera 與 lighting，slideshow_risk 會抓"
+    },
+    {
+      "issue": "即時陰影在 headless 下閃爍",
+      "fix": "固定 shadow map 解析度、seed 固定、逐格 render(t)"
+    },
+    {
+      "issue": "字太小在手機上看不到",
+      "fix": "標題用 h1，說明仍要 body 以上"
+    }
+  ],
+  "variation": {
+    "structures": [
+      "從遠到近",
+      "剪影→細節→全貌",
+      "一個問題、一個物件、一個答案"
+    ],
+    "openings": [
+      "黑畫面裡一道光",
+      "物件剪影",
+      "從太空推進"
+    ],
+    "endings": [
+      "光源熄滅",
+      "拉遠到全景",
+      "物件自轉停在正面"
+    ]
+  },
+  "assets": {
+    "icon": {
+      "mode": "line",
+      "stroke": 1.5,
+      "cap": "round",
+      "color": "ink-2",
+      "accent": "primary",
+      "source": "Lucide"
+    },
+    "photo": {
+      "treatment": "duotone",
+      "frame": "none",
+      "allowed": true,
+      "tones": [
+        "bg",
+        "primary"
+      ]
+    },
+    "illustration": {
+      "recolor": true,
+      "max_colors": 2
+    },
+    "chart": {
+      "axis": "ink-2",
+      "grid": "none",
+      "mark": "line",
+      "label": "label"
+    },
+    "text": {
+      "label": "plain",
+      "emphasis": "color",
+      "number": "stat",
+      "quote": "rule"
+    },
+    "avoid": [
+      "卡通圖示",
+      "亮色背景",
+      "emoji"
+    ],
+    "note": "照片轉深底雙色調，只當遠景"
+  },
+  "detail": {
+    "object": {
+      "surface": "flat",
+      "edge": "clean",
+      "border": "hair",
+      "shadow": "glow",
+      "grain": 0.04
+    },
+    "photo": {
+      "mode": "map",
+      "map": [
+        "bg",
+        "primary",
+        "ink"
+      ],
+      "map_mix": 1,
+      "tone": {
+        "contrast": 1.25
+      },
+      "grain": 0.05,
+      "edge": "soft",
+      "overlay": "none"
+    },
+    "illustration": {
+      "mode": "duotone",
+      "tones": [
+        "ink-2",
+        "primary"
+      ]
+    }
+  },
+  "engine": "three"
+}

@@ -4,6 +4,7 @@
 用法：
   python style_catalog.py              # 重寫 references/style-library.md 的總表與輪盤表、產生 assets/styles/previews/index.html
   python style_catalog.py --render     # 另外重新渲染所有風格板預覽圖（需要 npx playwright 與 ffmpeg）
+  python style_catalog.py --render --only pixel-8bit,felt-craft   # 只重新渲染這幾張
   python style_catalog.py --check      # 只檢查文件是否和卡片一致（不寫檔；不一致回傳 1）
 style-library.md 裡只有 <!-- catalog:start -->…<!-- catalog:end --> 與 <!-- roulette:start -->…<!-- roulette:end --> 兩段是產生的，
 其他段落（依科目挑選、實作提醒）手寫。新增或修改風格卡後跑一次。
@@ -84,6 +85,7 @@ def render(cs):
 def main():
     ap = argparse.ArgumentParser(description='風格卡 → 風格庫文件與預覽索引')
     ap.add_argument('--render', action='store_true'); ap.add_argument('--check', action='store_true')
+    ap.add_argument('--only', help='逗號分隔的風格 id，只渲染這幾張')
     a = ap.parse_args()
     cs = cards()
     text = open(LIB, encoding='utf-8').read()
@@ -101,7 +103,8 @@ def main():
     open(LIB, 'w', encoding='utf-8').write(new)
     open(gal_path, 'w', encoding='utf-8').write(gal)
     if a.render:
-        render(cs)
+        only = set(a.only.split(',')) if a.only else None
+        render([s for s in cs if not only or s['id'] in only])
     print(f'{len(cs)} 張風格卡 → references/style-library.md（總表、輪盤）、assets/styles/previews/index.html')
 
 

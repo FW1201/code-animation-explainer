@@ -1,0 +1,325 @@
+{
+  "id": "product-ui",
+  "name": "產品 UI 宣傳片",
+  "temperature": "中性·明亮",
+  "positioning": "介面元件被拆出來、放大、重組：教一個工具「能做什麼」而不是「每一步怎麼點」",
+  "fits": [
+    "AI 工具功能介紹",
+    "教師研習開場",
+    "自製教學工具／Chrome 擴充介紹",
+    "平台新功能"
+  ],
+  "avoid_for": [
+    "需要逐步跟著操作的教學（用 living-screencast）",
+    "國小"
+  ],
+  "benchmarks": [
+    "Linear、Arc 的產品片",
+    "Apple Keynote 介面特寫",
+    "awesome-opus-5-5-video-styles：productui 配方（CC BY 4.0）"
+  ],
+  "rationale": "和 living-screencast 分工：那張卡忠實重現操作步驟；這張卡把介面當積木，拆出一個按鈕、一張卡片，講功能與價值。",
+  "color": {
+    "bg": "#F5F6F8",
+    "surface": "#FFFFFF",
+    "ink": "#0E1116",
+    "ink-2": "#4B5563",
+    "primary": "#5B5BF7",
+    "accent": "#E8590C",
+    "accent-2": "#12A150",
+    "hl": "#E0E0FF"
+  },
+  "color_semantics": {
+    "primary": "主要按鈕、選取中",
+    "accent": "提醒、新功能標籤",
+    "accent-2": "成功狀態",
+    "hl": "選取底色"
+  },
+  "type": {
+    "display": {
+      "family": "\"Inter\", \"Noto Sans TC\", sans-serif",
+      "weight": 700
+    },
+    "body": {
+      "family": "\"Inter\", \"Noto Sans TC\", sans-serif",
+      "weight": 400
+    },
+    "mono": "\"JetBrains Mono\", monospace",
+    "hand": "\"Inter\", \"Noto Sans TC\", sans-serif",
+    "google": [
+      "Inter:wght@400;600;700",
+      "Noto Sans TC:wght@400;700",
+      "JetBrains Mono:wght@500"
+    ],
+    "scale": {
+      "h1": 84,
+      "h2": 62,
+      "h3": 44,
+      "body": 34,
+      "label": 26,
+      "small": 22,
+      "stat": 150,
+      "breath": 112,
+      "caption": 40
+    },
+    "lh_display": 1.1,
+    "lh_body": 1.5,
+    "ls_display": "-0.01em",
+    "ls_body": "0"
+  },
+  "layout": {
+    "safe": 96,
+    "caption_zone": 160,
+    "radius": 16,
+    "stroke": 1,
+    "offset": 0,
+    "tilt": "0deg",
+    "shadow": "0 30px 80px -30px color-mix(in oklab, var(--ink) 35%, transparent)",
+    "tex_opacity": 0,
+    "ink_width": 2,
+    "cap_radius": 999,
+    "composition": [
+      "一個介面元件放大到 50–70%，其他元件退成模糊背景",
+      "游標是角色：有路徑、有停頓",
+      "文字標題在元件外側，不壓在介面上"
+    ]
+  },
+  "texture": [
+    "tex-dotgrid"
+  ],
+  "components": [
+    "card",
+    "chip",
+    "callout",
+    "shot"
+  ],
+  "motion": {
+    "ease": {
+      "enter": "expo.out",
+      "exit": "power3.in",
+      "pop": "back.out(1.3)",
+      "move": "expo.inOut",
+      "draw": "power2.inOut"
+    },
+    "dur": {
+      "enter": 0.5,
+      "exit": 0.3,
+      "pop": 0.35,
+      "move": 0.8,
+      "draw": 0.7,
+      "hold": 0.6
+    },
+    "stagger": 0.04,
+    "idle": "游標輕微漂移（有限次數）",
+    "signature": [
+      "元件從介面拆出來浮起",
+      "游標點擊漣漪",
+      "狀態切換 morph"
+    ]
+  },
+  "camera": {
+    "establish": 1.0,
+    "max_zoom": 2.4,
+    "budget": "15 秒內 ≤3 次",
+    "moves": [
+      "推進到一個按鈕",
+      "跟著游標路徑",
+      "拉遠看整個介面"
+    ]
+  },
+  "camera_vocab": [
+    {
+      "move": "推進到按鈕",
+      "expresses": "就是這裡",
+      "serves": "重點"
+    },
+    {
+      "move": "跟著游標",
+      "expresses": "下一步",
+      "serves": "流程"
+    },
+    {
+      "move": "拉遠看全介面",
+      "expresses": "它在哪裡",
+      "serves": "定位"
+    }
+  ],
+  "transition": {
+    "default": "元件 morph 成下一個狀態（共享元素）",
+    "chapter": "整個介面縮成 App 圖示"
+  },
+  "caption": {
+    "bg": "color-mix(in oklab, var(--ink) 86%, transparent)",
+    "ink": "var(--surface)",
+    "kw": "var(--hl)",
+    "world": "深色膠囊字幕條，像系統通知"
+  },
+  "sound": {
+    "bgm": "輕電子節拍 110–120 BPM",
+    "sfx_density": "3–4 個／10 秒",
+    "sfx": [
+      "滑鼠點擊",
+      "UI 輕響",
+      "whoosh"
+    ],
+    "foley": [
+      "滑鼠點擊",
+      "UI 輕響",
+      "whoosh"
+    ],
+    "palette": "輕電子節拍 110–120 BPM"
+  },
+  "essence": [
+    "介面元件是積木",
+    "放大、拆出、重組",
+    "游標是角色",
+    "乾淨的淺色舞台"
+  ],
+  "not": [
+    "不是實機錄影（不重現每一步操作，而是展示功能）",
+    "不是 Neon Circuit（沒有電路母題，用真實 UI 語言）"
+  ],
+  "native_moves": [
+    {
+      "name": "元件拆出",
+      "how": "一個按鈕或卡片從介面浮起、放大，其他退成模糊",
+      "fits": [
+        "功能介紹",
+        "設定項目",
+        "新功能"
+      ]
+    },
+    {
+      "name": "點擊漣漪",
+      "how": "游標點下去，漣漪＋狀態改變",
+      "fits": [
+        "操作重點",
+        "一鍵完成",
+        "確認送出"
+      ]
+    },
+    {
+      "name": "狀態 morph",
+      "how": "同一個元件從 A 狀態變形到 B 狀態",
+      "fits": [
+        "前後對比",
+        "流程",
+        "載入→完成"
+      ]
+    }
+  ],
+  "pitfalls": [
+    {
+      "issue": "直接縮放截圖、字糊掉",
+      "fix": "把介面重寫成 HTML 元件（kit.css 的 card、chip）"
+    },
+    {
+      "issue": "游標直線瞬移",
+      "fix": "路徑用曲線、到點停 0.3 秒再點"
+    },
+    {
+      "issue": "和 living-screencast 混用",
+      "fix": "要學生跟著做就換 living-screencast"
+    }
+  ],
+  "variation": {
+    "structures": [
+      "問題→功能→結果",
+      "三個功能三幕",
+      "前後對比"
+    ],
+    "openings": [
+      "App 圖示放大成介面",
+      "游標在空白畫面",
+      "一個按鈕浮起"
+    ],
+    "endings": [
+      "介面縮回 App 圖示",
+      "網址／安裝方式",
+      "成功狀態定格"
+    ]
+  },
+  "do": [
+    "介面重繪成元件，不放模糊截圖",
+    "游標路徑用貝茲曲線、有停頓",
+    "一次只講一個功能"
+  ],
+  "dont": [
+    "把整張截圖縮放當動畫",
+    "假數據的花俏儀表板",
+    "每個元件都在動"
+  ],
+  "board": "screencast",
+  "assets": {
+    "icon": {
+      "mode": "line",
+      "stroke": 1.75,
+      "cap": "round",
+      "color": "ink",
+      "accent": "primary",
+      "source": "Lucide"
+    },
+    "photo": {
+      "treatment": "none",
+      "frame": "ui",
+      "allowed": true,
+      "tones": [
+        "bg",
+        "primary"
+      ]
+    },
+    "illustration": {
+      "recolor": true,
+      "max_colors": 3
+    },
+    "chart": {
+      "axis": "ink-2",
+      "grid": "none",
+      "mark": "bar",
+      "label": "label"
+    },
+    "text": {
+      "label": "pill",
+      "emphasis": "hl",
+      "number": "stat",
+      "quote": "card"
+    },
+    "avoid": [
+      "emoji",
+      "3D 圖示",
+      "模糊截圖"
+    ],
+    "note": "真實截圖放進 ui 外框，只當證據"
+  },
+  "detail": {
+    "object": {
+      "surface": "flat",
+      "edge": "clean",
+      "border": "hair",
+      "shadow": "lift",
+      "grain": 0
+    },
+    "photo": {
+      "mode": "color",
+      "map": [
+        "bg",
+        "primary"
+      ],
+      "map_mix": 0,
+      "tone": {
+        "contrast": 1.0
+      },
+      "grain": 0,
+      "edge": "rounded",
+      "overlay": "none"
+    },
+    "illustration": {
+      "mode": "palette",
+      "tones": [
+        "primary",
+        "accent",
+        "accent-2"
+      ]
+    }
+  }
+}

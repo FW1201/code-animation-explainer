@@ -82,6 +82,40 @@
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='white' stroke-width='2'><path d='M0 40h80l20 20h60M120 0v40l20 20v80l-40 40H40M240 160h-60l-20-20v-40M160 240v-50l30-30h50'/><circle cx='160' cy='60' r='5'/><circle cx='40' cy='180' r='5'/><circle cx='180' cy='100' r='5'/></svg>");
   -webkit-mask-image: linear-gradient(90deg, #000, transparent 55%); mask-image: linear-gradient(90deg, #000, transparent 55%);
 }
+/* ── v3 第二輪材質 ─────────────────────────────────────── */
+.tex-pixelgrid::after {                   /* 像素：6px 網格，提醒所有座標吃格子 */
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: var(--tex-opacity);
+  background-image: linear-gradient(var(--grid-minor) 1px, transparent 1px), linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+.pixelated, .pixelated img, canvas.pixelated { image-rendering: pixelated; image-rendering: crisp-edges; }
+.tex-lowpoly::after {                     /* 低多邊形：淡淡的三角面背景 */
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: 0.5;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='270' fill-opacity='0.06'><path d='M0 0L160 0L60 120Z'/><path d='M160 0L330 0L240 110Z' fill-opacity='0.035'/><path d='M330 0L480 0L480 140Z'/><path d='M60 120L240 110L150 270Z' fill-opacity='0.04'/><path d='M240 110L480 140L380 270Z'/><path d='M0 120L60 120L0 270Z' fill-opacity='0.03'/></svg>");
+  background-size: cover;
+}
+.tex-film::before {                       /* 電影顆粒（固定 seed，逐格不變） */
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: var(--tex-opacity); mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' seed='11'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");
+}
+.tex-scanline::before {                   /* CRT 掃描線＋玻璃弧角 */
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: var(--tex-opacity);
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.55) 0 2px, transparent 2px 4px);
+  border-radius: var(--radius);
+}
+.tex-lacquer::before {                    /* 黑漆：極細金色斑點 */
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: var(--tex-opacity); mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 0.83  0 0 0 0 0.65  0 0 0 0 0.22  0 0 0 9 -7.6'/></filter><rect width='360' height='360' filter='url(%23n)'/></svg>");
+}
+.paper {                                  /* 玄底泥金的宣紙幕：在場景根元素加 .paper */
+  --bg: #F1E7D3; --surface: #FBF5E8; --ink: #1E1A16; --ink-2: #5C5246; background: var(--bg); color: var(--ink);
+}
+.tex-felt::before {                       /* 毛氈纖維 */
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: var(--tex-opacity); mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='f'><feTurbulence type='turbulence' baseFrequency='0.9 0.35' numOctaves='3' seed='5'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.28  0 0 0 0 0.24  0 0 0 0.5 0'/></filter><rect width='300' height='300' filter='url(%23f)'/></svg>");
+}
+.stitch { outline: 3px dashed color-mix(in oklab, var(--ink) 35%, transparent); outline-offset: -10px; }  /* 毛氈縫線 */
+
 .ground { position: absolute; left: 0; right: 0; height: var(--stroke); background: var(--ink); opacity: 0.25; }  /* 地面線：讓物件有落點 */
 
 /* ── 容器 ──────────────────────────────────────────────── */
