@@ -131,10 +131,16 @@ Claude 會一步一步問你：觀眾是誰、要什麼風格（會先給你看�
 - 風格語法層（辨識特徵、原生招式、運鏡詞彙、媒材陷阱、變化空間）、閱讀時間規則、三候選結構與不重複檢查、聲音導演規則，以及白板、等距資訊圖、水墨、實機錄影四種風格，改寫自 [lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar)（MIT © LemoLab）。
 - 手寫圖層使用 [Rough.js](https://github.com/rough-stuff/rough)（MIT © Preet Shihn，已附在 `assets/vendor/`），手寫草圖風格參考 [Excalidraw](https://excalidraw.com)（MIT）；Excalifont 字型為 [OFL-1.1](https://plus.excalidraw.com/excalifont)。
 - 讀音檢核使用 [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx)（Apache-2.0）的離線模型 zipformer-ctc-zh 與 [SenseVoice](https://github.com/FunAudioLLM/SenseVoice)，拼音轉換使用 [pypinyin](https://github.com/mozillazg/python-pinyin)（MIT）。
+- 分鏡體檢（`slideshow_risk.py`、`variation_check.py`）、taste profile、參考影片分析（`ref_analyze.py`）移植自 [OpenMontage](https://github.com/OpenMontageInc/OpenMontage)（AGPL-3.0）。
 - 中文筆順資料 [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data)（Make Me a Hanzi，字形取自文鼎 AR PL KaitiM），[Arphic Public License](skills/code-animation-explainer/vendor/hanzi/ARPHICPL.TXT)；`SK.write` 用它照筆順寫字。
 
 以上皆調整為臺灣教學影片情境。
 
 ## License
 
-MIT © 2026 Kevin Wu (FW1201)。範例影片中的第三方截圖著作權屬原網站所有。
+[AGPL-3.0](LICENSE) © 2026 Kevin Wu (FW1201)。第三方元件與移植來源見 [`NOTICE.md`](NOTICE.md)；範例影片中的第三方截圖著作權屬原網站所有。
+
+白話說明：
+- **自己用、在課堂用、拿來做影片**：自由使用，做出來的影片不受 AGPL 約束。
+- **修改這個 skill 再公開發布**（或架成網路服務給別人用）：修改後的版本也必須用 AGPL 開源。
+- v2 以前的版本是 MIT，已經拿到那些版本的人不受影響。
