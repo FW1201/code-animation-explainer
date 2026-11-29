@@ -1,0 +1,69 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "style": "low-poly",
+  "style_dir": "style/",
+  "direction": "direction-approved.md：low-poly（範例，作者指定）",
+  "delivery_promise": "teacher_explainer",
+  "taste_profile": {
+    "design_read": "國小自然：好奇、有手感；讓看不見的水循環變成一座可以轉著看的小島模型",
+    "visual_variance": 4,
+    "motion_intensity": 5,
+    "information_density": 3,
+    "palette_discipline": "水用主色、陽光用強調色、土地用第三色；標籤白卡",
+    "layout_variation": "模型永遠在中央，鏡頭繞著它換角度",
+    "anti_patterns": ["寫實貼圖", "粒子滿天飛", "標籤擋住模型"]
+  },
+  "hero_elements": ["低多邊形小島（海、山、雲）"],
+  "scenes": [
+    {
+      "id": "s1", "title": "蒸發", "role": "建立概念", "task": "因果",
+      "narration": "太陽把海水曬熱，水變成看不見的水蒸氣，往上升。",
+      "visual_intent": "小島從地面長出；太陽亮起，海面冒出一顆顆上升的水氣小方塊",
+      "duration_sec": 7,
+      "hero_state": "完整小島，海面在左半邊",
+      "shot": "全景", "camera": "環繞 -30°→0°",
+      "composition": "小島居中 60%，太陽在右上，標籤引線拉到左側",
+      "key_motion": "水氣方塊從海面沿直線上升並變透明",
+      "signature": "太陽亮起時整座島變暖",
+      "native_move": "分階段組裝",
+      "transition_out": "鏡頭繼續環繞，跟著水氣往上看",
+      "check_times": [3, 6.5],
+      "on_screen": [{"text": "蒸發", "in": 0.5, "out": 7, "kind": "label"}],
+      "assets": [], "lighting": "暖色主光從右上"
+    },
+    {
+      "id": "s2", "title": "凝結", "role": "建立概念", "task": "步驟",
+      "narration": "水蒸氣到了高空變冷，凝結成小水滴，聚在一起就是雲。",
+      "visual_intent": "上升的水氣在高處聚成一朵低多邊形雲，雲慢慢變大變灰",
+      "duration_sec": 7,
+      "hero_state": "小島上方長出雲",
+      "shot": "中景", "camera": "升起並推近到雲 radius 7→5",
+      "composition": "雲在上 35%，小島在下方只露出上半",
+      "key_motion": "雲由小變大、顏色由白變灰",
+      "signature": "雲的面一塊一塊長出",
+      "native_move": "",
+      "transition_out": "拉遠回到全景",
+      "check_times": [10, 13.5],
+      "on_screen": [{"text": "凝結", "in": 0.5, "out": 7, "kind": "label"}],
+      "assets": [], "lighting": "主光轉冷"
+    },
+    {
+      "id": "s3", "title": "降水", "role": "統整", "task": "因果",
+      "narration": "雲太重了，水滴落下變成雨，流回大海，再重新開始。",
+      "visual_intent": "雨滴從雲落到山上，沿著河道流回海裡；最後三個標籤一起出現成一個循環",
+      "duration_sec": 8,
+      "hero_state": "雲下雨，河流亮起，三個標籤圍成圈",
+      "shot": "遠景", "camera": "拉遠並環繞 0°→40°",
+      "composition": "小島居中，三個標籤在模型周圍成三角形",
+      "key_motion": "雨滴落下、河道由上往下亮起",
+      "signature": "三個標籤用箭頭連成一圈",
+      "native_move": "X 光透視",
+      "transition_out": "停住",
+      "check_times": [17, 21],
+      "on_screen": [{"text": "降水", "in": 0.5, "out": 8, "kind": "label"}],
+      "assets": [], "lighting": "主光回到暖色"
+    }
+  ]
+}

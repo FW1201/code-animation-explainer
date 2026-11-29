@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>水循環（low-poly 範例）</title>
+<link rel="stylesheet" href="../style/tokens.css"><link rel="stylesheet" href="../style/kit.css">
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+  #gl { position: absolute; inset: 0; }
+  .tag { position: absolute; left: 0; top: 0; translate: -50% -100%; }
+  .kicker { position: absolute; left: var(--safe); top: 64px; }
+  .ttl { position: absolute; left: var(--safe); top: 112px; }
+</style></head>
+<body>
+<div class="stage tex-lowpoly">
+  <div id="gl"></div>
+  <div class="kicker">自然・水循環</div>
+  <h1 class="t-h1 ttl" id="ttl">蒸發</h1>
+  <div class="el-label tag" id="tg1">蒸發</div>
+  <div class="el-label tag" id="tg2">凝結</div>
+  <div class="el-label tag" id="tg3">降水</div>
+  <div class="caption-bar" id="cap"></div>
+</div>
+<!-- three.min.js 與 three-kit.js：style_apply.py 會複製到 style/；範例直接引用 skill 裡的同一份，避免重複放 600KB -->
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../style/tokens.js"></script>
+<script src="../../../skills/edu-motion-studio/assets/vendor/three.min.js"></script>
+<script src="../../../skills/edu-motion-studio/assets/styles/three-kit.js"></script>
+<script src="timing.js"></script>
+<script>
+const T = window.TIMING, X = TK.THREE;
+function AT(a, b) {
+  const list = b ? T.scenes.filter(s => s.id === a) : T.scenes, kw = b || a;
+  for (const s of list) { const i = s.chars.join('').indexOf(kw); if (i >= 0) return +(s.start + s.lead + s.starts[i]).toFixed(3); }
+  throw new Error('AT 找不到：' + kw);
+}
+const S = id => T.scenes.find(s => s.id === id);
+const K = TK.stage('#gl', { width: 1920, height: 1080, distance: 15, camHeight: 5, fov: 32, keyColor: 'hl', rimColor: 'primary' });
+K.camera.lookAt(0, 1.4, 0);
+
+// ── 小島模型（全部 seed 固定）──
+const sea = K.add(TK.lowpoly(new X.CylinderGeometry(4.2, 4.4, 0.4, 10, 1), { seed: 2, jitter: 0.12 }), TK.mat('primary'), [0, -0.2, 0]);
+const land = K.add(TK.lowpoly(new X.ConeGeometry(2.2, 2.6, 7, 3), { seed: 5, jitter: 0.18 }), TK.mat('accent-2'), [1.0, 1.1, -0.4]);
+const peak = K.add(TK.lowpoly(new X.ConeGeometry(0.7, 0.8, 6, 1), { seed: 6, jitter: 0.06 }), TK.mat('surface'), [1.0, 2.25, -0.4]);
+const sun = K.add(TK.lowpoly(new X.IcosahedronGeometry(0.55, 1), { seed: 9, jitter: 0.04 }), TK.mat('accent', { emissive: TK.color('accent'), emissiveIntensity: 0 }), [3.4, 4.2, -2]);
+const cloudMat = TK.mat('surface', { transparent: true });
+const cloud = new X.Group();
+[[-0.6, 0, 0, 0.7], [0.1, 0.25, 0.1, 0.9], [0.8, 0, -0.1, 0.65], [0.2, -0.15, 0.4, 0.6]].forEach(([x, y, z, r], i) =>
+  cloud.add(new X.Mesh(TK.lowpoly(new X.IcosahedronGeometry(r, 0), { seed: 20 + i, jitter: 0.08 }), cloudMat)).position.set(x, y, z));
+K.add(cloud, null, [-0.8, 3.4, 0.2]);
+// 河道（X 光透視時亮起）
+const river = K.add(new X.TubeGeometry(new X.CatmullRomCurve3([[1.0, 2.0, 0.3], [0.4, 1.2, 0.9], [-0.4, 0.4, 1.4], [-1.4, 0.05, 1.8]].map(p => new X.Vector3(...p))), 24, 0.08, 5),
+  TK.mat('primary', { emissive: TK.color('primary'), emissiveIntensity: 0 }));
+// 水氣（上升的小方塊）與雨滴：位置是時間的函數
+const vapor = Array.from({ length: 10 }, (_, i) => K.add(new X.BoxGeometry(0.14, 0.14, 0.14), TK.mat('surface', { transparent: true }), [-2.4 + (i % 5) * 0.45, 0, -0.6 + Math.floor(i / 5) * 0.9]));
+const rain = Array.from({ length: 14 }, (_, i) => K.add(new X.BoxGeometry(0.05, 0.22, 0.05), TK.mat('primary'), [-1.4 + (i % 7) * 0.35, 3.2, -0.2 + Math.floor(i / 7) * 0.5]));
+const R = TK.rng(42), vOff = vapor.map(() => R()), rOff = rain.map(() => R());
+
+// ── 時間軌道 ──
+const s1 = S('s1').start, s2 = S('s2').start, s3 = S('s3').start, END = T.total;
+K.track(0, 1.6, TK.assemble([sea, land, peak]), 'power3.out');
+K.track(0, s2, TK.orbit(K.camera, { radius: 15, from: -30, to: 0, height: 4, target: [0, 1.4, 0] }), 'sine.inOut');
+K.track(AT('s1', '太陽'), AT('s1', '太陽') + 1, p => { sun.material.emissiveIntensity = 0.8 * p; K.lights.key.intensity = 1.4 + 1.2 * p; }, 'power2.out');
+K.track(AT('s1', '水蒸氣'), s3, (p, t) => vapor.forEach((v, i) => {          // 上升、變透明、循環 3 次（有限次數）
+  const local = Math.max(0, t - AT('s1', '水蒸氣')), q = ((local / 2.2) + vOff[i]) % 1, alive = local > 0 && local < 3 * 2.2;
+  v.visible = alive; v.position.y = 0.1 + q * 3.2; v.material.opacity = 1 - q;
+}), 'none');
+K.track(0, 0.01, () => { cloud.scale.setScalar(0.001); cloud.visible = false; }, 'none');
+K.track(AT('s2', '凝結'), AT('s2', '雲') + 0.8, p => { cloud.visible = p > 0; cloud.scale.setScalar(0.2 + 0.8 * p); }, 'back.out');
+K.track(AT('s2', '聚在'), s3 + 1, p => cloudMat.color.copy(TK.color('surface')).lerp(TK.color('ink-2'), 0.55 * p), 'power2.inOut');
+K.track(s2, s2 + 3, TK.orbit(K.camera, { radius: 15, radiusTo: 11, from: 0, to: 10, height: 4, heightTo: 3, target: [0, 2.4, 0] }), 'power2.inOut');
+K.track(s3, s3 + 3, TK.orbit(K.camera, { radius: 11, radiusTo: 16, from: 10, to: 40, height: 3, heightTo: 4.5, target: [0, 1.4, 0] }), 'power2.inOut');
+K.track(AT('s3', '落下'), END, (p, t) => rain.forEach((r, i) => {
+  const local = Math.max(0, t - AT('s3', '落下')), q = ((local / 0.9) + rOff[i]) % 1;
+  r.visible = local > 0 && local < 6; r.position.y = 3.2 - q * 2.6;
+}), 'none');
+K.track(AT('s3', '流回'), AT('s3', '流回') + 1.4, p => { river.material.emissiveIntensity = 0.9 * p; }, 'power2.out');
+K.label('#tg1', sea, [-2.2, 1.2, 0]);
+K.label('#tg2', cloud, [1.6, 0.4, 0]);
+K.label('#tg3', land, [-0.2, 1.9, 0.4]);
+
+// ── HTML 層：標題與標籤進場、字幕 ──
+const tl = gsap.timeline({ paused: true });
+gsap.set(['#tg1', '#tg2', '#tg3'], { autoAlpha: 0 });
+tl.to('#tg1', M.pop({ autoAlpha: 1 }), AT('s1', '水蒸氣'))
+  .set('#ttl', { textContent: '凝結' }, s2).to('#tg2', M.pop({ autoAlpha: 1 }), AT('s2', '凝結'))
+  .set('#ttl', { textContent: '降水' }, s3).to('#tg3', M.pop({ autoAlpha: 1 }), AT('s3', '雨'))
+  .set('#ttl', { textContent: '水循環' }, AT('s3', '重新開始'));
+const cap = document.getElementById('cap');
+function caption(t) { const c = T.cues.find(c => t >= c.t0 && t < c.t1); cap.textContent = c ? c.text : ''; cap.style.visibility = c ? 'visible' : 'hidden'; }
+window.__duration = T.total;
+window.__seek = t => { tl.seek(t, false); K.seek(t); caption(t); };
+document.fonts.ready.then(() => { window.__seek(0); window.__ready = true; });
+</script>
+</body></html>

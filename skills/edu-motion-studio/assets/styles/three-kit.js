@@ -7,7 +7,7 @@
  * 需要：three.min.js（assets/vendor，style_apply.py 會複製到 style/）、tokens.js（window.STYLE）。
  * 渲染：node render_seek.mjs page.html out.mp4 --gl
  *
- *   const K = TK.stage('#gl', { fov: 35 });                 // 讀 STYLE.color 當背景、主光、輪廓光
+ *   const K = TK.stage('#gl', { fov: 35, distance: 6, camHeight: 1.5 });  // width/height 是畫布像素；讀 STYLE.color 當背景、主光、輪廓光
  *   const heart = K.add(TK.lowpoly(new THREE.IcosahedronGeometry(1, 2), { seed: 3, jitter: 0.08 }), TK.mat('accent'));
  *   K.track(0, 2, p => heart.scale.setScalar(p), 'back.out');
  *   K.track(2, 6, TK.orbit(K.camera, { radius: 6, from: -30, to: 60, height: 1.5 }), 'sine.inOut');
@@ -87,7 +87,7 @@
     const scene = new T.Scene();
     if (!o.transparent) scene.background = color(o.bg || 'bg');
     const camera = new T.PerspectiveCamera(o.fov || 35, W / H, 0.1, 200);
-    camera.position.set(0, o.height == null ? 1.5 : o.height, o.distance || 6);
+    camera.position.set(0, o.camHeight == null ? 1.5 : o.camHeight, o.distance || 6);
     camera.lookAt(0, 0, 0);
     // 主光（暖）＋輪廓光（冷）＋環境光：電影感風格只調強度，不加光源
     const key = new T.DirectionalLight(color(o.keyColor || 'surface'), o.key == null ? 2.2 : o.key);
