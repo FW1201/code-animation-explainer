@@ -98,6 +98,10 @@ def checks():
     add('參考影片', 'scenedetect＋opencv', has_py('scenedetect') and has_py('cv2'), False, how('pip', '"scenedetect[opencv]"'), '切點更準、每鏡頭動態分類（沒有就退回 ffmpeg）')
     add('參考影片', 'youtube-transcript-api', has_py('youtube_transcript_api'), False, how('pip', 'youtube-transcript-api'), '抓 YouTube 字幕（沒有就用 yt-dlp 字幕）')
     add('選用（可略）', 'opencc', has_py('opencc'), False, how('pip', 'opencc-python-reimplemented'), 'tts_elevenlabs.py --t2s')
+    sys.path.insert(0, HERE)
+    import keys
+    for env, what in (('ELEVENLABS_API_KEY', 'API 路線配音（用連接器可略）'), ('GEMINI_API_KEY', 'Veo 影片素材（選用）')):
+        add('金鑰（選用）', env, keys.get(env), False, f'python "{os.path.join(HERE, "setup_keys.py")}"（在自己的終端機執行）', what)
     if os.path.exists('.env'):
         gi = open('.gitignore', encoding='utf-8').read() if os.path.exists('.gitignore') else ''
         add('安全', '.env 已列入 .gitignore', re.search(r'^\.env\b', gi, re.M), True, "echo .env >> .gitignore", 'API key 不能進版控')

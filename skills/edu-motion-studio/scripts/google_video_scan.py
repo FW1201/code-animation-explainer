@@ -9,7 +9,7 @@
 選項：
   --project ID       只掃這個專案（預設：gcloud 目前專案＋你能看到的前 20 個專案）
   --region us-central1
-  --api-key-env GEMINI_API_KEY   同時檢查 Gemini API（AI Studio key，從環境變數讀，不印出）
+  --api-key-env GEMINI_API_KEY   同時檢查 Gemini API（setup_keys.py 存的 key 或環境變數，不印出）
   --json             機器可讀
 
 輸出的表格可以直接貼回對話，裡面沒有任何秘密。
@@ -88,38 +88,18 @@ def scan_vertex(project_arg, region):
     return out
 
 
-REASONS = {
-    'API_KEY_SERVICE_BLOCKED': '這把 key 有「API 限制」，沒有允許 Generative Language API：到 Google Cloud Console → API 和服務 → 憑證 → 這把 key → API 限制，改成「不限制」或勾選 Generative Language API；或直接在 AI Studio 重新建立一把 key',
-    'API_KEY_INVALID': 'key 無效或已刪除：到 AI Studio 重新建立',
-    'SERVICE_DISABLED': '這個專案沒有啟用 Generative Language API：到 Cloud Console 啟用它（或在 AI Studio 建立 key 會自動啟用）',
-    'CREDENTIALS_MISSING': '請求沒有帶到 key：環境變數沒設，或雲端環境的 Network secret 沒有設在 generativelanguage.googleapis.com／x-goog-api-key',
-}
-
-
 def scan_gemini(env):
-    key = os.environ.get(env)
-    if not key:
-        # 雲端環境的 Network secret 會由代理在送出時替換這個 header；本機沒有代理時會回 API_KEY_INVALID
-        key = 'injected-by-proxy'
-    models, page = [], ''
-    while True:
-        st, body = http('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200' + (f'&pageToken={page}' if page else ''),
-                        {'x-goog-api-key': key})
-        if st != 200:
-            err = body.get('error', {})
-            reason = next((d.get('reason') for d in err.get('details', []) if d.get('reason')), err.get('status', ''))
-            if key == 'injected-by-proxy' and reason == 'API_KEY_INVALID':
-                return {'ok': False, 'error': f'沒有設定環境變數 {env}，也沒有雲端環境代理替換 key'}
-            return {'ok': False, 'error': f'HTTP {st} {reason}：{REASONS.get(reason, err.get("message", "")[:160])}'}
-        for m in body.get('models', []):
-            name = m.get('name', '').split('/')[-1]
-            meth = m.get('supportedGenerationMethods', [])
-            if 'veo' in name or 'predictLongRunning' in meth or 'video' in name.lower() or 'omni' in name.lower():
-                models.append({'model': name, 'methods': meth, 'display': m.get('displayName')})
-        page = body.get('nextPageToken')
-        if not page:
-            break
-    return {'ok': True, 'models': models}
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import keys
+    key = keys.get(env)
+    via_proxy = not key
+    # 雲端環境的 Network secret 會由代理在送出時替換這個 header；本機沒有代理時會回 API_KEY_INVALID
+    ok, msg, models = keys.gemini_models(key or 'injected-by-proxy')
+    if not ok and via_proxy and 'API_KEY_INVALID' in msg:
+        return {'ok': False, 'error': f'沒有設定 {env}：在自己的終端機跑 python scripts/setup_keys.py gemini'}
+    if not ok:
+        return {'ok': False, 'error': msg}
+    return {'ok': True, 'models': models, 'note': msg}
 
 
 def main():

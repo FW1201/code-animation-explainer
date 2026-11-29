@@ -225,3 +225,19 @@ def test_style_to_remotion(run, tmp_path):
     assert p['theme']['id'] == 'kinetic-type' and p['theme']['color']['primary'].startswith('#')
     assert len(p['scenes']) == 9 and p['cues'] and any(s['anchors'] for s in p['scenes'])
     assert abs(p['scenes'][1]['start'] - (p['scenes'][0]['start'] + p['scenes'][0]['dur'])) < 0.01
+
+
+def test_keys_lookup_order(tmp_path, monkeypatch):
+    import importlib
+    import keys
+    importlib.reload(keys)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv('DEMO_KEY', raising=False)
+    monkeypatch.setattr(keys, 'USER_ENV', str(tmp_path / 'user.env'))
+    assert keys.get('DEMO_KEY') is None
+    (tmp_path / 'user.env').write_text('DEMO_KEY=from-user\n', encoding='utf-8')
+    assert keys.get('DEMO_KEY', with_source=True) == ('from-user', str(tmp_path / 'user.env'))
+    (tmp_path / '.env').write_text('DEMO_KEY="from-project"\n', encoding='utf-8')
+    assert keys.get('DEMO_KEY') == 'from-project'
+    monkeypatch.setenv('DEMO_KEY', 'from-env')
+    assert keys.get('DEMO_KEY') == 'from-env'

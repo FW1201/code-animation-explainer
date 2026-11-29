@@ -46,7 +46,7 @@ description: 引導使用者（特別是老師）用「程式碼」製作有配�
 | ② 腳本＋分鏡 | 不要直接寫動畫程式。先寫 `script.md`（逐字旁白＋〔畫面〕）與 `storyboard.json`：頂層 `style`、`hero_elements`、`delivery_promise`、`taste_profile`；每幕分鏡卡 `role／task／hero_state／shot／camera／composition／key_motion／signature／native_move／transition_out／check_times／on_screen／assets／sfx`。**先擺定格幀，再編動作**。錄音前過內容關卡；**使用者確認腳本後才花錢配音**。 | `script.md`、`storyboard.json`、`facts.md` | `storyboard-craft.md`、`review-gates.md` 關卡 1、`assets/storyboard.template.json` |
 | ②-1 分鏡體檢 | `slideshow_risk.py`（平均 < 3.0、任一維度 < 4.5）＋`variation_check.py`（0 違規）；依報告列出的幕號改分鏡卡 | `storyboard-review.md` | `taste-profile.md` |
 | ②-2 方向板 | 三套邏輯各做一張（輪盤／標杆遷移／最佳設計師；有參考影片時加 ④ 照這支做），溫度拉開、版面骨架不同，用真實腳本內容截圖，**停下等選擇**。選定後 `style_apply.py` 產生 `style/`，讀風格卡語法（`essence／not／native_moves／camera_vocab／pitfalls／assets`），寫 TREATMENT 與不重複檢查。 | `direction-approved.md`、`style/tokens.json` | `direction-boards.md`、`style-library.md`、`style-system.md` |
-| ③ 配音 | 中文預設 `eleven_v3`、送繁體原文。連接器（免 key）或 `.env` 的 key（**絕不請使用者把 key 貼進對話**）。試聽選聲 → 估價同意 → 逐幕生成 → 對時。**讀音檢核必做**：`pron_check.py` 讀錯 0、缺檔 0；不要用 Whisper 文字稿判斷「唸對了」。校正階梯：避開多音字 → 重錄擇優 → `tts` 同音字繞過 → 改寫句子。 | `vo/`、讀音報告 | `voice-tts.md` |
+| ③ 配音 | 中文預設 `eleven_v3`、送繁體原文。連接器（免 key）或 `setup_keys.py` 設定精靈（`api-keys.md`；**絕不請使用者把 key 貼進對話**）。試聽選聲 → 估價同意 → 逐幕生成 → 對時。**讀音檢核必做**：`pron_check.py` 讀錯 0、缺檔 0；不要用 Whisper 文字稿判斷「唸對了」。校正階梯：避開多音字 → 重錄擇優 → `tts` 同音字繞過 → 改寫句子。 | `vo/`、讀音報告 | `voice-tts.md` |
 | ④ 素材 | 真實截圖用 `shoot.mjs`（遇機器人驗證就換來源，不繞過）；照片圖示用 `data-as` 標記、`AS.apply()` 對齊風格；Excalidraw 圖用 `excalidraw_prep.py`；取不到就放**誠實的佔位**；每個素材記來源與日期；配樂 `bgm.py`。 | 素材＋出處 | `visual-resources.md`、`sketch-layer.md` |
 | ⑤ 畫面 | **不要做成帶配音的 PPT**：1–2 個 hero element 貫穿、共享元素換幕、任一幀都在動、easing 與停留是底線。只用 tokens、`M.*`、`.t-*`、`.el-*`、`SK.*`、`AS.*`、`kit.css` 元件。一幕一檔，時間錨定 `AT("關鍵字")`；禁止 `Math.random()`、`Date.now()`、無限重複。**自我修正迴圈**：寫一幕 → `style_lint.py` 0 錯 → `check_times` 截圖 → 自己看（≤3 個活躍元素）→ 修。**先給一幕樣片確認再量產**。 | `compositions/` | `motion-language.md`、`style-system.md` §2.3、`engines.md`、`prompt-framework.md` |
 | ⑥ 字幕 | `build_captions.py`（腳本原文為準、句讀斷句、每行約 16 字、最多 2 行）→ `read_check.py`；字幕樣式屬於風格（`caption`）。 | `captions.srt` | `captions-sync.md` |
@@ -94,6 +94,7 @@ description: 引導使用者（特別是老師）用「程式碼」製作有配�
 | 3D 模型、可拆解、X 光透視（three-kit） | `three-3d.md` |
 | 8 參數提示詞 | `prompt-framework.md`、`assets/prompt-template.md` |
 | 配音、讀音檢核與校正 | `voice-tts.md` |
+| API 金鑰設定（連接器、設定精靈、雲端環境） | `api-keys.md` |
 | 字幕與音畫同步 | `captions-sync.md` |
 | 配樂與音效 | `audio-design.md` |
 | Vox 風、皮影風細節 | `vox-style.md`、`puppet-style.md` |

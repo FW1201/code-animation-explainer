@@ -10,7 +10,7 @@
                              eleven_v3 送繁體原文讀音較準，不建議開。
     --sample "一段文字"       只生成試聽檔 vo/sample-<voice>.mp3；--voice 可給多個 id 一次比較多個聲音，
                              並印出每個聲音的實測語速（字／秒），用來估算片長。
-- API key 從環境變數或 .env 的 ELEVENLABS_API_KEY 讀取；請勿寫進程式或貼到對話。
+- API key 用 setup_keys.py 設定（環境變數 → .env → ~/.config/edu-motion-studio/.env）；請勿寫進程式或貼到對話。
 - 輸出 vo/<id>.mp3 與 vo/<id>.align.json；多版本時全部保留在 vo/takes/，報告在 vo/takes-report.json。
 - 已存在的幕會跳過；列出幕 id 可強制重錄。
 - storyboard 有 `tts` 欄位時送 tts（同音字繞過唸錯），align.json 的字會逐字換回 `narration`，字幕與 AT() 仍用正確用字；
@@ -25,13 +25,11 @@ PLAIN = lambda t: re.sub(r'\[\w+\]|[\s，。、：；！？「」『』（）〈
 
 
 def load_key():
-    key = os.environ.get('ELEVENLABS_API_KEY')
-    if not key and os.path.exists('.env'):
-        for line in open('.env', encoding='utf-8'):
-            if line.startswith('ELEVENLABS_API_KEY='):
-                key = line.split('=', 1)[1].strip().strip('"\'')
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import keys
+    key = keys.get('ELEVENLABS_API_KEY')
     if not key:
-        sys.exit('找不到 ELEVENLABS_API_KEY：請在 .env 加上 ELEVENLABS_API_KEY=你的key')
+        sys.exit('找不到 ELEVENLABS_API_KEY：在你自己的終端機跑 python scripts/setup_keys.py elevenlabs（會開網頁、貼上、驗證、存好）')
     return key
 
 

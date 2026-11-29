@@ -1,0 +1,56 @@
+# API 金鑰：最簡單的設定方式
+
+**什麼時候讀**：要配音（ElevenLabs）或要用 Google Veo 生成影片素材，而使用者還沒設定時。
+**鐵律**：絕不請使用者把 key 貼進對話；key 只在使用者自己的終端機、或雲端環境的設定頁輸入。
+
+## 依情況選一條（由簡單到進階）
+
+| 情況 | 做法 | 使用者要做的事 |
+|---|---|---|
+| 只要配音 | **ElevenLabs 連接器**（不用 key） | Claude「設定 → 連接器」→ ElevenLabs → 連接、登入 |
+| 在自己電腦用 Claude Code（最常見） | **設定精靈** `setup_keys.py` | 開終端機貼一行指令，照提示在網頁拿 key、貼回終端機，精靈會立刻驗證 |
+| 在 claude.ai/code 雲端環境 | **Network secret** | 環境設定 → Network secrets 新增一筆（見下） |
+| 有 GCP 專案與額度（學校、教育計畫 credit） | **Vertex AI**（`gcloud auth application-default login`） | 第二輪 Veo 工具支援；先用 `google_video_scan.py` 看能用哪些模型 |
+
+## 設定精靈（本機）
+
+```bash
+python scripts/setup_keys.py gemini
+```
+
+精靈會：
+1. 用瀏覽器打開取得 key 的網頁，列出 3–4 個步驟；
+2. 請使用者在**終端機**貼上 key（畫面不顯示，不經過對話）；
+3. **立刻做一次唯讀驗證**（列出模型，不花錢），錯誤用中文說明怎麼修；
+4. 存到 `~/.config/edu-motion-studio/.env`（權限 600，所有專案共用）；加 `--project` 改存在專案的 `.env` 並自動加進 `.gitignore`。
+
+之後所有腳本都從這裡讀：環境變數 → 專案 `.env` → `~/.config/edu-motion-studio/.env`（`scripts/keys.py`）。
+檢查：`python scripts/setup_keys.py --check`（不印出 key）。
+
+在 Claude Code 裡，Agent 不能替使用者輸入 key：請使用者開一個自己的終端機視窗執行上面那行，完成後回來說「好了」，Agent 再跑 `--check`。
+
+## 雲端環境（claude.ai/code）
+
+1. 點 session 標題列上的雲端環境名稱 → **Edit**。
+2. **Network secrets** 新增：
+
+   | 服務 | Host | Header |
+   |---|---|---|
+   | Gemini（Veo） | `generativelanguage.googleapis.com` | `x-goog-api-key` |
+   | ElevenLabs | `api.elevenlabs.io` | `xi-api-key` |
+
+3. 存檔後回來說「好了」；Agent 跑 `python scripts/setup_keys.py --check gemini` 驗證（代理會在送出時填上 key，Agent 看不到值）。
+
+## 常見錯誤（精靈與 `--check` 會自動翻譯）
+
+| 錯誤碼 | 意思 | 修法 |
+|---|---|---|
+| `API_KEY_SERVICE_BLOCKED` | key 有 API 限制、不允許 Gemini API（常見於在 Cloud Console 建的 key） | **在 AI Studio 重建一把 key**；或在 Cloud Console 憑證頁把 Generative Language API 加進允許清單 |
+| `API_KEY_INVALID` | key 打錯、刪除 | 重新複製或重建 |
+| `SERVICE_DISABLED` | 專案沒啟用 Gemini API | AI Studio 建 key 會自動啟用 |
+| 看得到 key 但沒有 Veo 模型 | 專案沒開帳單 | AI Studio → Billing 開啟帳單 |
+
+## 費用與確認
+
+- 驗證、列模型：免費。
+- 配音與影片生成會花錢：每次生成前先估價、等使用者同意（`voice-tts.md`、Veo 工具的估價關卡）。
