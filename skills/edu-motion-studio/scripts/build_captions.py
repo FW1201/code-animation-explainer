@@ -65,7 +65,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('storyboard'); ap.add_argument('--vo', default='vo'); ap.add_argument('--out', default='captions')
     ap.add_argument('--lead', type=float, default=0.5); ap.add_argument('--tail', type=float, default=0.7)
+    ap.add_argument('--beats', help='bgm.py --beats 的節拍格線：每幕結尾延長到下一拍，讓切點踩在拍子上（storyboard 某幕 beat_sync: false 可略過）')
     a = ap.parse_args()
+    beats = json.load(open(a.beats, encoding='utf-8'))['beats'] if a.beats else None
     sb = json.load(open(a.storyboard, encoding='utf-8'))
     os.makedirs(a.out, exist_ok=True)
     t, cues, tl = 0.0, [], []
@@ -75,6 +77,11 @@ def main():
         al = json.load(open(os.path.join(a.vo, f"{s['id']}.align.json"), encoding='utf-8'))['alignment']
         c, st, et = al['characters'], al['character_start_times_seconds'], al['character_end_times_seconds']
         dur = a.lead + et[-1] + a.tail
+        if beats and s.get('beat_sync', True):  # 延長留白到下一拍（最多多停一拍），切點踩拍
+            end = t + dur
+            nxt = next((b for b in beats if b >= end - 1e-6), None)
+            if nxt is not None:
+                dur = nxt - t
         base = t + a.lead
         scene_cues = []
         for g in split(strip_tags(c, st, et)):

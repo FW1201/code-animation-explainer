@@ -14,6 +14,7 @@
   tokens.json  解析後的風格卡（style_lint.py 用它檢查場景有沒有偏離風格）
   kit.css      視覺元件庫（材質、卡片、截圖卡、螢光筆、手繪線、字幕條…）
   assets.js    素材對齊：AS.photo（照片濾鏡＋外框）、AS.icon（圖示線寬顏色、手寫重畫）、AS.recolor（插畫換風格色）
+  beat.js      節拍錨點 BEAT(n)／BAR(n)／SNAP(t)（配合 bgm.py --beats）；patterns.js 紋樣、physics.js 決定性物理、pixel.js 像素精靈（有用到才載入）
   three-kit.js＋three.min.js  3D 風格（engine: three，或加 --three）：TK.stage／TK.orbit／TK.explode／TK.xray…，逐格決定性
   sketch.js＋rough.js  手寫感圖層：SK.rect／SK.arrow／SK.text…（參數讀風格卡 sketch 欄，seed 固定），SK.excalidraw 匯入 Excalidraw 圖
   board.html   1920×1080 風格板：範例畫面＋色票（含對比度）＋字級＋動態參數。截圖後就是方向板
@@ -613,6 +614,9 @@ def main():
     shutil.copy(os.path.join(STYLES, 'sketch.js'), os.path.join(a.out, 'sketch.js'))
     shutil.copy(os.path.join(STYLES, '..', 'vendor', 'rough.js'), os.path.join(a.out, 'rough.js'))
     shutil.copy(os.path.join(STYLES, 'assets.js'), os.path.join(a.out, 'assets.js'))
+    for extra_js in ('beat.js', 'patterns.js', 'physics.js', 'pixel.js'):  # 選用 helper：有用到才在頁面載入
+        if os.path.exists(os.path.join(STYLES, extra_js)):
+            shutil.copy(os.path.join(STYLES, extra_js), os.path.join(a.out, extra_js))
     shutil.copy(os.path.join(STYLES, 'sample-photo.jpg'), os.path.join(a.out, 'sample-photo.jpg'))
     open(os.path.join(a.out, 'board.html'), 'w', encoding='utf-8').write(board_html(s, smp))
     extra = ''

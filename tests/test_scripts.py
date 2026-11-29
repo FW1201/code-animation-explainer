@@ -184,3 +184,29 @@ def test_three_kit_deterministic(run, tmp_path):
     for a, b in zip(*shots):
         assert a.read_bytes() == b.read_bytes(), a.name   # 同一時間點兩次渲染逐位元組相同
         assert a.stat().st_size > 20000                    # 不是空白畫面
+
+
+def _fake_vo(tmp_path):
+    vo = tmp_path / 'vo'
+    vo.mkdir()
+    for f in glob.glob(os.path.join(EXAMPLE, 'vo', '*.align.json')):
+        shutil.copy(f, vo)
+        w = wave.open(str(vo / (os.path.basename(f).split('.')[0] + '.wav')), 'wb')
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(8000); w.writeframes(b'\0\0' * 800); w.close()
+    return vo
+
+
+def test_beat_grid_snaps_cuts(run, tmp_path):
+    pytest.importorskip('numpy')
+    vo, sb = _fake_vo(tmp_path), os.path.join(EXAMPLE, 'storyboard.json')
+    beats = tmp_path / 'beats.json'
+    assert run('bgm.py', 120, tmp_path / 'b.wav', '--mode', 'chip', '--beats', beats).returncode == 0
+    assert (tmp_path / 'beats.js').read_text(encoding='utf-8').startswith('// bgm.py')
+    html = os.path.join(EXAMPLE, 'compositions')
+    for snap, want in ((False, 1), (True, 0)):
+        cap = tmp_path / f'cap{snap}'
+        extra = ['--beats', beats] if snap else []
+        assert run('build_captions.py', sb, '--vo', vo, '--out', cap, *extra).returncode == 0
+        r = run('sync_check.py', sb, '--html', html, '--cues', cap / 'cues.json', '--vo', vo,
+                '--beats', beats, '--timeline', cap / 'timeline.json')
+        assert r.returncode == want, r.stdout

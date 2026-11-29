@@ -5,8 +5,10 @@
   1. 畫面裡每個 AT("關鍵字") ／ AT("幕", "關鍵字") 的關鍵字，都還存在於旁白中（改寫句子後最常壞的地方）
   2. 字幕（captions/cues.json）的文字都來自 narration，沒有混進 tts 用的同音字（例：手慧風）
   3. 每一幕都有配音檔（vo/<幕>.mp3 或 .wav）
+  4. （有 --beats 時）幕與幕的切點落在拍子上（±1 格）；storyboard 某幕寫 "beat_sync": false 可略過
 用法：
   python sync_check.py storyboard.json --html compositions/ --cues captions/cues.json --vo vo/
+  python sync_check.py storyboard.json … --beats style/beats.json --timeline captions/timeline.json --fps 30
 有任何一項不通過時結束碼為 1。
 """
 import argparse, json, os, re, sys
@@ -33,8 +35,12 @@ def main():
     ap.add_argument('--html', nargs='*', default=['compositions'])
     ap.add_argument('--cues', default='captions/cues.json')
     ap.add_argument('--vo', default='vo')
+    ap.add_argument('--beats', help='bgm.py --beats 產生的節拍格線（檢查切點踩拍）')
+    ap.add_argument('--timeline', default='captions/timeline.json')
+    ap.add_argument('--fps', type=float, default=30)
     a = ap.parse_args()
-    scenes = [s for s in json.load(open(a.storyboard, encoding='utf-8'))['scenes'] if s.get('narration')]
+    sb_all = json.load(open(a.storyboard, encoding='utf-8'))['scenes']
+    scenes = [s for s in sb_all if s.get('narration')]
     nar = {s['id']: s['narration'] for s in scenes}
     allnar = ''.join(nar.values())
     bad = 0
@@ -77,6 +83,23 @@ def main():
     for s in scenes:
         if not any(os.path.exists(os.path.join(a.vo, s['id'] + e)) for e in ('.mp3', '.wav')):
             bad += 1; print(f"   ✗ {s['id']}：{a.vo}/ 裡沒有 {s['id']}.mp3 或 .wav")
+
+    if a.beats:
+        print('4. 切點踩拍')
+        g = json.load(open(a.beats, encoding='utf-8'))
+        if not os.path.exists(a.timeline):
+            bad += 1; print(f'   ✗ 找不到 {a.timeline}（build_captions.py 產生）')
+        else:
+            tl = json.load(open(a.timeline, encoding='utf-8'))
+            skip = {s['id'] for s in sb_all if s.get('beat_sync') is False}
+            tol = 1 / a.fps + 1e-6
+            for x in tl[1:]:
+                if x['id'] in skip:
+                    continue
+                near = min(g['beats'], key=lambda b: abs(b - x['start']))
+                if abs(near - x['start']) > tol:
+                    bad += 1; print(f"   ✗ {x['id']} 從 {x['start']:.3f} 秒開始，最近的拍子在 {near:.3f} 秒（差 {abs(near - x['start']):.3f} 秒）→ 調整 lead／tail 或用 SNAP()")
+            print(f"   {g['bpm']} BPM，檢查 {len(tl) - 1} 個切點")
 
     print(f'\n{"全部通過" if not bad else f"{bad} 個問題"}')
     sys.exit(1 if bad else 0)
