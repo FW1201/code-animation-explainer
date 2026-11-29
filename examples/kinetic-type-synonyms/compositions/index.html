@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>跟／對／給（kinetic-type 範例）</title>
+<link rel="stylesheet" href="../style/tokens.css"><link rel="stylesheet" href="../style/kit.css">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+  .stage { position: absolute; inset: 0; overflow: hidden; }
+  .cam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+  .big { position: absolute; left: 0; right: 0; text-align: center; font-family: var(--font-display); font-weight: var(--w-display);
+         font-size: var(--fs-stat); line-height: 1; color: var(--ink); }
+  .q { position: absolute; left: 0; right: 0; top: 1380px; text-align: center; }
+  .sent { position: absolute; left: 0; right: 0; top: 640px; display: flex; justify-content: center; align-items: baseline; gap: 24px;
+          font-family: var(--font-display); font-weight: var(--w-display); font-size: var(--fs-h1); color: var(--ink); }
+  .slot { position: relative; width: 190px; height: 170px; overflow: hidden; display: inline-block; vertical-align: baseline;
+          border-bottom: var(--ink-width) solid var(--ink-2); }
+  .slot span { position: absolute; left: 0; right: 0; text-align: center; color: var(--primary); font-size: 1.15em; top: 0; }
+  .tail { display: inline-grid; min-width: 160px; white-space: nowrap; }
+  .tail > span { grid-area: 1 / 1; }
+  svg.arrows { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  .row { position: absolute; left: 0; right: 0; top: 700px; display: flex; justify-content: space-around; padding: 0 60px; }
+  .row .ch { font-family: var(--font-display); font-weight: var(--w-display); font-size: var(--fs-stat); color: var(--ink); text-align: center; width: 280px; }
+  .baseline { position: absolute; left: 80px; right: 80px; top: 1010px; height: var(--ink-width); background: var(--ink); transform-origin: 0 50%; }
+  .lbl { position: absolute; top: 1240px; width: 280px; text-align: center; }
+  .caption-bar { bottom: 150px; }
+</style></head>
+<body>
+<div class="stage portrait tex-paper">
+  <div class="cam" id="cam">
+    <!-- s1：三字直排 -->
+    <div id="s1">
+      <div class="big" id="c1" style="top:300px">跟</div>
+      <div class="big" id="c2" style="top:600px">對</div>
+      <div class="big" id="c3" style="top:900px">給</div>
+      <div class="q t-h1" id="q1"><span class="el-emph" id="q1e">差在哪？</span></div>
+    </div>
+    <!-- s2：同位替換 -->
+    <div id="s2">
+      <div class="sent" id="sent"><span>他</span><span class="slot"><span id="w1">跟</span><span id="w2">對</span><span id="w3">給</span></span><span>我</span>
+        <span class="tail"><span id="t1">說</span><span id="t2" style="opacity:0">笑</span><span id="t3" style="opacity:0">寫信</span></span></div>
+      <div class="t-h3 c-muted" id="k1" style="position:absolute;top:1120px;left:0;right:0;text-align:center">兩個人一起</div>
+      <div class="t-h3 c-muted" id="k2" style="position:absolute;top:1120px;left:0;right:0;text-align:center">朝著對方</div>
+      <div class="t-h3 c-muted" id="k3" style="position:absolute;top:1120px;left:0;right:0;text-align:center">送到對方那裡</div>
+    </div>
+    <!-- s3：基線對照 -->
+    <div id="s3">
+      <div class="row"><div class="ch" id="r1">跟</div><div class="ch" id="r2">對</div><div class="ch" id="r3">給</div></div>
+      <div class="baseline" id="base"></div>
+      <div class="lbl t-h3" id="l1" style="left:60px">雙向</div>
+      <div class="lbl t-h3" id="l2" style="left:400px">朝向</div>
+      <div class="lbl t-h3" id="l3" style="left:740px">送過去</div>
+    </div>
+    <svg class="arrows" id="arr">
+      <defs><marker id="hd" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>
+      <!-- s2 的三種箭頭（兩個人：左「他」右「我」） -->
+      <g id="a1"><path d="M300 980 H780" pathLength="1" stroke="var(--accent)" stroke-width="10" fill="none" marker-start="url(#hd)" marker-end="url(#hd)" class="dr"/></g>
+      <g id="a2"><path d="M300 980 H780" pathLength="1" stroke="var(--accent)" stroke-width="10" fill="none" marker-end="url(#hd)" class="dr"/></g>
+      <g id="a3"><path d="M300 980 H780" pathLength="1" stroke="var(--accent)" stroke-width="10" fill="none" marker-end="url(#hd)" class="dr"/>
+        <rect id="env" x="300" y="935" width="90" height="62" rx="6" fill="var(--surface)" stroke="var(--accent-2)" stroke-width="6"/>
+        <path d="M300 935 L345 970 L390 935" stroke="var(--accent-2)" stroke-width="6" fill="none"/></g>
+      <!-- s3 每個字下面的箭頭 -->
+      <g id="b1"><path d="M110 1150 H330" pathLength="1" stroke="var(--accent)" stroke-width="9" fill="none" marker-start="url(#hd)" marker-end="url(#hd)" class="dr"/></g>
+      <g id="b2"><path d="M450 1150 H670" pathLength="1" stroke="var(--accent)" stroke-width="9" fill="none" marker-end="url(#hd)" class="dr"/></g>
+      <g id="b3"><path d="M790 1150 H1010" pathLength="1" stroke="var(--accent)" stroke-width="9" fill="none" marker-end="url(#hd)" class="dr"/>
+        <rect x="790" y="1112" width="70" height="48" rx="5" fill="var(--surface)" stroke="var(--accent-2)" stroke-width="5" id="env2"/></g>
+    </svg>
+  </div>
+  <div class="caption-bar" id="cap"></div>
+</div>
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="../style/tokens.js"></script>
+<script src="timing.js"></script>
+<script>
+// ── 時間：timing.js（build.py 產生，估算語速；有配音後重跑會自動換成真實時間）
+const T = window.TIMING;
+function AT(a, b) {                       // AT("關鍵字") 或 AT("幕", "關鍵字")
+  const list = b ? T.scenes.filter(s => s.id === a) : T.scenes, kw = b || a;
+  for (const s of list) { const i = s.chars.join('').indexOf(kw); if (i >= 0) return +(s.start + s.lead + s.starts[i]).toFixed(3); }
+  throw new Error('AT 找不到：' + kw);
+}
+const S = id => T.scenes.find(s => s.id === id);
+const tl = gsap.timeline({ paused: true });
+gsap.set('.dr', { strokeDasharray: 1, strokeDashoffset: 1 });
+gsap.set(['#s2', '#s3', '#a1', '#a2', '#a3', '#b1', '#b2', '#b3', '#q1', '#k1', '#k2', '#k3', '#l1', '#l2', '#l3', '#w2', '#w3'], { autoAlpha: 0 });
+gsap.set(['#c1', '#c2', '#c3'], { y: -500, autoAlpha: 0 });
+gsap.set('#base', { scaleX: 0 });
+gsap.set('#q1e', { '--p': 0 });
+
+// s1：三字砸入（字是主角），問句推入
+tl.fromTo('#cam', { scale: 1.04 }, { scale: 1, duration: S('s1').dur, ease: 'none' }, 0);
+['跟', '對', '給'].forEach((w, i) => {
+  const t = AT('s1', w);
+  tl.to('#c' + (i + 1), M.pop({ y: 0, autoAlpha: 1 }), t - 0.1)
+    .fromTo('#cam', { y: 0 }, { y: 6, duration: 0.05, yoyo: true, repeat: 1, ease: 'none' }, t + 0.25);
+});
+tl.fromTo('#q1', { autoAlpha: 0, y: 80 }, M.in({ autoAlpha: 1, y: 0 }), AT('s1', '差在'))
+  .to('#q1e', { '--p': 1, duration: M.draw().duration, ease: M.draw().ease }, AT('s1', '哪裡'));
+
+// s1 → s2：「對」縮小飛進空格（共享元素）
+const s2 = S('s2').start;
+tl.to(['#c1', '#c3', '#q1'], M.out({ autoAlpha: 0 }), s2 - 0.45)
+  .to('#c2', M.move({ y: -60, scale: 0.55, autoAlpha: 0 }), s2 - 0.45)
+  .set('#s2', { autoAlpha: 1 }, s2)
+  .set('#s1', { autoAlpha: 0 }, s2 + 0.5)
+  .fromTo('#cam', { scale: 1 }, { scale: 1.12, duration: S('s2').dur, ease: 'none' }, s2);
+
+// s2：同位替換
+const swaps = [['跟我說', '#w1', '#t1', '#a1', '#k1'], ['對我笑', '#w2', '#t2', '#a2', '#k2'], ['給我寫信', '#w3', '#t3', '#a3', '#k3']];
+swaps.forEach(([kw, w, tail, arr, key], i) => {
+  const t = AT('s2', kw);
+  if (i > 0) {
+    const [, pw, pt, pa, pk] = swaps[i - 1];
+    tl.to(pw, M.out({ yPercent: -100, autoAlpha: 0 }), t - 0.35)
+      .to([pt, pa, pk], M.out({ autoAlpha: 0 }), t - 0.35);
+  }
+  tl.fromTo(w, { yPercent: 100, autoAlpha: 0 }, M.in({ yPercent: 0, autoAlpha: 1 }), t)
+    .to(tail, M.in({ autoAlpha: 1 }), t + 0.15)
+    .set(arr, { autoAlpha: 1 }, t + 0.2)
+    .to(arr + ' .dr', M.draw({ strokeDashoffset: 0 }), t + 0.2)
+    .to(key, M.in({ autoAlpha: 1 }), t + 0.6);
+  if (i === 2) tl.fromTo('#env', { x: 0 }, M.move({ x: 380 }), t + 0.9);
+});
+
+// s2 → s3：三字跳出排到基線上
+const s3 = S('s3').start;
+tl.to('#s2, #a3, #k3', M.out({ autoAlpha: 0 }), s3 - 0.35)
+  .set('#s3', { autoAlpha: 1 }, s3)
+  .fromTo('#cam', { scale: 1.15 }, { scale: 1, duration: 1.2, ease: M.move().ease }, s3)
+  .fromTo(['#r1', '#r2', '#r3'], { y: -260, autoAlpha: 0 }, M.pop({ y: 0, autoAlpha: 1, stagger: M.stagger * 3 }), s3)
+  .to('#base', M.draw({ scaleX: 1 }), s3 + 0.3);
+[['跟是', '#b1', '#l1', '#r1'], ['對是', '#b2', '#l2', '#r2'], ['給是', '#b3', '#l3', '#r3']].forEach(([kw, b, l, r]) => {
+  const t = AT('s3', kw);
+  tl.set(b, { autoAlpha: 1 }, t).to(b + ' .dr', M.draw({ strokeDashoffset: 0 }), t)
+    .to(l, M.in({ autoAlpha: 1 }), t + 0.3)
+    .to(['#r1', '#r2', '#r3'].filter(x => x !== r), { color: 'var(--ink-2)', duration: M.in().duration }, t)
+    .to(r, { color: 'var(--primary)', duration: M.in().duration }, t);
+});
+tl.fromTo('#env2', { x: 0 }, M.move({ x: 150 }), AT('s3', '送過去') + 0.3)
+  .to(['#r1', '#r2', '#r3'], { color: 'var(--ink)', duration: M.in().duration }, T.total - 2)
+  .to(['#r1', '#r2', '#r3'], { y: -24, duration: 0.18, yoyo: true, repeat: 1, ease: 'power2.out', stagger: M.stagger }, T.total - 1.6);
+
+// 字幕（燒錄）：依 cues 切換
+const cap = document.getElementById('cap');
+function caption(t) {
+  const c = T.cues.find(c => t >= c.t0 && t < c.t1);
+  cap.textContent = c ? c.text : '';
+  cap.style.visibility = c ? 'visible' : 'hidden';
+}
+window.__duration = T.total;
+window.__seek = t => { tl.seek(t, false); caption(t); };
+document.fonts.ready.then(() => { window.__seek(0); window.__ready = true; });
+</script>
+</body></html>

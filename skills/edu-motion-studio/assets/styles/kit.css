@@ -6,13 +6,14 @@
 
 /* ── 舞台 ─────────────────────────────────────────────── */
 .stage {
-  position: relative; width: 1920px; height: 1080px; overflow: hidden;
+  position: relative; width: var(--stage-w, 1920px); height: var(--stage-h, 1080px); overflow: hidden;
   background: var(--bg); color: var(--ink);
   font-family: var(--font-body); font-weight: var(--w-body);
   font-size: var(--fs-body); line-height: var(--lh-body); letter-spacing: var(--ls-body);
   font-synthesis: none; text-wrap: pretty; -webkit-font-smoothing: antialiased;
 }
 .stage * { box-sizing: border-box; }
+.stage.portrait { --stage-w: 1080px; --stage-h: 1920px; }   /* 9:16 短影音：<div class="stage portrait"> */
 .safe { position: absolute; inset: var(--safe) var(--safe) var(--caption-zone) var(--safe); }
 .layer { position: absolute; inset: 0; pointer-events: none; }
 
@@ -176,7 +177,7 @@
 
 /* ── 字幕條 ─────────────────────────────────────────────── */
 .caption-bar {
-  position: absolute; left: 50%; bottom: 56px; translate: -50% 0; z-index: 10; width: max-content; max-width: 1500px; box-sizing: border-box;
+  position: absolute; left: 50%; bottom: 56px; translate: -50% 0; z-index: 10; width: max-content; max-width: min(1500px, calc(100% - 2 * var(--safe, 96px))); box-sizing: border-box;
   padding: 14px 36px; border-radius: var(--cap-radius); background: var(--cap-bg); color: var(--cap-ink);
   font-family: var(--font-body); font-weight: 700; font-size: var(--fs-caption); line-height: 1.35; text-align: center; text-wrap: balance;
 }
