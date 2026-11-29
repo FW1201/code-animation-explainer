@@ -51,15 +51,17 @@ GEMINI_REASONS = {
     'SERVICE_DISABLED': '這個專案沒有啟用 Gemini API：在 AI Studio 建 key 會自動啟用，或到 Cloud Console 啟用 Generative Language API',
     'CREDENTIALS_MISSING': '請求沒有帶到 key：雲端環境的 Network secret 要把 Header 設成 x-goog-api-key（不是 Authorization）；本機請跑 setup_keys.py gemini',
     'PERMISSION_DENIED': 'key 所屬專案沒有權限：確認專案沒被停用、帳單正常',
+    'ACCESS_DENIED': 'key 有效，但這個專案不能用 Gemini API：① 到 https://console.cloud.google.com/apis/library/generativelanguage.googleapis.com 確認已「啟用」（選對專案）；'
+                     '② 學校或公司的 Google Workspace 帳號常被管理員關閉 Gemini API，改用個人 Gmail 在 AI Studio 建 key；③ 確認 AI Studio 能在你所在地區使用',
 }
 
 
 def gemini_models(key):
-    """回傳 (ok, 訊息, 影片相關模型清單)"""
+    """回傳 (ok, 訊息, 影片相關模型清單)。key=None：不帶 header（雲端環境由代理自動補上 Network secret）"""
     models, page = [], ''
     while True:
         st, body = _call('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200' + (f'&pageToken={page}' if page else ''),
-                         {'x-goog-api-key': key})
+                         {'x-goog-api-key': key} if key else {})
         if st != 200:
             err = body.get('error', {})
             reason = next((d.get('reason') for d in err.get('details', []) if d.get('reason')), err.get('status', ''))

@@ -100,8 +100,8 @@ def main():
         for sid in targets:
             v, where = keys.get(SERVICES[sid]['env'], with_source=True)
             if not v and sid == 'gemini':   # 雲端環境：key 由代理注入，看不到值但可以測
-                ok, msg, _ = keys.gemini_models('injected-by-proxy')
-                if 'API_KEY_INVALID' not in msg:
+                ok, msg, _ = keys.gemini_models(None)
+                if 'CREDENTIALS_MISSING' not in msg and 'unregistered' not in msg:
                     bad += not ok
                     print(f'{"✓" if ok else "✗"} {SERVICES[sid]["name"]}（雲端環境 Network secret）：{msg}')
                     continue

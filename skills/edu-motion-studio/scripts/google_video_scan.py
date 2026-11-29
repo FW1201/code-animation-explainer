@@ -93,9 +93,9 @@ def scan_gemini(env):
     import keys
     key = keys.get(env)
     via_proxy = not key
-    # 雲端環境的 Network secret 會由代理在送出時替換這個 header；本機沒有代理時會回 API_KEY_INVALID
-    ok, msg, models = keys.gemini_models(key or 'injected-by-proxy')
-    if not ok and via_proxy and 'API_KEY_INVALID' in msg:
+    # 雲端環境：不帶 header，代理會自動補上 Network secret；本機沒有代理時會回 CREDENTIALS_MISSING
+    ok, msg, models = keys.gemini_models(key or None)
+    if not ok and via_proxy and ('CREDENTIALS_MISSING' in msg or 'unregistered' in msg):
         return {'ok': False, 'error': f'沒有設定 {env}：在自己的終端機跑 python scripts/setup_keys.py gemini'}
     if not ok:
         return {'ok': False, 'error': msg}
