@@ -4,15 +4,16 @@
 | # | 指令 | 通過標準 |
 |---|---|---|
 | 1 | `python scripts/doctor.py` | 必要項目缺 0 個 |
-| 2 | `python scripts/style_lint.py style/tokens.json compositions/` | 錯誤 0；警告逐條確認 |
-| 3 | 改過旁白或 `tts` 時：`hanzi_prep.py`、`font_subset.py` 重跑，再 `sync_check.py storyboard.json --html compositions/ --cues captions/cues.json --vo vo/` | 每個 `AT()` 關鍵字都在旁白裡、字幕用字＝narration（沒有同音字）、每幕都有音檔 |
-| 4 | `python scripts/pron_check.py storyboard.json --vo vo/` | 讀錯 0、缺音檔 0；「待確認」附秒數請使用者試聽 |
-| 5 | `python scripts/read_check.py captions/cues.json --storyboard storyboard.json --timeline captions/timeline.json` | 不足 0 |
-| 6 | `node scripts/render_seek.mjs page.html - --scan 0.25`（HyperFrames：`npx hyperframes check`＋逐階段截圖） | 重疊 0 |
-| 7 | `render_seek.mjs page.html shots/ --at <snapshot-times>` 截圖目視 | 標題字型一致（中文筆順字與英數同一種楷體，沒有退回系統字型）、筆畫寫完、筆尖在最上層看得到；圖片裡的字不和字幕疊 |
-| 8 | 渲染後：`ffprobe` | 1920×1080、30fps、h264＋AAC；**片長＝timing 總長（誤差 ≤0.1 秒）** |
-| 9 | `ffmpeg -i final.mp4 -af volumedetect -f null -`、`-af ebur128` | max ≤ −1 dB；整體響度約 −16 LUFS（±1） |
-| 10 | `ffmpeg -i final.mp4 -af silencedetect=noise=-40dB:d=2 -f null -` | 長靜音只出現在預期位置（幕間、片尾） |
+| 2 | 改過分鏡時：`python scripts/slideshow_risk.py storyboard.json`、`python scripts/variation_check.py storyboard.json` | 平均 < 3.0 且任一維度 < 4.5；違規 0（或 `storyboard-review.md` 有寫理由） |
+| 3 | `python scripts/style_lint.py style/tokens.json compositions/` | 錯誤 0；警告逐條確認 |
+| 4 | 改過旁白或 `tts` 時：`hanzi_prep.py`、`font_subset.py` 重跑，再 `sync_check.py storyboard.json --html compositions/ --cues captions/cues.json --vo vo/` | 每個 `AT()` 關鍵字都在旁白裡、字幕用字＝narration（沒有同音字）、每幕都有音檔 |
+| 5 | `python scripts/pron_check.py storyboard.json --vo vo/` | 讀錯 0、缺音檔 0；「待確認」附秒數請使用者試聽 |
+| 6 | `python scripts/read_check.py captions/cues.json --storyboard storyboard.json --timeline captions/timeline.json` | 不足 0 |
+| 7 | `node scripts/render_seek.mjs page.html - --scan 0.25`（HyperFrames：`npx hyperframes check`＋逐階段截圖） | 重疊 0 |
+| 8 | `render_seek.mjs page.html shots/ --at <snapshot-times>` 截圖目視 | 標題字型一致（中文筆順字與英數同一種楷體，沒有退回系統字型）、筆畫寫完、筆尖在最上層看得到；圖片裡的字不和字幕疊 |
+| 9 | 渲染後：`ffprobe` | 1920×1080、30fps、h264＋AAC；**片長＝timing 總長（誤差 ≤0.1 秒）** |
+| 10 | `ffmpeg -i final.mp4 -af volumedetect -f null -`、`-af ebur128` | max ≤ −1 dB；整體響度約 −16 LUFS（±1） |
+| 11 | `ffmpeg -i final.mp4 -af silencedetect=noise=-40dB:d=2 -f null -` | 長靜音只出現在預期位置（幕間、片尾） |
 
 修正後重跑受影響的步驟，並重截同一批時間點，確認修好、也沒有造成新問題。
 

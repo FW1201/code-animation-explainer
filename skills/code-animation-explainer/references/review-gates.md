@@ -13,6 +13,13 @@
 
 使用者說「直接產出」可以跳過，但要在回報中列出你替他做的這幾個決定。
 
+## 關卡 0.3：分鏡體檢（寫完 storyboard.json、進方向板之前）
+
+- `slideshow_risk.py storyboard.json`：平均 < 3.0 且任一維度 < 4.5；`variation_check.py storyboard.json`：0 項違規。
+- 頂層要有 `taste_profile`（三旋鈕＋design_read）與 `delivery_promise`（`taste-profile.md`）。
+- 結果寫進 `storyboard-review.md`；刻意保留的違規寫明理由。
+- 有參考影片時，先跑 `ref_analyze.py` 並把「保留什麼／改變什麼」寫進 `reference-analysis.md`（`reference-analysis.md` 那份 reference）。
+
 ## 關卡 0.5：方向板（腳本確認後、錄音前）
 
 - 用 `style_apply.py` 做三張風格板（三套邏輯、溫度拉開、版面骨架不同），一起給使用者看，**停下等選擇**（`direction-boards.md`）。

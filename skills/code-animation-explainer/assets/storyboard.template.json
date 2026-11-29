@@ -4,7 +4,10 @@
     "tts": "選用。只在讀音檢核發現某詞每一版都唸錯時加：同音同調的替代字，字數必須和 narration 相同（例：手繪→手慧）。字幕仍用 narration。",
     "check_times": "全片時間（秒），驗收截圖用。",
     "on_screen.in/out": "這一幕內的時間（秒，從幕開始算）。",
-    "AT": "AT(\"關鍵字\") 全片找第一次出現；AT(\"幕id\", \"關鍵字\") 只在該幕找。改寫旁白後跑 sync_check.py。"
+    "AT": "AT(\"關鍵字\") 全片找第一次出現；AT(\"幕id\", \"關鍵字\") 只在該幕找。改寫旁白後跑 sync_check.py。",
+    "taste_profile": "三旋鈕（1–10）＋design_read，依年級的預設值見 references/taste-profile.md §1；variation_check.py 用 information_density 檢查每幕字數。",
+    "delivery_promise": "這支片承諾交付什麼（teacher_explainer／data_explainer／screen_demo…），提案時鎖定，做不到要停下來問，不可默默降級。",
+    "lighting": "選用。只有 3D／電影感風格要寫（slideshow_risk.py 會檢查）。"
   },
   "fps": 30,
   "width": 1920,
@@ -12,6 +15,19 @@
   "style": "vox-paper",
   "style_dir": "style/",
   "direction": "direction-approved.md：B 版面＋A 色票",
+  "delivery_promise": "teacher_explainer",
+  "taste_profile": {
+    "design_read": "國二語文課：安靜、清楚、可信；三個介詞是主角，畫面不搶旁白",
+    "visual_variance": 3,
+    "motion_intensity": 4,
+    "information_density": 3,
+    "palette_discipline": "紙色底、墨色字、一個強調色只給正在講的那個字",
+    "layout_variation": "比較幕用左右分割，定義幕用單一主角置中，兩種交替",
+    "anti_patterns": [
+      "整頁條列",
+      "每幕都淡出淡入"
+    ]
+  },
   "hero_elements": [
     "三個介詞字：跟、對、給"
   ],
