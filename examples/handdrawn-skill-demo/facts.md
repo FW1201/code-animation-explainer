@@ -2,7 +2,7 @@
 
 | 畫面／旁白中的說法 | 出處 | 確認日期 |
 |---|---|---|
-| 內建 16 種風格卡 | 本 repo `skills/code-animation-explainer/assets/styles/*.json`（`style_apply.py --list`） | 2026-10-08 |
+| 內建 16 種風格卡 | 本 repo `skills/edu-motion-studio/assets/styles/*.json`（`style_apply.py --list`） | 2026-10-08 |
 | Excalidraw 的手繪感來自 Rough.js | `@excalidraw/excalidraw` 0.18.1（MIT）相依套件 | 2026-10-08 |
 | Excalifont 授權 OFL-1.1 | https://plus.excalidraw.com/excalifont | 2026-10-08 |
 | 光合作用示意圖 | 示意：二氧化碳＋水 →（光）→ 葡萄糖＋氧氣；只畫方向，不含數值 | 2026-10-08 |

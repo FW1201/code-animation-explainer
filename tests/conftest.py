@@ -5,7 +5,7 @@ import sys
 import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKILL = os.path.join(ROOT, 'skills', 'code-animation-explainer')
+SKILL = os.path.join(ROOT, 'skills', 'edu-motion-studio')
 SCRIPTS = os.path.join(SKILL, 'scripts')
 STYLES = os.path.join(SKILL, 'assets', 'styles')
 EXAMPLE = os.path.join(ROOT, 'examples', 'handdrawn-skill-demo')

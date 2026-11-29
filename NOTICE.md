@@ -1,6 +1,6 @@
 # NOTICE
 
-code-animation-explainer
+edu-motion-studio（舊名 code-animation-explainer）
 Copyright (C) 2026 Kevin Wu (FW1201)
 
 本專案自 v3 起以 **GNU Affero General Public License v3.0**（AGPL-3.0）發布，全文見 [`LICENSE`](LICENSE)。
@@ -13,12 +13,12 @@ v2 以前（commit `b6c1241` 之前）的版本以 MIT 發布，已取得那些�
 
 | 本專案檔案 | OpenMontage 原始檔 |
 |---|---|
-| `skills/code-animation-explainer/scripts/slideshow_risk.py` | `lib/slideshow_risk.py` |
-| `skills/code-animation-explainer/scripts/variation_check.py` | `lib/variation_checker.py` |
-| `skills/code-animation-explainer/scripts/sb_fields.py` | `lib/delivery_promise.py`（類型清單） |
-| `skills/code-animation-explainer/scripts/ref_analyze.py` | `tools/analysis/video_analyzer.py`、`scene_detect.py`、`frame_sampler.py`、`audio_energy.py`、`transcript_fetcher.py`、`video_downloader.py` |
-| `skills/code-animation-explainer/references/taste-profile.md` | `skills/meta/taste-direction.md` |
-| `skills/code-animation-explainer/references/reference-analysis.md` | `skills/meta/video-reference-analyst.md` |
+| `skills/edu-motion-studio/scripts/slideshow_risk.py` | `lib/slideshow_risk.py` |
+| `skills/edu-motion-studio/scripts/variation_check.py` | `lib/variation_checker.py` |
+| `skills/edu-motion-studio/scripts/sb_fields.py` | `lib/delivery_promise.py`（類型清單） |
+| `skills/edu-motion-studio/scripts/ref_analyze.py` | `tools/analysis/video_analyzer.py`、`scene_detect.py`、`frame_sampler.py`、`audio_energy.py`、`transcript_fetcher.py`、`video_downloader.py` |
+| `skills/edu-motion-studio/references/taste-profile.md` | `skills/meta/taste-direction.md` |
+| `skills/edu-motion-studio/references/reference-analysis.md` | `skills/meta/video-reference-analyst.md` |
 
 ## 其他第三方
 

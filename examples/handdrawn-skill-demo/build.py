@@ -8,7 +8,7 @@
 import argparse, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCRIPTS = os.path.join(HERE, '..', '..', 'skills', 'code-animation-explainer', 'scripts')
+SCRIPTS = os.path.join(HERE, '..', '..', 'skills', 'edu-motion-studio', 'scripts')
 LEAD, TAIL, END_HOLD = 0.5, 0.9, 2.0          # 每幕前留白、後留白、片尾停留
 PAUSE = {'，': 0.18, '、': 0.12, '：': 0.2, '。': 0.35, '！': 0.35, '？': 0.35}
 

@@ -31,9 +31,9 @@ jobs:
 
       - name: Node packages (render_seek and example)
         run: |
-          npm ci --prefix skills/code-animation-explainer/scripts
+          npm ci --prefix skills/edu-motion-studio/scripts
           npm ci --prefix examples/handdrawn-skill-demo
-          npx --prefix skills/code-animation-explainer/scripts playwright install --with-deps chromium
+          npx --prefix skills/edu-motion-studio/scripts playwright install --with-deps chromium
 
       - name: Tests
         run: python -m pytest tests -v -rs

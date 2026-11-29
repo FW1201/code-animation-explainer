@@ -7,7 +7,7 @@
   - C 課堂感 → chalkboard（黑板粉筆）— design-demos/C.png
 - 使用者原話：「A 手繪草圖」
 - 定案：sketch-board；hero element＝手繪「風格卡」
-- 套用指令：`python ../../skills/code-animation-explainer/scripts/style_apply.py sketch-board --local-fonts --out style/`
+- 套用指令：`python ../../skills/edu-motion-studio/scripts/style_apply.py sketch-board --local-fonts --out style/`
 
 ## TREATMENT
 

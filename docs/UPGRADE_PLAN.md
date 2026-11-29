@@ -1,6 +1,6 @@
-# code-animation-explainer v3 升級計劃
+# edu-motion-studio v3 升級計劃（舊名 code-animation-explainer）
 
-> 狀態：**已確認，第一輪執行中**（Phase 1–4＋8 骨架）。第二輪：Phase 5–7＋9。
+> 狀態：**第一輪完成**（Phase 1–4、8，加上改名與 README）。第二輪：Phase 5–7＋9。
 
 ## 0. 已確認的決策
 
@@ -11,6 +11,7 @@
 | 吸收 OpenMontage 機制 | 反投影片評分器、參考影片分析、Taste profile 三旋鈕、Remotion 引擎範本 |
 | 畫風圖鑑提示詞 | 只收 12 段風格配方＋每類 2–3 個精選案例連結（CC BY 4.0 標註） |
 | 第三個參考 yihui-dev/awesome-opus5-5-videos（MIT） | 納入：3D 可拆解互動模型、玄底泥金＋紋樣演進、資料實體化／物理沙盒、彩色鉛筆繪本＋毛氈黏土、配樂節拍格線切點 |
+| 專案與 skill 名稱 | 改名為 `edu-motion-studio`（repo 由維護者在 GitHub Settings 改名；skill 資料夾與 `name` 已改，README 附升級步驟） |
 | 上一輪盤點的問題 | 全部納入（SKILL.md 瘦身、清理舊腳本、範例不足、無測試／CI） |
 
 來源版本鎖定（寫進 NOTICE）：

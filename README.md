@@ -1,11 +1,20 @@
-# code-animation-explainer
+# edu-motion-studio
 
-> 用「程式碼」拍教學動畫的完整產線 Skill：選模型 → 腳本與分鏡 JSON → 三張方向板選風格 → 風格寫成可檢查的 tokens → 畫面自我修正 → 自然配音 → 字級字幕對齊 → 混音、渲染與出處標註。
-> A cross-platform agent skill that guides you from idea to a narrated, captioned, code-rendered explainer video.
+> 教學動態影像工作室：用「程式碼」做教學動畫影片與互動教材的完整產線 Skill。腳本與分鏡 JSON → **分鏡體檢（反投影片評分）** → 方向板選風格（可貼**參考影片「照這支做」**）→ 風格寫成可檢查的 tokens → 畫面自我修正 → 自然配音與讀音檢核 → 字級字幕對齊 → 混音、渲染與出處標註。
+> A cross-platform agent skill for teachers: from idea to a narrated, captioned, code-rendered teaching video or interactive lesson.
+
+> **舊名 `code-animation-explainer`**（v3 改名）。舊網址會自動轉到這裡；已安裝舊版的人請看下方「從舊版升級」。
 
 很多人在教「用 Claude 寫程式做動畫」，但大多只示範操作。這個 skill 把背後的**製作邏輯**打包起來，讓 Agent 像導演一樣一步步帶你完成，每個階段都有看得到的成果讓你確認。
 
 支援 6 種教學動畫流派（動態圖解、動態文字、資料敘事、互動模擬、3D 空間、粒子生成），可輸出影片或互動教材；中文配音內建讀音檢核，連聲調唸錯（猜→踩）都抓得到，避免 AI 唸錯字。
+
+**v3 新增**：
+- **分鏡體檢**：寫動畫程式之前，`slideshow_risk.py` 用 6 個維度（重複、裝飾性畫面、沒有理由的運動、鏡頭意圖、文字為主、電影感撐不起來）替 `storyboard.json` 打分，`variation_check.py` 抓出景別重複、全片靜態、沒有高點、空話描述、hero 沒貫穿等 11 種問題。分數不過不准進方向板——「很像 PPT」在分鏡階段就擋下。
+- **Taste profile 三旋鈕**：畫面變化、運動強度、資訊密度（1–10），依年級給預設值；每幕畫面字數上限跟著密度走。
+- **交付承諾**：老師講解、資料敘事、操作示範、互動教材…在提案時鎖定，做不到要先問，不會默默降級成字卡＋配音。
+- **參考影片分析**：貼一支喜歡的影片（本地檔或網址），`ref_analyze.py` 抽出鏡頭切點、平均鏡頭長、節奏、每鏡頭動態類型、色盤、響度起伏、語速與關鍵幀總覽圖，變成方向板第四套邏輯「照這支做」：保留節奏與結構、換成你的主題與風格。
+- **自動測試與 CI**：16 張風格卡、lint、分鏡體檢、字幕同步、參考影片分析、逐格渲染都有測試。
 
 **風格系統**。風格不再是一段形容詞，而是一張機器可讀的**風格卡**：
 - **參數層**：色彩、字型、版面、材質、動態、運鏡、聲音、素材、手寫感。`style_apply.py` 把它套成 `tokens.css／tokens.js`，每一幕只能用 token；`style_lint.py` 抓出寫死的色碼、字型、字級、easing。
@@ -24,9 +33,9 @@
 | 雜誌撞色 `magazine` | 圖形統計 `isotype` | 實機錄影（重繪）`living-screencast` |
 | Neon Circuit `neon-circuit` | 自訂：複製一張卡改 | |
 
-預覽（同一段內容套不同風格）在 [`skills/code-animation-explainer/assets/styles/previews/`](skills/code-animation-explainer/assets/styles/previews/)。
+預覽（同一段內容套不同風格）在 [`skills/edu-motion-studio/assets/styles/previews/`](skills/edu-motion-studio/assets/styles/previews/)。
 
-![Vox 紙張拼貼風格板](skills/code-animation-explainer/assets/styles/previews/vox-paper.jpg)
+![Vox 紙張拼貼風格板](skills/edu-motion-studio/assets/styles/previews/vox-paper.jpg)
 
 它來自一支實際做完的影片《用程式碼拍動畫：Claude 做教學動畫的底層邏輯》（7 分 48 秒，Vox 解說風），完整腳本、分鏡與字幕放在 [`examples/`](examples/claude-opus-animation-explainer/)。
 
@@ -40,12 +49,13 @@
 |---|---|---|
 | ① 釐清需求 | 觀眾、長度、輸出方式（影片／互動）、6 種教學動畫流派、選模型 | `SKILL.md`、`references/animation-styles.md` |
 | ② 腳本＋分鏡 | 逐字旁白＋`storyboard.json`（含分鏡卡：景別、運鏡、構圖、hero、驗收時間點） | `assets/storyboard.template.json`、`references/storyboard-craft.md` |
-| ②-2 方向板 | 三套邏輯各出一張風格板（含素材對齊示範），使用者用眼睛選；選定後產生 `style/` tokens，寫三候選結構與不重複檢查 | `references/direction-boards.md`、`references/style-library.md`、`scripts/style_apply.py`、`assets/styles/` |
+| ②-1 分鏡體檢 | 反投影片評分（6 維度）＋變化檢查（11 項）；taste profile 三旋鈕與交付承諾 | `scripts/slideshow_risk.py`、`scripts/variation_check.py`、`references/taste-profile.md` |
+| ②-2 方向板 | 三套邏輯各出一張風格板（有參考影片時加第四套「照這支做」）（含素材對齊示範），使用者用眼睛選；選定後產生 `style/` tokens，寫三候選結構與不重複檢查 | `references/direction-boards.md`、`references/style-library.md`、`references/reference-analysis.md`、`scripts/style_apply.py`、`scripts/ref_analyze.py`、`assets/styles/` |
 | ③ 配音 | 擺脫機械音、試聽選聲；ElevenLabs 連接器（免 key）或 API key；**讀音校正**（離線 CTC 辨識逐字比對帶調拼音、重錄擇優、同音字繞過）；逐字對時 | `references/voice-tts.md`、`scripts/pron_check.py`、`scripts/align_audio.py`、`scripts/tts_elevenlabs.py` |
 | ④ 素材 | 真實截圖＋出處紀錄、開放授權圖示字型、程式合成配樂（一般／五聲音階琴音） | `scripts/shoot.mjs`、`scripts/bgm.py`（`--mode qin` 琴音） |
 | ⑤ 畫面 | 只用 tokens 與 `M.*` 動態 helper、物件與外部素材依風格卡 `detail` 統一質感、hero element 貫穿（不做帶配音的 PPT）、原生招式、運鏡預算、手寫圖層 `SK.*`、素材對齊 `AS.*`、`AT("關鍵字")` 對時、`style_lint` 自我修正 | `references/style-system.md`、`references/motion-language.md`、`references/visual-resources.md`、`references/sketch-layer.md`、`assets/styles/kit.css`、`assets/styles/sketch.js`、`assets/styles/assets.js`、`scripts/style_lint.py`、`scripts/excalidraw_prep.py`、`references/prompt-framework.md`、`references/engines.md` |
 | ⑥ 字幕 | 腳本原文＋字級時間、斷句、SRT、閱讀時間檢查 | `scripts/build_captions.py`、`scripts/read_check.py`、`references/captions-sync.md` |
-| ⑦ 混音、檢查、渲染 | 出片前固定 10 步檢查（環境、lint、旁白／錨點同步、讀音、閱讀時間、重疊、截圖、片長、響度、靜音）；配音＋配樂＋音效三軌混音、逐階段截圖、容器溢出與重疊、動畫語義、資料出處、對比度、靜音與音量 | `references/audio-design.md`、`references/review-gates.md`、`references/qa-checklist.md`、`scripts/render_seek.mjs`（單一 HTML 逐格渲染＋重疊檢查） |
+| ⑦ 混音、檢查、渲染 | 出片前固定 11 步檢查（環境、分鏡體檢、lint、旁白／錨點同步、讀音、閱讀時間、重疊、截圖、片長、響度、靜音）；配音＋配樂＋音效三軌混音、逐階段截圖、容器溢出與重疊、動畫語義、資料出處、對比度、靜音與音量 | `references/audio-design.md`、`references/review-gates.md`、`references/qa-checklist.md`、`scripts/render_seek.mjs`（單一 HTML 逐格渲染＋重疊檢查） |
 | ⑧ 交付 | MP4＋SRT＋說明欄（提示詞模板＋出處）＋6 維度自評 | `assets/prompt-template.md`、`references/critique-guide.md` |
 
 ## 安裝（約 5 分鐘）
@@ -65,18 +75,18 @@
 把下面兩行**一次一行**複製、貼上、按 Enter：
 
 ```bash
-git clone https://github.com/FW1201/code-animation-explainer.git
-cp -r code-animation-explainer/skills/code-animation-explainer ~/.claude/skills/
+git clone https://github.com/FW1201/edu-motion-studio.git
+cp -r edu-motion-studio/skills/edu-motion-studio ~/.claude/skills/
 ```
 
 - 第一行：把這個專案下載到你的電腦。
 - 第二行：把裡面的 skill 資料夾複製到 Claude Code 的 skills 資料夾。
 - **Windows** 第二行改貼這行：
   ```powershell
-  Copy-Item -Recurse code-animation-explainer\skills\code-animation-explainer $HOME\.claude\skills\
+  Copy-Item -Recurse edu-motion-studio\skills\edu-motion-studio $HOME\.claude\skills\
   ```
 - 出現 `No such file or directory`（找不到資料夾）？代表你的電腦還沒有 skills 資料夾，先貼 `mkdir -p ~/.claude/skills` 建立它，再貼一次第二行。
-- 出現 `git: command not found`（找不到 git）？先到 [git-scm.com](https://git-scm.com/downloads) 安裝 Git，或直接在這個頁面按綠色 **Code → Download ZIP**，解壓縮後把 `skills/code-animation-explainer` 資料夾拖進 `~/.claude/skills/`（Mac 在 Finder 按 `⌘ + Shift + G` 輸入 `~/.claude/skills` 就能打開這個資料夾）。
+- 出現 `git: command not found`（找不到 git）？先到 [git-scm.com](https://git-scm.com/downloads) 安裝 Git，或直接在這個頁面按綠色 **Code → Download ZIP**，解壓縮後把 `skills/edu-motion-studio` 資料夾拖進 `~/.claude/skills/`（Mac 在 Finder 按 `⌘ + Shift + G` 輸入 `~/.claude/skills` 就能打開這個資料夾）。
 
 ### 第 3 步：開始用
 打開 Claude Code，直接用說的：
@@ -95,8 +105,21 @@ Claude 會一步一步問你：觀眾是誰、要什麼風格（會先給你看�
 
 > 熟悉程式的使用者也可以改用 API key：key 只放在專案的 `.env` 檔，**永遠不要貼進對話**。詳見 `references/voice-tts.md`。
 
+### 從舊版（code-animation-explainer）升級
+skill 的資料夾與名稱改成 `edu-motion-studio`。刪掉舊資料夾、複製新的即可（舊的專案檔不受影響）：
+
+```bash
+rm -rf ~/.claude/skills/code-animation-explainer
+```
+
+```bash
+cp -r edu-motion-studio/skills/edu-motion-studio ~/.claude/skills/
+```
+
+腳本異動：`verify_vo.py` 已移除（改用 `pron_check.py`）；`bgm_qin.py` 改成 `bgm.py --mode qin`。
+
 ### 其他平台
-- **Codex CLI 等支援 Agent Skills 的工具**：把同一個資料夾放進該工具的 skills 目錄（例如 `~/.codex/skills/`），或用 `npx skills add FW1201/code-animation-explainer`。
+- **Codex CLI 等支援 Agent Skills 的工具**：把同一個資料夾放進該工具的 skills 目錄（例如 `~/.codex/skills/`），或用 `npx skills add FW1201/edu-motion-studio`。
 - **只能聊天的網頁版（Claude.ai、ChatGPT）**：上傳 `SKILL.md` 與 `references/` 當作專案知識。沒有本機環境時，skill 會改做「單一 HTML 動畫網頁」，你用瀏覽器開啟並螢幕錄影。
 
 ## 進階：會用到的工具
@@ -118,6 +141,29 @@ Claude 會一步一步問你：觀眾是誰、要什麼風格（會先給你看�
 - 批次截網頁：`npm i puppeteer-core`＋Chrome。
 - 字型子集 `font_subset.py`、筆順 `hanzi_prep.py` 只需要 Python 與網路（筆順資料用 `npm pack` 下載，需要 Node）。
 - 讀音檢核第一次執行會從 GitHub 下載約 400 MB 的離線模型（存在 `~/.cache/pron_check`）。
+- 參考影片分析：只需要 ffmpeg；想更準再裝 `python3 -m pip install "scenedetect[opencv]" numpy`，分析網址需要 `yt-dlp`。
+
+## 開發與測試
+
+```bash
+python3 -m pip install pytest numpy
+```
+
+```bash
+python3 -m pytest tests -v
+```
+
+渲染測試另外需要 `npm ci --prefix skills/edu-motion-studio/scripts` 與 `npm ci --prefix examples/handdrawn-skill-demo`。GitHub Actions 在每個 PR 自動跑全部測試（`.github/workflows/ci.yml`）。
+
+## 路線圖（v3 第二輪）
+
+- 新風格卡 9 張（16 → 25）：像素 8-bit、動態排版（語文、字詞、近義詞）、低多邊形、電影感 3D、復古終端、產品 UI、玄底泥金＋紋樣演進、資料實體化／物理沙盒、毛氈黏土；繪本加彩色鉛筆變體。
+- Three.js 決定性 3D 路線與「可拆解互動模型」（心臟、引擎、地層…）。
+- 配樂節拍格線：`BEAT(n)` 錨點，切點踩在拍子上。
+- Remotion 範本，同一張風格卡兩個引擎都能用。
+- 新範例：跟／對／給 動態排版（9:16）、像素互動測驗、低多邊形水循環。
+
+完整計劃見 [`docs/UPGRADE_PLAN.md`](docs/UPGRADE_PLAN.md)。
 
 ## 安全與授權原則
 
@@ -132,7 +178,8 @@ Claude 會一步一步問你：觀眾是誰、要什麼風格（會先給你看�
 - 手寫圖層使用 [Rough.js](https://github.com/rough-stuff/rough)（MIT © Preet Shihn，已附在 `assets/vendor/`），手寫草圖風格參考 [Excalidraw](https://excalidraw.com)（MIT）；Excalifont 字型為 [OFL-1.1](https://plus.excalidraw.com/excalifont)。
 - 讀音檢核使用 [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx)（Apache-2.0）的離線模型 zipformer-ctc-zh 與 [SenseVoice](https://github.com/FunAudioLLM/SenseVoice)，拼音轉換使用 [pypinyin](https://github.com/mozillazg/python-pinyin)（MIT）。
 - 分鏡體檢（`slideshow_risk.py`、`variation_check.py`）、taste profile、參考影片分析（`ref_analyze.py`）移植自 [OpenMontage](https://github.com/OpenMontageInc/OpenMontage)（AGPL-3.0）。
-- 中文筆順資料 [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data)（Make Me a Hanzi，字形取自文鼎 AR PL KaitiM），[Arphic Public License](skills/code-animation-explainer/vendor/hanzi/ARPHICPL.TXT)；`SK.write` 用它照筆順寫字。
+- 風格方向參考：[awesome-opus-5-5-video-styles](https://github.com/HiAPIAI/awesome-opus-5-5-video-styles)（CC BY 4.0 © HiAPI）、[awesome-opus5-5-videos](https://github.com/yihui-dev/awesome-opus5-5-videos)（MIT © yihui-dev）；只引用配方與原帖連結（第二輪）。
+- 中文筆順資料 [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data)（Make Me a Hanzi，字形取自文鼎 AR PL KaitiM），[Arphic Public License](skills/edu-motion-studio/vendor/hanzi/ARPHICPL.TXT)；`SK.write` 用它照筆順寫字。
 
 以上皆調整為臺灣教學影片情境。
 

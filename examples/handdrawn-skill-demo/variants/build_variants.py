@@ -11,7 +11,7 @@
 import os, shutil, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SKILL = os.path.join(HERE, '..', '..', '..', 'skills', 'code-animation-explainer')
+SKILL = os.path.join(HERE, '..', '..', '..', 'skills', 'edu-motion-studio')
 SCRIPTS = os.path.join(SKILL, 'scripts')
 PROOF = os.path.join(SKILL, 'assets', 'proof')
 STYLES = ['sketch-board', 'chalkboard', 'ink-wash', 'magazine', 'data-journal', 'blueprint', 'picture-book', 'neon-circuit']
