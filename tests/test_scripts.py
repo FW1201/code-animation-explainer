@@ -210,3 +210,18 @@ def test_beat_grid_snaps_cuts(run, tmp_path):
         r = run('sync_check.py', sb, '--html', html, '--cues', cap / 'cues.json', '--vo', vo,
                 '--beats', beats, '--timeline', cap / 'timeline.json')
         assert r.returncode == want, r.stdout
+
+
+def test_style_to_remotion(run, tmp_path):
+    vo, sb = _fake_vo(tmp_path), os.path.join(EXAMPLE, 'storyboard.json')
+    assert run('style_apply.py', 'kinetic-type', '--out', tmp_path / 'style').returncode == 0
+    cap = tmp_path / 'cap'
+    assert run('build_captions.py', sb, '--vo', vo, '--out', cap).returncode == 0
+    out = tmp_path / 'props.json'
+    r = run('style_to_remotion.py', '--style', tmp_path / 'style' / 'tokens.json', '--storyboard', sb, '--captions', cap,
+            '--vo', vo, '--scan', os.path.join(EXAMPLE, 'compositions'), '--out', out)
+    assert r.returncode == 0, r.stdout
+    p = json.loads(out.read_text(encoding='utf-8'))
+    assert p['theme']['id'] == 'kinetic-type' and p['theme']['color']['primary'].startswith('#')
+    assert len(p['scenes']) == 9 and p['cues'] and any(s['anchors'] for s in p['scenes'])
+    assert abs(p['scenes'][1]['start'] - (p['scenes'][0]['start'] + p['scenes'][0]['dur'])) < 0.01

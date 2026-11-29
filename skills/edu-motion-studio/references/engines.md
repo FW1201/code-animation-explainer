@@ -5,7 +5,7 @@
 | 引擎 | 寫法 | 適合 | 需求 |
 |---|---|---|---|
 | **HyperFrames** | HTML＋CSS＋GSAP，`data-start/duration` 宣告片段，子合成拆幕 | 解說影片、需要真實截圖與字幕、要 CLI 檢查與渲染 | Node 22+、ffmpeg；`npx hyperframes init` |
-| **Remotion** | React 元件，`useCurrentFrame()` | 已熟 React、需要資料驅動 | Node、ffmpeg |
+| **Remotion** | React 元件，`useCurrentFrame()`；範本 `templates/remotion/`＋`scripts/style_to_remotion.py`（風格卡 → theme） | 已熟 React、多幕元件化、資料驅動 | Node、ffmpeg |
 | **Manim** | Python，數學物件動畫 | 公式推導、幾何、圖形 | Python、LaTeX（選用） |
 | **D3.js** | 資料綁定＋transition 在狀態間插值 | 資料敘事、圖表轉換 | 瀏覽器；影片化時由時間軸驅動 transition 進度 |
 | **p5.js／Canvas** | `setup()`＋逐幀 `draw()` | 粒子、生成藝術、簡易物理 | 瀏覽器；影片化需固定種子與步長，改成依 t 計算 |

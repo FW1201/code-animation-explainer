@@ -37,3 +37,8 @@ jobs:
 
       - name: Tests
         run: python -m pytest tests -v -rs
+
+      - name: Remotion template typecheck
+        run: |
+          npm ci --prefix skills/edu-motion-studio/templates/remotion
+          npm --prefix skills/edu-motion-studio/templates/remotion run typecheck

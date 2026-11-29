@@ -1,0 +1,408 @@
+{
+ "fps": 30,
+ "width": 1920,
+ "height": 1080,
+ "duration": 91.8,
+ "theme": {
+  "id": "sketch-board",
+  "name": "手繪草圖（Excalidraw 式）",
+  "color": {
+   "bg": "#FDFDFB",
+   "surface": "#FFFFFF",
+   "ink": "#1E1E1E",
+   "ink-2": "#5C5C5C",
+   "primary": "#1971C2",
+   "accent": "#C92A2A",
+   "accent-2": "#2B8A3E",
+   "hl": "#FFEC99"
+  },
+  "font": {
+   "display": "\"Iansui\", \"LXGW WenKai TC\", cursive",
+   "body": "\"Iansui\", \"LXGW WenKai TC\", cursive",
+   "mono": "\"JetBrains Mono\", monospace",
+   "hand": "\"Excalifont\", \"Iansui\", cursive",
+   "displayWeight": 400,
+   "bodyWeight": 400
+  },
+  "fontCss": [
+   "https://fonts.googleapis.com/css2?family=Iansui&family=LXGW+WenKai+TC:wght@400;700&family=JetBrains+Mono:wght@500&display=swap"
+  ],
+  "scale": {
+   "h1": 104,
+   "h2": 78,
+   "h3": 56,
+   "body": 42,
+   "label": 30,
+   "small": 26,
+   "stat": 170,
+   "breath": 132,
+   "caption": 42
+  },
+  "layout": {
+   "safe": 96,
+   "captionZone": 170,
+   "radius": 12,
+   "stroke": 3,
+   "shadow": "none"
+  },
+  "motion": {
+   "enter": 0.45,
+   "exit": 0.3,
+   "pop": 0.4,
+   "move": 0.9,
+   "hold": 0.5,
+   "stagger": 0.06
+  },
+  "caption": {
+   "bg": "#FFFFFF",
+   "ink": "#1E1E1E",
+   "kw": "#1971C2"
+  }
+ },
+ "heroElements": [
+  "手繪的「風格卡」（像食譜卡）：第 3 幕登場，第 5 幕起縮成右上角的標籤跟著每一幕，最後回到畫面中央"
+ ],
+ "scenes": [
+  {
+   "id": "s0",
+   "title": "你遇過嗎",
+   "role": "引起動機",
+   "task": "問題→解答",
+   "start": 0.0,
+   "dur": 10.14,
+   "narration": "請 AI 做一支手繪風的教學動畫，常常第一幕像是用手畫的，後面幾幕又變回了簡報。",
+   "hero_state": "還沒出現",
+   "key_motion": "5 張縮圖依序出現、越來越方正",
+   "on_screen": [
+    {
+     "text": "手繪風，畫到後面就走樣？",
+     "in": 0.3,
+     "out": 12,
+     "kind": "title"
+    },
+    {
+     "text": "咦？說好的手繪風呢？",
+     "in": 8.6,
+     "out": 12,
+     "kind": "card"
+    }
+   ],
+   "anchors": {}
+  },
+  {
+   "id": "s1",
+   "title": "為什麼",
+   "role": "建立概念",
+   "task": "因果",
+   "start": 10.14,
+   "dur": 7.2,
+   "narration": "因為 AI 每畫一幕，都在重新去猜：手繪風到底是什麼樣子。",
+   "hero_state": "還沒出現",
+   "key_motion": "想法泡泡依序冒出",
+   "on_screen": [
+    {
+     "text": "AI 每一幕都在重新猜",
+     "in": 0.3,
+     "out": 8,
+     "kind": "title"
+    },
+    {
+     "text": "提示詞：手繪風",
+     "in": 0.5,
+     "out": 8,
+     "kind": "card"
+    }
+   ],
+   "anchors": {}
+  },
+  {
+   "id": "s2",
+   "title": "風格卡",
+   "role": "建立概念",
+   "task": "定義",
+   "start": 17.34,
+   "dur": 12.84,
+   "narration": "這個 skill 給 AI 一張風格卡，就像食譜，寫好線條、顏色和字型。每一幕都照同一張卡畫，整支影片就統一了。",
+   "hero_state": "風格卡在左側，最大",
+   "key_motion": "三欄依序寫出；蓋章後縮圖依序統一",
+   "on_screen": [
+    {
+     "text": "給 AI 一張風格卡",
+     "in": 0.3,
+     "out": 16.5,
+     "kind": "title"
+    }
+   ],
+   "anchors": {}
+  },
+  {
+   "id": "s3",
+   "title": "換一張卡",
+   "role": "例證爬升",
+   "task": "比較",
+   "start": 30.18,
+   "dur": 14.04,
+   "narration": "同一份教材，換一張風格卡，就變成黑板、水墨、雜誌，或資料新聞的樣子。內建十六種風格，連照片和圖示都會一起換。",
+   "hero_state": "右上角標籤（本幕被全螢幕畫面蓋住）",
+   "key_motion": "同一畫面換風格（擦入）→ 縮成八宮格",
+   "on_screen": [
+    {
+     "text": "同一份教材 × 8 種風格卡",
+     "in": 10.5,
+     "out": 18.5,
+     "kind": "title"
+    }
+   ],
+   "anchors": {}
+  },
+  {
+   "id": "s4",
+   "title": "成品",
+   "role": "例證爬升",
+   "task": "步驟",
+   "start": 44.22,
+   "dur": 10.5,
+   "narration": "它會一筆一筆把圖畫出來，配好旁白和字幕，還會自動檢查字幕停留夠不夠久，學生來得及讀。",
+   "hero_state": "右上角標籤",
+   "key_motion": "筆尖沿線條移動逐筆畫出",
+   "on_screen": [
+    {
+     "text": "一筆一筆畫出來",
+     "in": 0.3,
+     "out": 14,
+     "kind": "title"
+    },
+    {
+     "text": "讀得完嗎？",
+     "in": 7.5,
+     "out": 14,
+     "kind": "card"
+    }
+   ],
+   "anchors": {}
+  },
+  {
+   "id": "s5",
+   "title": "Excalidraw",
+   "role": "例證爬升",
+   "task": "步驟",
+   "start": 54.72,
+   "dur": 8.88,
+   "narration": "如果你習慣用 Excalidraw 畫圖，也可以直接把圖丟進來，它會照你畫的順序動起來。",
+   "hero_state": "右上角標籤",
+   "key_motion": "Excalidraw 圖照圖層順序逐步畫出",
+   "on_screen": [
+    {
+     "text": "照你畫的順序動起來",
+     "in": 0.3,
+     "out": 12,
+     "kind": "title"
+    },
+    {
+     "text": "匯入後：風格色＋照順序畫",
+     "in": 5,
+     "out": 12,
+     "kind": "label"
+    }
+   ],
+   "anchors": {}
+  },
+  {
+   "id": "s6",
+   "title": "安裝",
+   "role": "應用遷移",
+   "task": "步驟",
+   "start": 63.6,
+   "dur": 10.14,
+   "narration": "安裝很簡單：打開終端機，貼上這兩條指令，skill 就會放進 Claude Code 的 skills 資料夾。",
+   "hero_state": "右上角標籤",
+   "key_motion": "指令逐字打出",
+   "on_screen": [
+    {
+     "text": "貼上兩條指令就好",
+     "in": 0.3,
+     "out": 12.5,
+     "kind": "title"
+    },
+    {
+     "text": "終端機＝打指令的視窗",
+     "in": 1.5,
+     "out": 12.5,
+     "kind": "card"
+    }
+   ],
+   "anchors": {}
+  },
+  {
+   "id": "s7",
+   "title": "開始用",
+   "role": "應用遷移",
+   "task": "問題→解答",
+   "start": 73.74,
+   "dur": 8.76,
+   "narration": "接著打開 Claude Code，直接說：幫我把這段教材，做成手繪風的教學動畫。",
+   "hero_state": "右上角標籤",
+   "key_motion": "句子逐字打出，進度格依序點亮",
+   "on_screen": [
+    {
+     "text": "打開 Claude Code，直接說",
+     "in": 0.3,
+     "out": 11,
+     "kind": "title"
+    }
+   ],
+   "anchors": {}
+  },
+  {
+   "id": "s8",
+   "title": "試試看",
+   "role": "統整收束",
+   "task": "問題→解答",
+   "start": 82.5,
+   "dur": 7.8,
+   "narration": "想要真人般的配音，再接上 ElevenLabs 就可以。網址在下面，下載來試試看。",
+   "hero_state": "回到畫面中央，和 CTA 卡放在一起",
+   "key_motion": "鏡頭拉遠看見全部區域",
+   "on_screen": [
+    {
+     "text": "下載來試試看",
+     "in": 1,
+     "out": 11.5,
+     "kind": "title"
+    }
+   ],
+   "anchors": {}
+  }
+ ],
+ "cues": [
+  {
+   "start": 0.62,
+   "end": 4.4,
+   "text": "請 AI 做一支手繪風的教學動畫"
+  },
+  {
+   "start": 4.4,
+   "end": 7.22,
+   "text": "常常第一幕像是用手畫的"
+  },
+  {
+   "start": 7.22,
+   "end": 9.84,
+   "text": "後面幾幕又變回了簡報"
+  },
+  {
+   "start": 10.76,
+   "end": 14.42,
+   "text": "因為 AI 每畫一幕，都在重新去猜"
+  },
+  {
+   "start": 14.42,
+   "end": 17.04,
+   "text": "手繪風到底是什麼樣子"
+  },
+  {
+   "start": 17.9,
+   "end": 20.72,
+   "text": "這個 skill 給 AI 一張風格卡"
+  },
+  {
+   "start": 20.72,
+   "end": 25.22,
+   "text": "就像食譜，寫好線條、顏色和字型"
+  },
+  {
+   "start": 25.22,
+   "end": 27.74,
+   "text": "每一幕都照同一張卡畫"
+  },
+  {
+   "start": 27.74,
+   "end": 29.88,
+   "text": "整支影片就統一了"
+  },
+  {
+   "start": 30.8,
+   "end": 33.38,
+   "text": "同一份教材，換一張風格卡"
+  },
+  {
+   "start": 33.38,
+   "end": 36.44,
+   "text": "就變成黑板、水墨、雜誌"
+  },
+  {
+   "start": 36.44,
+   "end": 38.9,
+   "text": "或資料新聞的樣子"
+  },
+  {
+   "start": 38.9,
+   "end": 43.92,
+   "text": "內建十六種風格，連照片和圖示都會一起換"
+  },
+  {
+   "start": 44.78,
+   "end": 47.24,
+   "text": "它會一筆一筆把圖畫出來"
+  },
+  {
+   "start": 47.24,
+   "end": 54.42,
+   "text": "配好旁白和字幕，還會自動檢查字幕停留夠不夠久學生來得及讀"
+  },
+  {
+   "start": 55.28,
+   "end": 58.16,
+   "text": "如果你習慣用 Excalidraw 畫圖"
+  },
+  {
+   "start": 58.16,
+   "end": 60.5,
+   "text": "也可以直接把圖丟進來"
+  },
+  {
+   "start": 60.5,
+   "end": 63.3,
+   "text": "它會照你畫的順序動起來"
+  },
+  {
+   "start": 64.22,
+   "end": 67.28,
+   "text": "安裝很簡單：打開終端機"
+  },
+  {
+   "start": 67.28,
+   "end": 73.44,
+   "text": "貼上這兩條指令，skill 就會放進 Claude Code 的 skills 資料夾"
+  },
+  {
+   "start": 74.24,
+   "end": 76.28,
+   "text": "接著打開 Claude Code"
+  },
+  {
+   "start": 76.28,
+   "end": 79.46,
+   "text": "直接說：幫我把這段教材"
+  },
+  {
+   "start": 79.46,
+   "end": 82.2,
+   "text": "做成手繪風的教學動畫"
+  },
+  {
+   "start": 83.06,
+   "end": 87.14,
+   "text": "想要真人般的配音，再接上 ElevenLabs 就可以"
+  },
+  {
+   "start": 87.14,
+   "end": 90.0,
+   "text": "網址在下面，下載來試試看"
+  }
+ ],
+ "keywords": [
+  "手繪",
+  "風格卡"
+ ]
+}

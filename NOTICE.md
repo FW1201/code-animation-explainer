@@ -17,6 +17,7 @@ v2 以前（commit `b6c1241` 之前）的版本以 MIT 發布，已取得那些�
 | `skills/edu-motion-studio/scripts/variation_check.py` | `lib/variation_checker.py` |
 | `skills/edu-motion-studio/scripts/sb_fields.py` | `lib/delivery_promise.py`（類型清單） |
 | `skills/edu-motion-studio/scripts/ref_analyze.py` | `tools/analysis/video_analyzer.py`、`scene_detect.py`、`frame_sampler.py`、`audio_energy.py`、`transcript_fetcher.py`、`video_downloader.py` |
+| `skills/edu-motion-studio/scripts/style_to_remotion.py`、`templates/remotion/src/types.ts` | `lib/hyperframes_style_bridge.py`、`remotion-composer/src/Root.tsx`（ThemeConfig 結構，改寫） |
 | `skills/edu-motion-studio/references/taste-profile.md` | `skills/meta/taste-direction.md` |
 | `skills/edu-motion-studio/references/reference-analysis.md` | `skills/meta/video-reference-analyst.md` |
 

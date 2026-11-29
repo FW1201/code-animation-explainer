@@ -19,12 +19,14 @@
 | `tts_elevenlabs.py` | API key 路線配音＋字級時間戳＋多版本擇優 | ③ | `.env` 的 key；`--takes` 需 sherpa-onnx |
 | `pron_check.py` | 讀音檢核（離線 CTC 辨識，看得出聲調） | ③ | sherpa-onnx、pypinyin、numpy、ffmpeg |
 | `align_audio.py` | 沒有時間戳的配音對時（`--asr` 逐字） | ③ | ffmpeg；`--asr` 另需 sherpa-onnx、pypinyin |
-| `build_captions.py` | 字級時間 → 字幕 cue 與 SRT | ⑥ | Python |
+| `build_captions.py` | 字級時間 → 字幕 cue 與 SRT；`--beats` 讓切點踩拍 | ⑥ | Python |
 | `read_check.py` | 字幕與字卡的閱讀時間 | ⑥ | Python |
-| `sync_check.py` | 旁白／字幕／`AT()` 錨點／音檔同步 | ⑦ | Python |
-| `render_seek.mjs` | 逐格渲染 MP4、截圖、重疊掃描 | ⑦ | Node 22、playwright＋chromium、ffmpeg |
+| `sync_check.py` | 旁白／字幕／`AT()` 錨點／音檔同步；`--beats` 檢查切點踩拍 | ⑦ | Python |
+| `render_seek.mjs` | 逐格渲染 MP4、截圖、重疊掃描；`--gl` 給 3D | ⑦ | Node 22、playwright＋chromium、ffmpeg |
 | `shoot.mjs` | 批次截網頁 | ④ | puppeteer-core、Chrome |
-| `bgm.py` | 程式合成配樂（`--mode general｜qin`） | ④ | numpy |
+| `bgm.py` | 程式合成配樂（`--mode general｜qin｜chip`）；`--beats` 輸出節拍格線 | ④ | numpy |
+| `style_to_remotion.py` | 風格卡 tokens＋分鏡＋字幕 → Remotion 範本的 props.json | ⑤ | Python；範本需 Node |
+| `google_video_scan.py` | 掃描 Google 帳號可用的 Veo／Gemini 影片模型（唯讀、不花錢） | ④ | gcloud 或 Gemini API key |
 
 v3 移除：`verify_vo.py`（Whisper 讀音檢核，抓不到聲調錯誤，改用 `pron_check.py`）；`bgm_qin.py` 併入 `bgm.py --mode qin`。
 
