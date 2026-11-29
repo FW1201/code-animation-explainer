@@ -13,3 +13,4 @@ examples/*/vo/*.wav
 .venv/
 .pytest_cache/
 ref/
+examples/*/bgm.wav
