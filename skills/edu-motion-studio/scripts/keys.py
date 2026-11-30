@@ -51,7 +51,7 @@ GEMINI_REASONS = {
     'SERVICE_DISABLED': '這個專案沒有啟用 Gemini API：在 AI Studio 建 key 會自動啟用，或到 Cloud Console 啟用 Generative Language API',
     'CREDENTIALS_MISSING': '請求沒有帶到 key：雲端環境的 Network secret 要把 Header 設成 x-goog-api-key（不是 Authorization）；本機請跑 setup_keys.py gemini',
     'PERMISSION_DENIED': 'key 所屬專案沒有權限：確認專案沒被停用、帳單正常',
-    'ACCESS_DENIED': 'key 有效，但這個專案不能用 Gemini API：① 到 https://console.cloud.google.com/apis/library/generativelanguage.googleapis.com 確認已「啟用」（選對專案）；'
+    'ACCESS_DENIED': '送到 Google 的 key 是空的，或這個專案不能用 Gemini API。雲端環境最常見：Network secret 的值是空的（改 Header 時值常被清掉，要重新貼一次 key）。其他可能：① 到 https://console.cloud.google.com/apis/library/generativelanguage.googleapis.com 確認已「啟用」（選對專案）；'
                      '② 學校或公司的 Google Workspace 帳號常被管理員關閉 Gemini API，改用個人 Gmail 在 AI Studio 建 key；③ 確認 AI Studio 能在你所在地區使用',
 }
 

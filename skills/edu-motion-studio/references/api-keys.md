@@ -48,6 +48,7 @@ python scripts/setup_keys.py gemini
 | 錯誤碼 | 意思 | 修法 |
 |---|---|---|
 | `API_KEY_SERVICE_BLOCKED` | key 有 API 限制、不允許 Gemini API（常見於在 Cloud Console 建的 key） | **在 AI Studio 重建一把 key**；或在 Cloud Console 憑證頁把 Generative Language API 加進允許清單 |
+| `ACCESS_DENIED`（403） | 送出的 key 是空的，或專案不能用 Gemini API | 雲端環境：重新在 Network secret 的 Value 貼上 key（改 Header 時值會被清空）；本機：確認專案已啟用 Generative Language API、不是被管理員關掉的 Workspace 帳號 |
 | `CREDENTIALS_MISSING` | 請求沒帶到 key；雲端環境多半是 Header 設成 Authorization | Header 改成 `x-goog-api-key` |
 | `API_KEY_INVALID` | key 打錯、刪除 | 重新複製或重建 |
 | `SERVICE_DISABLED` | 專案沒啟用 Gemini API | AI Studio 建 key 會自動啟用 |
