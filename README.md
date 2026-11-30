@@ -173,7 +173,7 @@ python3 -m pytest tests -v
 
 ## 路線圖
 
-- Google Veo 影片素材層（`veo_gen.py`：估價關卡、快取、提示詞與成本紀錄、經 `AS.*` 套風格濾鏡）：等確認可用模型後加入；目前已有唯讀掃描 `google_video_scan.py` 與金鑰精靈。
+- Omni 影片素材接進合成：目前 `omni_gen.py` 產出 mp4 素材（估價關卡、快取、提示詞與用量紀錄、`--style` 套風格卡），還沒有經 `AS.*` 放進分鏡與渲染流程。
 - 繪本風格的彩色鉛筆變體。
 
 完整計劃見 [`docs/UPGRADE_PLAN.md`](docs/UPGRADE_PLAN.md)。

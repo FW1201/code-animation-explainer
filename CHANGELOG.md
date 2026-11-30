@@ -1,5 +1,15 @@
 # Changelog
 
+## v3.0 第三輪（2026-11）
+
+新增
+- `omni_gen.py`：Gemini Omni 影片素材生成（Interactions API）。預設只估價，`--yes` 才生成；快取、`omni_log.jsonl` 紀錄、`--style` 把風格卡色盤與禁忌寫進提示詞。
+
+變更
+- 影片生成改用 Gemini Omni，移除 Veo：`keys.py`、`google_video_scan.py`、`setup_keys.py`、`doctor.py`、`references/api-keys.md`。
+- `keys.gemini_check()`：`AQ.` 開頭的 key 先試 Gemini API（AI Studio 新發的 key 也是 `AQ.`），失敗才改試 Vertex express。
+- `SERVICE_DISABLED`、`ACCESS_DENIED` 的中文說明分清楚 Gemini API 與 Vertex AI。
+
 ## v3.0 第二輪（2026-11）
 
 新增
@@ -9,7 +19,7 @@
 - 輔助工具：`patterns.js`（六種朝代紋樣帶）、`physics.js`（預先模擬的決定性堆疊與碰撞事件）、`pixel.js`（320×180 像素畫布、精靈、點陣字）。
 - Remotion 範本 `templates/remotion/` 與 `style_to_remotion.py`。
 - `references/style-recipes.md`：外部畫風配方（CC BY 4.0）與教學精選案例。
-- API 金鑰：`setup_keys.py` 設定精靈、`keys.py`、`references/api-keys.md`；`google_video_scan.py` 唯讀掃描可用的 Veo／Gemini 影片模型。
+- API 金鑰：`setup_keys.py` 設定精靈、`keys.py`、`references/api-keys.md`；`google_video_scan.py` 唯讀掃描可用的影片模型。
 - 範例：`kinetic-type-synonyms`（9:16）、`lowpoly-water-cycle`（3D）、`pixel-quiz-interactive`（影片＋互動）。
 
 修正

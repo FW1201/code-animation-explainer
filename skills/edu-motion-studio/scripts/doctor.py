@@ -100,7 +100,7 @@ def checks():
     add('選用（可略）', 'opencc', has_py('opencc'), False, how('pip', 'opencc-python-reimplemented'), 'tts_elevenlabs.py --t2s')
     sys.path.insert(0, HERE)
     import keys
-    for env, what in (('ELEVENLABS_API_KEY', 'API 路線配音（用連接器可略）'), ('GEMINI_API_KEY', 'Veo 影片素材（選用）')):
+    for env, what in (('ELEVENLABS_API_KEY', 'API 路線配音（用連接器可略）'), ('GEMINI_API_KEY', 'Omni 影片素材（選用）')):
         add('金鑰（選用）', env, keys.get(env), False, f'python "{os.path.join(HERE, "setup_keys.py")}"（在自己的終端機執行）', what)
     if os.path.exists('.env'):
         gi = open('.gitignore', encoding='utf-8').read() if os.path.exists('.gitignore') else ''

@@ -1,6 +1,6 @@
 # edu-motion-studio v3 升級計劃（舊名 code-animation-explainer）
 
-> 狀態：**第一輪、第二輪完成**。未完成：Veo 素材層（等可用模型確認）、繪本彩色鉛筆變體。
+> 狀態：**第一輪、第二輪完成**。Omni 影片素材生成 `omni_gen.py` 已加入（Veo 不再列入）。未完成：Omni 素材接進合成流程、繪本彩色鉛筆變體。
 
 ## 0. 已確認的決策
 
@@ -127,7 +127,7 @@
 
 ## 不做的事（避免範圍蔓延）
 
-- 不移植 OpenMontage 的付費生成路線（Veo / Kling / FLUX / fal.ai）、avatar、lip-sync、tool_registry 框架。本 skill 維持「程式畫出每一格」的定位。
+- 不移植 OpenMontage 的付費生成路線（Kling / FLUX / fal.ai 等第三方服務）、avatar、lip-sync、tool_registry 框架。本 skill 維持「程式畫出每一格」的定位。
 - 不移植 Ink Theater（這次沒選；之後如果需要可以加，它有 OFL 字型與另外的出處要求）。
 - 不建 `photoreal` 風格卡。
 

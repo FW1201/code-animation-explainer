@@ -3,7 +3,7 @@
 
 用法（在你自己的終端機執行，不要在對話裡貼 key）：
   python setup_keys.py              # 依序問要設哪些服務
-  python setup_keys.py gemini       # 只設 Gemini（Veo 影片生成）
+  python setup_keys.py gemini       # 只設 Gemini（Omni 影片生成）
   python setup_keys.py elevenlabs   # 只設 ElevenLabs（API 路線配音；用連接器的人不需要）
   python setup_keys.py --check      # 只檢查已設定的 key 能不能用（不會印出 key）
 
@@ -25,10 +25,10 @@ import keys
 
 SERVICES = {
     'gemini': {
-        'env': 'GEMINI_API_KEY', 'name': 'Gemini API（Veo 影片生成）',
+        'env': 'GEMINI_API_KEY', 'name': 'Gemini API（Omni 影片生成）',
         'url': 'https://aistudio.google.com/apikey',
         'steps': ['用 Google 帳號登入 AI Studio', '按「Create API key」（建在新專案或既有專案都可以）',
-                  'Veo 要付費：到 AI Studio 的 Billing 替這個專案開啟帳單', '複製 key，回到這個視窗貼上'],
+                  'Omni 影片生成要付費：到 AI Studio 的 Billing 替這個專案開啟帳單（Tier 1）', '複製 key，回到這個視窗貼上'],
     },
     'elevenlabs': {
         'env': 'ELEVENLABS_API_KEY', 'name': 'ElevenLabs（API 路線配音）',

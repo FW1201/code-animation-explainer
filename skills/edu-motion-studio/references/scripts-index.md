@@ -28,7 +28,8 @@
 | `shoot.mjs` | 批次截網頁 | ④ | puppeteer-core、Chrome |
 | `bgm.py` | 程式合成配樂（`--mode general｜qin｜chip`）；`--beats` 輸出節拍格線 | ④ | numpy |
 | `style_to_remotion.py` | 風格卡 tokens＋分鏡＋字幕 → Remotion 範本的 props.json | ⑤ | Python；範本需 Node |
-| `google_video_scan.py` | 掃描 Google 帳號可用的 Veo／Gemini 影片模型（唯讀、不花錢） | ④ | gcloud 或 Gemini API key |
+| `google_video_scan.py` | 掃描 Google 帳號可用的 Gemini Omni 影片模型（唯讀、不花錢） | ④ | gcloud 或 Gemini API key |
+| `omni_gen.py` | Gemini Omni 影片素材生成（Interactions API）：估價關卡、快取、提示詞與用量紀錄、`--style` 套風格卡 | ④ | Gemini API key（AI Studio 開帳單） |
 
 v3 移除：`verify_vo.py`（Whisper 讀音檢核，抓不到聲調錯誤，改用 `pron_check.py`）；`bgm_qin.py` 併入 `bgm.py --mode qin`。
 

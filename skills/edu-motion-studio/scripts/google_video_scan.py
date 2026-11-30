@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""掃描你的 Google 帳號能用哪些影片生成模型（Veo／Gemini）。只讀取、不生成、不花錢，也不會印出任何金鑰或權杖。
+"""掃描你的 Google 帳號能用哪些 Gemini Omni 影片生成模型。只讀取、不生成、不花錢，也不會印出任何金鑰或權杖。
 
 建議在 Google Cloud Shell 跑（已經登入）：打開 https://shell.cloud.google.com ，貼上：
   curl -sO https://raw.githubusercontent.com/FW1201/edu-motion-studio/main/skills/edu-motion-studio/scripts/google_video_scan.py
@@ -23,11 +23,10 @@ import sys
 import urllib.error
 import urllib.request
 
-CANDIDATES = [
-    'veo-3.1-generate-001', 'veo-3.1-fast-generate-001', 'veo-3.1-lite-generate-001',
-    'veo-3.1-generate-preview', 'veo-3.1-fast-generate-preview', 'veo-3.1-lite-generate-preview',
-    'veo-3.0-generate-001', 'veo-3.0-fast-generate-001', 'veo-2.0-generate-001',
-]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import keys  # noqa: E402
+
+CANDIDATES = keys.OMNI_MODELS   # Vertex 上的 Omni 尚未實測；實測可用的是 Gemini API（omni_gen.py）
 
 
 def sh(cmd):
@@ -89,12 +88,10 @@ def scan_vertex(project_arg, region):
 
 
 def scan_gemini(env):
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import keys
     key = keys.get(env)
     via_proxy = not key
     # 雲端環境：不帶 header，代理會自動補上 Network secret；本機沒有代理時會回 CREDENTIALS_MISSING
-    ok, msg, models = (keys.vertex_express(key) if key and key.startswith('AQ.') else keys.gemini_models(key or None))
+    ok, msg, models = keys.gemini_check(key or None)
     if not ok and via_proxy and ('CREDENTIALS_MISSING' in msg or 'unregistered' in msg):
         return {'ok': False, 'error': f'沒有設定 {env}：在自己的終端機跑 python scripts/setup_keys.py gemini'}
     if not ok:
@@ -103,7 +100,7 @@ def scan_gemini(env):
 
 
 def main():
-    ap = argparse.ArgumentParser(description='掃描可用的 Google 影片生成模型（唯讀）')
+    ap = argparse.ArgumentParser(description='掃描可用的 Gemini Omni 影片生成模型（唯讀）')
     ap.add_argument('--project')
     ap.add_argument('--region', default='us-central1')
     ap.add_argument('--api-key-env', default='GEMINI_API_KEY')
@@ -127,7 +124,7 @@ def main():
             for m, s in p['models'].items():
                 print(f'    ✓ {m}  ({s})')
             if p['aiplatform_enabled'] and not p['models']:
-                print('    （沒有找到可用的 Veo 模型）')
+                print('    （Vertex 上沒有找到 Omni 模型；Omni 實測在 Gemini API 可用）')
     g = res['gemini_api']
     print('== Gemini API（AI Studio key）==')
     if not g['ok']:
@@ -136,7 +133,7 @@ def main():
         for m in g['models']:
             print(f"  ✓ {m['model']}  {m['display'] or ''}  {','.join(m['methods'])}")
         if not g['models']:
-            print('  （這把 key 沒有影片模型）')
+            print('  （這把 key 看不到 Omni 影片模型：AI Studio 開帳單、Tier 1 以上）')
     print('\n把上面整段貼回對話即可（沒有包含任何金鑰）。')
 
 

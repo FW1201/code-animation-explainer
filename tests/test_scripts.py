@@ -4,6 +4,7 @@ import re
 import os
 import shutil
 import subprocess
+import sys
 import wave
 
 import pytest
@@ -250,3 +251,34 @@ def test_keys_lookup_order(tmp_path, monkeypatch):
     assert keys.get('DEMO_KEY') == 'from-project'
     monkeypatch.setenv('DEMO_KEY', 'from-env')
     assert keys.get('DEMO_KEY') == 'from-env'
+
+
+# ---------- Omni 影片素材（不連網） ----------
+
+def test_omni_prompt_and_extract():
+    import base64
+    import omni_gen
+    p = omni_gen.build_prompt('藍點左到右', seconds=3, aspect='9:16', style='neon-circuit')
+    assert '長度約 3 秒' in p and '畫面比例 9:16' in p and '#00D4FF' in p and '不要：' in p
+    assert omni_gen.cache_key('m', p) == omni_gen.cache_key('m', p) != omni_gen.cache_key('m2', p)
+    resp = {'status': 'completed', 'steps': [{'type': 'thought'}, {'type': 'model_output', 'content': [
+        {'type': 'video', 'mime_type': 'video/mp4', 'data': base64.b64encode(b'MP4DATA').decode()}]}]}
+    assert omni_gen.extract_video(resp) == (b'MP4DATA', 'video/mp4')
+    with pytest.raises(ValueError, match='只會文字'):
+        omni_gen.extract_video({'steps': [{'content': [{'type': 'text', 'text': '只會文字'}]}]})
+
+
+def test_omni_gate_and_cache(run, tmp_path):
+    import omni_gen
+    out = tmp_path / 'clip.mp4'
+    env = {**os.environ, 'OMNI_CACHE': str(tmp_path / 'cache')}
+    cmd = [sys.executable, os.path.join(SCRIPTS, 'omni_gen.py'), '藍點左到右', '--seconds', '2', '--out', str(out), '--json']
+    r = subprocess.run(cmd, capture_output=True, text=True, env=env)
+    assert r.returncode == 0, r.stderr
+    rec = json.loads(r.stdout)
+    assert rec['status'] == 'estimate' and rec['est_output_tokens'] == 2 * omni_gen.TOKENS_PER_SEC and not out.exists()
+    (tmp_path / 'cache').mkdir()
+    (tmp_path / 'cache' / (rec['cache_key'] + '.mp4')).write_bytes(b'CACHED')
+    r = subprocess.run(cmd, capture_output=True, text=True, env=env)
+    assert json.loads(r.stdout)['status'] == 'cached' and out.read_bytes() == b'CACHED'
+    assert len((tmp_path / 'omni_log.jsonl').read_text(encoding='utf-8').splitlines()) == 1
