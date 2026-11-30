@@ -94,7 +94,7 @@ def scan_gemini(env):
     key = keys.get(env)
     via_proxy = not key
     # 雲端環境：不帶 header，代理會自動補上 Network secret；本機沒有代理時會回 CREDENTIALS_MISSING
-    ok, msg, models = keys.gemini_models(key or None)
+    ok, msg, models = (keys.vertex_express(key) if key and key.startswith('AQ.') else keys.gemini_models(key or None))
     if not ok and via_proxy and ('CREDENTIALS_MISSING' in msg or 'unregistered' in msg):
         return {'ok': False, 'error': f'沒有設定 {env}：在自己的終端機跑 python scripts/setup_keys.py gemini'}
     if not ok:

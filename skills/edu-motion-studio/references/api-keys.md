@@ -40,6 +40,8 @@ python scripts/setup_keys.py gemini
    | Vertex AI express（`AQ.` 開頭的 key） | `aiplatform.googleapis.com` | `x-goog-api-key` |
    | ElevenLabs | `api.elevenlabs.io` | `xi-api-key` |
 
+**存檔後重新打開確認 Header**：有些版本的設定頁會把自訂 Header 存回預設的 `Authorization`（`get_environment` 看得到 `header_names`）。存不住時直接改用 Environment variables 的 `GEMINI_API_KEY`（`AQ.` 或 `AIza` 開頭都可以，腳本會自動判斷送到哪裡），再開新 session。
+
 **Header 一定要填 `x-goog-api-key`，不要選 `Authorization`、不要加 `Bearer`**：Gemini API 不接受 `Authorization: Bearer <API key>`，會回 `CREDENTIALS_MISSING`。設定頁不能自訂 Header 時，改在 Environment variables 加 `GEMINI_API_KEY=…`（明文、同環境的 session 都讀得到），再開新 session。
 
 3. 存檔後回來說「好了」；Agent 跑 `python scripts/setup_keys.py --check gemini` 驗證（代理會在送出時填上 key，Agent 看不到值）。
