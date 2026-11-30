@@ -1,6 +1,6 @@
 # edu-motion-studio
 
-> 教學動態影像工作室：用「程式碼」做教學動畫影片與互動教材的完整產線 Skill。腳本與分鏡 JSON → **分鏡體檢（反投影片評分）** → 方向板選風格（可貼**參考影片「照這支做」**）→ 風格寫成可檢查的 tokens → 畫面自我修正 → 自然配音與讀音檢核 → 字級字幕對齊 → 混音、渲染與出處標註。
+> 教學動態影像工作室：用「程式碼」做教學動畫影片與互動教材的完整產線 Skill。腳本與分鏡 JSON → **分鏡體檢（反投影片評分）** → 方向板選風格（可貼**參考影片「照這支做」**）→ 風格寫成可檢查的 tokens → 畫面自我修正 → 自然配音與讀音檢核 → 素材（截圖、配樂，選用 **Gemini Omni 生成影片片段**）→ 字級字幕對齊 → 混音、渲染與出處標註。
 > A cross-platform agent skill for teachers: from idea to a narrated, captioned, code-rendered teaching video or interactive lesson.
 
 > **舊名 `code-animation-explainer`**（v3 改名）。舊網址會自動轉到這裡；已安裝舊版的人請看下方「從舊版升級」。
@@ -18,7 +18,8 @@
 - **Three.js 決定性 3D**（`three-kit.js`）：可拆解模型、分階段組裝、X 光透視、環繞運鏡；同一時間點渲染兩次畫面一致（測試以 PSNR ≥ 45 dB 驗證）。
 - **配樂節拍格線**：`bgm.py --beats`（另有 8-bit `--mode chip`），`BEAT(n)／SNAP(t)` 錨點，`build_captions --beats` 讓切點踩拍。
 - **Remotion 範本**：`style_to_remotion.py` 把同一張風格卡、分鏡、字幕轉成 Remotion props。
-- **API 設定精靈**：`setup_keys.py` 開網頁拿 key、在自己的終端機貼上、立刻驗證、錯誤翻成中文。
+- **API 設定精靈**：`setup_keys.py` 開網頁拿 key（ElevenLabs、Gemini）、在自己的終端機貼上、立刻驗證、錯誤翻成中文。
+- **AI 影片素材（選用）**：`omni_gen.py` 用 Gemini Omni 生成短片段（Interactions API），預設只估價、同意後才生成；同一段提示詞走快取不重複花錢，`--style` 把風格卡的色盤與禁忌寫進提示詞。
 - **風格配方庫**：12 類外部配方對應到風格卡，附教學精選案例。
 - **自動測試與 CI**：25 張風格卡、lint、分鏡體檢、字幕與節拍同步、參考影片分析、逐格渲染與 3D 決定性都有測試。
 
@@ -68,7 +69,7 @@ v3 新範例（[`examples/`](examples/)）：
 | ②-1 分鏡體檢 | 反投影片評分（6 維度）＋變化檢查（11 項）；taste profile 三旋鈕與交付承諾 | `scripts/slideshow_risk.py`、`scripts/variation_check.py`、`references/taste-profile.md` |
 | ②-2 方向板 | 三套邏輯各出一張風格板（有參考影片時加第四套「照這支做」）（含素材對齊示範），使用者用眼睛選；選定後產生 `style/` tokens，寫三候選結構與不重複檢查 | `references/direction-boards.md`、`references/style-library.md`、`references/reference-analysis.md`、`scripts/style_apply.py`、`scripts/ref_analyze.py`、`assets/styles/` |
 | ③ 配音 | 擺脫機械音、試聽選聲；ElevenLabs 連接器（免 key）或 API key；**讀音校正**（離線 CTC 辨識逐字比對帶調拼音、重錄擇優、同音字繞過）；逐字對時 | `references/voice-tts.md`、`scripts/pron_check.py`、`scripts/align_audio.py`、`scripts/tts_elevenlabs.py` |
-| ④ 素材 | 真實截圖＋出處紀錄、開放授權圖示字型、程式合成配樂（一般／五聲音階琴音） | `scripts/shoot.mjs`、`scripts/bgm.py`（`--mode qin` 琴音） |
+| ④ 素材 | 真實截圖＋出處紀錄、開放授權圖示字型、程式合成配樂（一般／五聲音階琴音）；選用 Gemini Omni 生成影片片段（估價同意後才生成） | `scripts/shoot.mjs`、`scripts/bgm.py`（`--mode qin` 琴音）、`scripts/omni_gen.py` |
 | ⑤ 畫面 | 只用 tokens 與 `M.*` 動態 helper、物件與外部素材依風格卡 `detail` 統一質感、hero element 貫穿（不做帶配音的 PPT）、原生招式、運鏡預算、手寫圖層 `SK.*`、素材對齊 `AS.*`、`AT("關鍵字")` 對時、`style_lint` 自我修正 | `references/style-system.md`、`references/motion-language.md`、`references/visual-resources.md`、`references/sketch-layer.md`、`assets/styles/kit.css`、`assets/styles/sketch.js`、`assets/styles/assets.js`、`scripts/style_lint.py`、`scripts/excalidraw_prep.py`、`references/prompt-framework.md`、`references/engines.md` |
 | ⑥ 字幕 | 腳本原文＋字級時間、斷句、SRT、閱讀時間檢查 | `scripts/build_captions.py`、`scripts/read_check.py`、`references/captions-sync.md` |
 | ⑦ 混音、檢查、渲染 | 出片前固定 11 步檢查（環境、分鏡體檢、lint、旁白／錨點同步、讀音、閱讀時間、重疊、截圖、片長、響度、靜音）；配音＋配樂＋音效三軌混音、逐階段截圖、容器溢出與重疊、動畫語義、資料出處、對比度、靜音與音量 | `references/audio-design.md`、`references/review-gates.md`、`references/qa-checklist.md`、`scripts/render_seek.mjs`（單一 HTML 逐格渲染＋重疊檢查） |
@@ -120,6 +121,14 @@ Claude 會一步一步問你：觀眾是誰、要什麼風格（會先給你看�
 配音完成後，skill 會自動做**讀音檢核**：用兩個離線語音辨識模型逐字聽一遍，抓出唸錯的字和聲調（例如「猜」唸成「踩」），自動重錄或換說法修正，最後告訴你哪幾秒值得再聽一次。
 
 > 熟悉程式的使用者也可以改用 API key：key 只放在專案的 `.env` 檔，**永遠不要貼進對話**。詳見 `references/voice-tts.md`。
+
+### 第 5 步（選用）：AI 生成影片素材——Gemini Omni
+動畫本身由程式畫出，不需要這一步。想加入實拍感或寫實的短片段時：
+1. 到 [AI Studio](https://aistudio.google.com/apikey) 建立 API key，並在 Billing 替專案開啟帳單（Tier 1 以上才看得到 Omni 模型）。
+2. 在自己的終端機執行 `python skills/edu-motion-studio/scripts/setup_keys.py gemini`，照提示貼上 key（不會顯示、不經過對話）。
+3. 跟 Claude 說「這一幕要一段 AI 生成的影片」。它會先給你看提示詞與估計用量，**你同意後才生成**，每次只送一次、不自動重試。
+
+詳見 `references/api-keys.md`。
 
 ### 從舊版（code-animation-explainer）升級
 skill 的資料夾與名稱改成 `edu-motion-studio`。刪掉舊資料夾、複製新的即可（舊的專案檔不受影響）：
@@ -183,6 +192,7 @@ python3 -m pytest tests -v
 - API key 用 `setup_keys.py` 存在 `~/.config/edu-motion-studio/.env` 或專案 `.env`（自動加進 `.gitignore`），不貼進對話、不進版控（`references/api-keys.md`）。
 - 網頁截圖僅作教學評論引用並標註來源；遇到機器人驗證不嘗試繞過。
 - 發布、上傳、建立外部資源前，Agent 會先摘要並等你確認。
+- 會花錢的生成（配音、Omni 影片）一律先估價，等你同意才送出。
 
 ## 致謝
 
