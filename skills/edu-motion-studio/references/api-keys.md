@@ -46,6 +46,8 @@ python scripts/setup_keys.py gemini
 
 3. 存檔後回來說「好了」；Agent 跑 `python scripts/setup_keys.py --check gemini` 驗證（代理會在送出時填上 key，Agent 看不到值）。
 
+**放對欄位**：key 要放在 **Environment variables**（`GEMINI_API_KEY=…`），不是 **Setup script**。Setup script 是每次開機執行的指令，裡面寫 `GEMINI_API_KEY=…` 只會在那支腳本裡生效，session 讀不到，而且會把 key 以腳本原文存起來；放錯了要移走並重建 key。
+
 ## 兩種 Google key 不能混用
 
 | key 開頭 | 從哪裡來 | 送到哪個 Host |

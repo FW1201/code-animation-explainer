@@ -103,7 +103,7 @@ def main():
                 shown = False
                 for label, fn in (('Gemini API', keys.gemini_models), ('Vertex express', keys.vertex_express)):
                     ok, msg, _ = fn(None)
-                    if 'CREDENTIALS_MISSING' in msg or 'unregistered' in msg:
+                    if 'CREDENTIALS_MISSING' in msg or 'unregistered' in msg or 'ACCESS_DENIED' in msg:   # 沒有帶 key 時 Google 回這幾種
                         continue
                     shown = True
                     print(f'{"✓" if ok else "✗"} {label}（雲端環境 Network secret）：{msg}')
