@@ -106,7 +106,8 @@ def vertex_express(key):
     if st != 200:
         err = body.get('error', {})
         reason = next((d.get('reason') for d in err.get('details', []) if d.get('reason')), err.get('status', ''))
-        return False, f'Vertex express：HTTP {st} {reason}：{GEMINI_REASONS.get(reason, err.get("message", "")[:160])}', []
+        hint = {'SERVICE_DISABLED': '這把 key 所屬的專案沒有啟用 Vertex AI API：到 https://console.cloud.google.com/apis/library/aiplatform.googleapis.com 選對專案後按「啟用」（約 1–5 分鐘生效）；或改用 AI Studio 的 AIza… key'}.get(reason)
+        return False, f'Vertex express：HTTP {st} {reason}：{hint or GEMINI_REASONS.get(reason, err.get("message", "")[:160])}', []
     found = []
     for m in VEO_CANDIDATES:
         st, b = _call('https://aiplatform.googleapis.com/v1beta1/publishers/google/models/' + m, H)
