@@ -6,7 +6,7 @@
 
 - 每一格只由 `t` 決定：`window.__seek = t => K.seek(t)`。**不用** `requestAnimationFrame`、`Math.random()`、`Date.now()`、物理引擎即時運算。
 - 隨機感用 `TK.rng(seed)`／`TK.lowpoly(geo, {seed})`：同一個 seed 每次渲染都一樣。
-- 渲染加 `--gl`（SwiftShader 軟體 WebGL，headless 也能畫）；`tests/test_scripts.py::test_three_kit_deterministic` 確認同一時間點兩次渲染逐位元組相同。
+- 渲染加 `--gl`（SwiftShader 軟體 WebGL，headless 也能畫）；`tests/test_scripts.py::test_three_kit_deterministic` 確認同一時間點兩次渲染畫面一致（逐位元組相同，或 PSNR ≥ 45 dB：SwiftShader 多執行緒光柵化在部分機器上會有個別像素差一階）。
 - 顏色只用 token：`TK.mat('primary')`、`TK.color('accent')`。燈光預設是主光（surface 色）＋輪廓光（accent 色）＋環境光。
 
 ```bash
