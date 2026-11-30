@@ -1,0 +1,6 @@
+{
+  "name": "kinetic-type-synonyms",
+  "private": true,
+  "description": "edu-motion-studio 範例：跟／對／給 動態排版（9:16）",
+  "dependencies": { "gsap": "3.12.5" }
+}

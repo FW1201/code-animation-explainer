@@ -1,0 +1,6 @@
+{
+  "name": "pixel-quiz-interactive",
+  "private": true,
+  "description": "edu-motion-studio 範例：像素風互動測驗",
+  "dependencies": { "gsap": "3.12.5" }
+}

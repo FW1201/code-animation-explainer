@@ -1,0 +1,322 @@
+{
+  "id": "data-physics",
+  "name": "資料實體化／物理沙盒",
+  "temperature": "中性·大膽",
+  "positioning": "資料變成實體：1 顆彈珠＝100 萬人落下堆疊、板塊在沙盒裡擠壓；數字有重量、會碰撞",
+  "fits": [
+    "社會（人口、資源分配）",
+    "地科（板塊、地震、侵蝕）",
+    "數學（機率、大數）",
+    "環境議題"
+  ],
+  "avoid_for": [
+    "語文字詞",
+    "需要精確讀數的統計表（用 data-journal）"
+  ],
+  "benchmarks": [
+    "各國人口彈珠（yihui-dev 清單：1 顆＝100 萬人、碰撞音效同步）",
+    "地震板塊沙盒（yihui-dev 清單）",
+    "The Pudding"
+  ],
+  "rationale": "大數字很難有感覺；讓它變成有重量的東西掉下來、堆起來，學生用直覺比較多寡。物理是預先模擬好的決定性結果，不在渲染時即時算。",
+  "color": {
+    "bg": "#F4F1EA",
+    "surface": "#FFFFFF",
+    "ink": "#1C1C1C",
+    "ink-2": "#5C5852",
+    "primary": "#2F6BFF",
+    "accent": "#E4572E",
+    "accent-2": "#23875A",
+    "hl": "#FFD86B"
+  },
+  "color_semantics": {
+    "primary": "主要資料組",
+    "accent": "對照組、異常值",
+    "accent-2": "第三組、正向",
+    "hl": "選取"
+  },
+  "type": {
+    "display": {
+      "family": "\"Noto Sans TC\", sans-serif",
+      "weight": 900
+    },
+    "body": {
+      "family": "\"Noto Sans TC\", sans-serif",
+      "weight": 400
+    },
+    "mono": "\"JetBrains Mono\", monospace",
+    "hand": "\"Noto Sans TC\", sans-serif",
+    "google": [
+      "Noto Sans TC:wght@400;700;900",
+      "JetBrains Mono:wght@500;700"
+    ],
+    "scale": {
+      "h1": 88,
+      "h2": 66,
+      "h3": 48,
+      "body": 38,
+      "label": 28,
+      "small": 24,
+      "stat": 180,
+      "breath": 124,
+      "caption": 42
+    },
+    "lh_display": 1.1,
+    "lh_body": 1.5,
+    "ls_display": "0",
+    "ls_body": "0.02em"
+  },
+  "layout": {
+    "safe": 96,
+    "caption_zone": 170,
+    "radius": 6,
+    "stroke": 3,
+    "offset": 0,
+    "tilt": "0deg",
+    "shadow": "none",
+    "tex_opacity": 0.08,
+    "ink_width": 3,
+    "cap_radius": 6,
+    "composition": [
+      "容器（量筒、格子、地面）固定，資料掉進去",
+      "單位圖例固定在左上：●＝100 萬人",
+      "數字標在堆疊頂端，不壓在彈珠上"
+    ]
+  },
+  "texture": [
+    "tex-paper"
+  ],
+  "components": [
+    "card",
+    "chip",
+    "callout"
+  ],
+  "motion": {
+    "ease": {
+      "enter": "power2.out",
+      "exit": "power2.in",
+      "pop": "back.out(1.8)",
+      "move": "power2.inOut",
+      "draw": "power2.inOut"
+    },
+    "dur": {
+      "enter": 0.5,
+      "exit": 0.35,
+      "pop": 0.4,
+      "move": 1.0,
+      "draw": 0.9,
+      "hold": 0.8
+    },
+    "stagger": 0.02,
+    "idle": "堆疊頂端的彈珠微微晃動後靜止（預先模擬）",
+    "signature": [
+      "彈珠落下堆疊",
+      "容器傾倒重新分配",
+      "板塊擠壓隆起"
+    ]
+  },
+  "camera": {
+    "establish": 1.0,
+    "max_zoom": 2.0,
+    "budget": "15 秒內 ≤2 次",
+    "moves": [
+      "跟著落下的彈珠往下",
+      "拉遠比較兩堆高度"
+    ]
+  },
+  "transition": {
+    "default": "彈珠倒進下一個容器（共享元素）",
+    "chapter": "全部彈珠散開清空"
+  },
+  "caption": {
+    "bg": "var(--surface)",
+    "ink": "var(--ink)",
+    "kw": "var(--primary)",
+    "world": "白卡字幕，數字用等寬字"
+  },
+  "sound": {
+    "bgm": "輕打擊樂",
+    "sfx_density": "依碰撞事件表（每秒上限 6 個，避免吵）",
+    "sfx": [
+      "彈珠碰撞",
+      "倒入容器",
+      "板塊摩擦"
+    ],
+    "foley": [
+      "彈珠碰撞",
+      "倒入容器",
+      "板塊摩擦"
+    ],
+    "palette": "輕打擊樂"
+  },
+  "do": [
+    "單位圖例一直在畫面上",
+    "數字有出處（facts.md）",
+    "物理預先模擬、逐格查表"
+  ],
+  "dont": [
+    "渲染時即時物理（每次結果不同）",
+    "沒有單位的彈珠",
+    "數字湊整到失真"
+  ],
+  "board": "split",
+  "essence": [
+    "資料有重量、會掉落",
+    "單位圖例",
+    "容器與堆疊",
+    "碰撞有聲音"
+  ],
+  "not": [
+    "不是圖形統計 isotype（不是排好的圖示列，是物理堆疊）",
+    "不是資料新聞（不追求精確讀數，追求直覺比較）"
+  ],
+  "native_moves": [
+    {
+      "name": "彈珠落下",
+      "how": "一顆＝一個單位，依資料數量落下堆疊",
+      "fits": [
+        "人口",
+        "預算",
+        "排放量"
+      ]
+    },
+    {
+      "name": "傾倒重分配",
+      "how": "容器傾倒，彈珠流到另一個容器",
+      "fits": [
+        "資源分配",
+        "遷移",
+        "比例改變"
+      ]
+    },
+    {
+      "name": "沙盒擠壓",
+      "how": "板塊或地層互相擠壓、隆起、斷裂",
+      "fits": [
+        "地震",
+        "造山",
+        "侵蝕"
+      ]
+    }
+  ],
+  "camera_vocab": [
+    {
+      "move": "跟著落下",
+      "expresses": "數量在累積",
+      "serves": "累加"
+    },
+    {
+      "move": "拉遠比較",
+      "expresses": "哪一堆比較多",
+      "serves": "比較"
+    },
+    {
+      "move": "推進到斷層",
+      "expresses": "這裡裂開",
+      "serves": "因果"
+    }
+  ],
+  "pitfalls": [
+    {
+      "issue": "用即時物理引擎，每次渲染結果不同",
+      "fix": "physics.js 先固定步長模擬整段、存成位置表，render(t) 只查表"
+    },
+    {
+      "issue": "彈珠太多卡頓",
+      "fix": "單位放大（1 顆＝1000 萬），或超過 3000 顆改用 canvas"
+    },
+    {
+      "issue": "碰撞音效太吵",
+      "fix": "事件表每秒上限 6 個、取能量最大的"
+    }
+  ],
+  "variation": {
+    "structures": [
+      "一個數字一堆",
+      "前後比較兩堆",
+      "倒入→重分配→結論"
+    ],
+    "openings": [
+      "一顆彈珠掉下來",
+      "空容器",
+      "圖例先出現"
+    ],
+    "endings": [
+      "兩堆並排定格",
+      "倒空",
+      "數字砸在堆頂"
+    ]
+  },
+  "assets": {
+    "icon": {
+      "mode": "solid",
+      "stroke": 0,
+      "cap": "round",
+      "color": "primary",
+      "accent": "accent",
+      "source": "Lucide／Tabler"
+    },
+    "photo": {
+      "treatment": "none",
+      "frame": "rounded",
+      "allowed": true,
+      "tones": [
+        "bg",
+        "primary"
+      ]
+    },
+    "illustration": {
+      "recolor": true,
+      "max_colors": 3
+    },
+    "chart": {
+      "axis": "ink-2",
+      "grid": "none",
+      "mark": "bar",
+      "label": "label"
+    },
+    "text": {
+      "label": "plain",
+      "emphasis": "hl",
+      "number": "mono",
+      "quote": "rule"
+    },
+    "avoid": [
+      "3D 圖示",
+      "emoji",
+      "沒有出處的數字"
+    ],
+    "note": "照片只當開場情境"
+  },
+  "detail": {
+    "object": {
+      "surface": "flat",
+      "edge": "clean",
+      "border": "ink",
+      "shadow": "none",
+      "grain": 0
+    },
+    "photo": {
+      "mode": "color",
+      "map": [
+        "bg",
+        "primary"
+      ],
+      "map_mix": 0,
+      "tone": {
+        "contrast": 1.05
+      },
+      "grain": 0,
+      "edge": "rounded",
+      "overlay": "none"
+    },
+    "illustration": {
+      "mode": "palette",
+      "tones": [
+        "primary",
+        "accent",
+        "accent-2"
+      ]
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "lowpoly-water-cycle",
+  "private": true,
+  "description": "edu-motion-studio 範例：低多邊形水循環（3D）",
+  "dependencies": { "gsap": "3.12.5" }
+}

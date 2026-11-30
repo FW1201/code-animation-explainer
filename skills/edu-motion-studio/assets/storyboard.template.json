@@ -1,0 +1,130 @@
+{
+  "_notes": {
+    "narration": "字幕與錨點用字（觀眾看到的字）。送去配音的也是它，除非有 tts。",
+    "tts": "選用。只在讀音檢核發現某詞每一版都唸錯時加：同音同調的替代字，字數必須和 narration 相同（例：手繪→手慧）。字幕仍用 narration。",
+    "check_times": "全片時間（秒），驗收截圖用。",
+    "on_screen.in/out": "這一幕內的時間（秒，從幕開始算）。",
+    "AT": "AT(\"關鍵字\") 全片找第一次出現；AT(\"幕id\", \"關鍵字\") 只在該幕找。改寫旁白後跑 sync_check.py。",
+    "taste_profile": "三旋鈕（1–10）＋design_read，依年級的預設值見 references/taste-profile.md §1；variation_check.py 用 information_density 檢查每幕字數。",
+    "delivery_promise": "這支片承諾交付什麼（teacher_explainer／data_explainer／screen_demo…），提案時鎖定，做不到要停下來問，不可默默降級。",
+    "lighting": "選用。只有 3D／電影感風格要寫（slideshow_risk.py 會檢查）。"
+  },
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "style": "vox-paper",
+  "style_dir": "style/",
+  "direction": "direction-approved.md：B 版面＋A 色票",
+  "delivery_promise": "teacher_explainer",
+  "taste_profile": {
+    "design_read": "國二語文課：安靜、清楚、可信；三個介詞是主角，畫面不搶旁白",
+    "visual_variance": 3,
+    "motion_intensity": 4,
+    "information_density": 3,
+    "palette_discipline": "紙色底、墨色字、一個強調色只給正在講的那個字",
+    "layout_variation": "比較幕用左右分割，定義幕用單一主角置中，兩種交替",
+    "anti_patterns": [
+      "整頁條列",
+      "每幕都淡出淡入"
+    ]
+  },
+  "hero_elements": [
+    "三個介詞字：跟、對、給"
+  ],
+  "scenes": [
+    {
+      "id": "scene-00",
+      "title": "Hook",
+      "role": "引起動機",
+      "task": "問題→解答",
+      "narration": "開場一句話抓住注意力。[pause] 再說這支影片要解決什麼問題。",
+      "tts": "",
+      "visual_intent": "三個介詞並排亮起又暗下，留一個問號",
+      "duration_sec": 14,
+      "transition_in": "none",
+      "hero_state": "三個字並排居中 50%，同樣大小",
+      "shot": "全景 1.06x→1x",
+      "camera": "定場微推，讓畫面一開始就是活的",
+      "composition": "三字橫排居中 50%、問句在下 20%、上方 8% 幕別標籤",
+      "key_motion": "三字同時亮起又同時暗下（M.pop）",
+      "signature": "螢光筆畫過問句裡的「差在哪」",
+      "native_move": "螢光筆劃過",
+      "transition_out": "共享元素：「對」放大成下一幕主角",
+      "check_times": [
+        6,
+        13
+      ],
+      "sfx": [
+        {
+          "at": "AT(\"差在哪\")",
+          "kind": "chime"
+        }
+      ],
+      "on_screen": [
+        {
+          "text": "近義介詞：跟、對、給",
+          "in": 0,
+          "out": 4.5,
+          "kind": "title"
+        },
+        {
+          "text": "差在哪？",
+          "in": 8,
+          "out": 13,
+          "kind": "card"
+        }
+      ],
+      "assets": []
+    },
+    {
+      "id": "scene-01",
+      "title": "第一個概念",
+      "role": "建立概念",
+      "task": "定義",
+      "narration": "用口語短句解釋第一個概念。",
+      "visual_intent": "「對」的箭頭從主語射向對象，唸到關鍵字時出現",
+      "duration_sec": 26,
+      "transition_in": "shared-element",
+      "hero_state": "「對」放大到左側 25%，其他兩字退到右上角 30% 透明",
+      "shot": "中景 1.35x",
+      "camera": "推近，錨點＝箭頭起點",
+      "composition": "主語卡左 25%、對象卡右 70%、箭頭橫跨中線；前景字幕、背景紙紋",
+      "key_motion": "箭頭由主語射向對象（M.draw）",
+      "signature": "紅圈手繪圈起對象",
+      "native_move": "紅筆圈起",
+      "transition_out": "一鏡平移到「給」",
+      "check_times": [
+        28,
+        39
+      ],
+      "sfx": [],
+      "on_screen": [
+        {
+          "text": "主語",
+          "in": 2,
+          "out": 24,
+          "kind": "label"
+        },
+        {
+          "text": "對象",
+          "in": 4,
+          "out": 24,
+          "kind": "label"
+        }
+      ],
+      "assets": [
+        {
+          "kind": "icon",
+          "src": "lucide/arrow-right.svg",
+          "id": "s1-ic-dir"
+        },
+        {
+          "kind": "photo",
+          "src": "assets/classroom.jpg",
+          "alt": "上課情境",
+          "source": "作者拍攝"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "id": "puppet-shadow",
+  "name": "剪紙皮影",
+  "temperature": "大膽·暖",
+  "positioning": "木框裡的背光幕布，彩色半透明的皮影人物用關節演故事",
+  "fits": [
+    "歷史",
+    "典故",
+    "成語故事",
+    "民俗節慶",
+    "古文情境"
+  ],
+  "avoid_for": [
+    "資料",
+    "現代科技工具"
+  ],
+  "benchmarks": [
+    "臺灣皮影戲（高雄皮影戲館）",
+    "Lotte Reiniger《阿基米德王子歷險記》剪影動畫"
+  ],
+  "rationale": "幕布暖黃模擬油燈透光，木框深褐；人物用朱紅、青綠這兩個傳統戲服色，彩度壓低像透光的牛皮。詳見 puppet-style.md。",
+  "color": {
+    "bg": "#3A2418",
+    "surface": "#F3C677",
+    "ink": "#2A1A12",
+    "ink-2": "#6E4B33",
+    "primary": "#B5332E",
+    "accent": "#2F6E5E",
+    "accent-2": "#D98E04",
+    "hl": "#F3C67788",
+    "kicker-ink": "var(--accent-2)"
+  },
+  "color_semantics": {
+    "primary": "主角戲服",
+    "accent": "配角戲服",
+    "accent-2": "道具、燈火",
+    "hl": "燈光"
+  },
+  "type": {
+    "display": {
+      "family": "\"Chiron Sung HK\", \"Noto Serif TC\", serif",
+      "weight": 900
+    },
+    "body": {
+      "family": "\"LXGW WenKai TC\", serif",
+      "weight": 400
+    },
+    "mono": "\"JetBrains Mono\", monospace",
+    "hand": "\"LXGW WenKai TC\", serif",
+    "google": [
+      "Chiron Sung HK:wght@700;900",
+      "Noto Serif TC:wght@900",
+      "LXGW WenKai TC:wght@400;700"
+    ],
+    "scale": {
+      "h1": 100,
+      "h2": 76,
+      "h3": 54,
+      "body": 42,
+      "label": 30,
+      "small": 26,
+      "stat": 160,
+      "breath": 132,
+      "caption": 46
+    },
+    "lh_display": 1.2,
+    "lh_body": 1.5,
+    "ls_display": "0.08em",
+    "ls_body": "0.04em"
+  },
+  "layout": {
+    "safe": 120,
+    "caption_zone": 200,
+    "radius": 0,
+    "stroke": 4,
+    "offset": 0,
+    "tilt": "0deg",
+    "shadow": "none",
+    "tex_opacity": 0.4,
+    "ink_width": 5,
+    "cap_radius": 0,
+    "composition": [
+      "人物站在幕布下緣的地面線上（65–80% 高）",
+      "對話的兩人面對面，左右各占 30%",
+      "字幕放在木框下緣，像戲台字幕"
+    ],
+    "text_on": "surface",
+    "backlight": "86% 92%"
+  },
+  "texture": [
+    "tex-backlight",
+    "tex-paper"
+  ],
+  "components": [
+    "silhouette",
+    "breath",
+    "ground"
+  ],
+  "motion": {
+    "ease": {
+      "enter": "power2.out",
+      "exit": "power2.in",
+      "pop": "back.out(1.4)",
+      "move": "sine.inOut",
+      "draw": "power1.inOut"
+    },
+    "dur": {
+      "enter": 0.8,
+      "exit": 0.6,
+      "pop": 0.5,
+      "move": 1.6,
+      "draw": 1.0,
+      "hold": 0.8
+    },
+    "stagger": 0.15,
+    "idle": "人物整身 ±2° 輕擺；說話者頭部 ±4° 點動（有限次數，結束回正）",
+    "signature": [
+      "關節轉動＋整身平移，不做肢體彎曲",
+      "燈暗→換景→燈亮",
+      "文字像墨跡逐字浮現"
+    ]
+  },
+  "camera": {
+    "establish": 1.0,
+    "max_zoom": 1.3,
+    "budget": "15 秒內 ≤1 次；戲台鏡頭幾乎不動",
+    "moves": [
+      "燈光聚焦代替推近"
+    ]
+  },
+  "transition": {
+    "default": "燈暗換景（亮度 1→0.15→1，約 0.8 秒）",
+    "chapter": "幕布拉起再放下"
+  },
+  "caption": {
+    "bg": "var(--bg)",
+    "ink": "var(--surface)",
+    "kw": "var(--accent-2)",
+    "world": "木框下緣的戲台字幕（幕布色字、深木色底）"
+  },
+  "sound": {
+    "bgm": "scripts/bgm.py --mode qin 五聲音階琴音",
+    "sfx_density": "0–2 個／10 秒",
+    "sfx": [
+      "鑼一聲（開場、轉折）",
+      "木魚"
+    ],
+    "foley": [
+      "鑼",
+      "木魚",
+      "皮影竿碰撞"
+    ],
+    "palette": "五聲音階琴音、鑼鼓"
+  },
+  "do": [
+    "人物元件化（見 puppet-style.md）",
+    "說書聲音、前後留白拉長"
+  ],
+  "dont": [
+    "寫實比例人體",
+    "現代字型",
+    "快節奏剪接"
+  ],
+  "board": "center",
+  "graphic_only": [
+    "accent-2"
+  ],
+  "essence": [
+    "木框裡背光的幕布，暖黃燈光",
+    "彩色半透明、鏤空雕花的皮影人物",
+    "關節轉動＋整身平移，不做肢體彎曲",
+    "燈暗換景"
+  ],
+  "not": [
+    "不是剪紙窗花（不是紅色鏤空平面，是背光的戲台）",
+    "不是水墨（有彩色、有人物關節）"
+  ],
+  "native_moves": [
+    {
+      "name": "燈暗換景",
+      "how": "幕布亮度 1→0.15→1",
+      "fits": [
+        "場景轉換",
+        "時間流逝",
+        "夢境"
+      ]
+    },
+    {
+      "name": "關節表演",
+      "how": "點頭、揮手、彈琴都用關節轉動",
+      "fits": [
+        "人物對話",
+        "古人求學",
+        "節慶動作"
+      ]
+    },
+    {
+      "name": "墨跡浮字",
+      "how": "文字像墨一樣逐字浮現在幕上",
+      "fits": [
+        "成語本文",
+        "詩句",
+        "人物名字"
+      ]
+    }
+  ],
+  "camera_vocab": [
+    {
+      "move": "鎖定戲台",
+      "expresses": "像坐在台下看戲",
+      "serves": "對話、表演"
+    },
+    {
+      "move": "燈光聚焦",
+      "expresses": "這個人物是重點",
+      "serves": "主角出場"
+    },
+    {
+      "move": "幕布拉起放下",
+      "expresses": "章節",
+      "serves": "開場與收場"
+    }
+  ],
+  "pitfalls": [
+    {
+      "issue": "GSAP 動到帶 transform 的 g，人物跑位",
+      "fix": "外層定位、內層給 GSAP"
+    },
+    {
+      "issue": "人物比例寫實",
+      "fix": "皮影比例：頭大、身長、四肢細"
+    },
+    {
+      "issue": "節奏太快",
+      "fix": "說書節奏，前後留白拉長"
+    }
+  ],
+  "variation": {
+    "structures": [
+      "一個典故從頭演到尾",
+      "一問一答：學生問、古人答",
+      "同一個人物的三個人生階段"
+    ],
+    "openings": [
+      "鑼一聲，幕亮",
+      "燭光裡一個人物剪影",
+      "幕上先浮出成語四個字"
+    ],
+    "endings": [
+      "燈暗、幕落",
+      "人物轉身走出幕外",
+      "幕上只留下一句話"
+    ]
+  },
+  "assets": {
+    "icon": {
+      "mode": "solid",
+      "stroke": 1,
+      "cap": "round",
+      "color": "ink",
+      "accent": "primary",
+      "source": "Lucide／Tabler（線條圖示）"
+    },
+    "photo": {
+      "treatment": "silhouette",
+      "frame": "none",
+      "allowed": true
+    },
+    "illustration": {
+      "recolor": true,
+      "max_colors": 3
+    },
+    "chart": {
+      "axis": "ink-2",
+      "grid": "none",
+      "mark": "bar",
+      "label": "label"
+    },
+    "text": {
+      "label": "inscription",
+      "emphasis": "seal",
+      "number": "hand",
+      "quote": "kai"
+    },
+    "avoid": [
+      "emoji",
+      "3D 圖示",
+      "彩色漸層插畫"
+    ],
+    "note": "照片轉成剪影，像投在幕布上"
+  },
+  "detail": {
+    "object": {
+      "surface": "paper",
+      "edge": "torn",
+      "border": "none",
+      "shadow": "none",
+      "grain": 0.1
+    },
+    "photo": {
+      "mode": "silhouette",
+      "map": [
+        "ink",
+        "surface"
+      ],
+      "grain": 0.05,
+      "paper": 0.4,
+      "edge": "none"
+    },
+    "illustration": {
+      "mode": "mono",
+      "tone": "ink"
+    }
+  }
+}

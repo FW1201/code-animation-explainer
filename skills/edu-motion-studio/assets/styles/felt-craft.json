@@ -1,0 +1,322 @@
+{
+  "id": "felt-craft",
+  "name": "毛氈黏土（手作軟體）",
+  "temperature": "安靜·暖",
+  "positioning": "毛氈與黏土質感的圓胖角色：壓扁回彈、呼吸眨眼，像桌上的手作偶戲",
+  "fits": [
+    "國小低年級",
+    "生活課程、情緒教育",
+    "健康教育",
+    "簡單因果故事"
+  ],
+  "avoid_for": [
+    "研究方法",
+    "高中以上數理"
+  ],
+  "benchmarks": [
+    "Wallace & Gromit 的黏土質感",
+    "OpenAI Dots 毛氈小藍帽（yihui-dev 清單）",
+    "果凍骰子軟體模擬（yihui-dev 清單）"
+  ],
+  "rationale": "軟、圓、會回彈的東西讓低年級孩子安心；擠壓與回彈（squash & stretch）本身就能表演情緒與力量。彈簧緩動用閉式解，逐格可重現。",
+  "color": {
+    "bg": "#F6EDE3",
+    "surface": "#FFF8F0",
+    "ink": "#3B2F2A",
+    "ink-2": "#6E5E55",
+    "primary": "#C4553A",
+    "accent": "#2F6FAE",
+    "accent-2": "#4A8446",
+    "hl": "#FFE1A8"
+  },
+  "color_semantics": {
+    "primary": "主角",
+    "accent": "朋友、對照",
+    "accent-2": "自然、正向",
+    "hl": "選取"
+  },
+  "type": {
+    "display": {
+      "family": "\"Huninn\", \"LXGW WenKai TC\", sans-serif",
+      "weight": 400
+    },
+    "body": {
+      "family": "\"LXGW WenKai TC\", serif",
+      "weight": 400
+    },
+    "mono": "\"JetBrains Mono\", monospace",
+    "hand": "\"Iansui\", cursive",
+    "google": [
+      "Huninn",
+      "LXGW WenKai TC:wght@400;700",
+      "Iansui"
+    ],
+    "scale": {
+      "h1": 108,
+      "h2": 80,
+      "h3": 58,
+      "body": 44,
+      "label": 32,
+      "small": 28,
+      "stat": 170,
+      "breath": 132,
+      "caption": 44
+    },
+    "lh_display": 1.25,
+    "lh_body": 1.6,
+    "ls_display": "0.06em",
+    "ls_body": "0.06em"
+  },
+  "layout": {
+    "safe": 110,
+    "caption_zone": 200,
+    "radius": 48,
+    "stroke": 0,
+    "offset": 0,
+    "tilt": "-1deg",
+    "shadow": "0 18px 0 -6px color-mix(in oklab, var(--ink) 18%, transparent)",
+    "tex_opacity": 0.35,
+    "ink_width": 0,
+    "cap_radius": 999,
+    "composition": [
+      "角色站在桌面上（下 25% 是桌面）",
+      "一次最多兩個角色",
+      "道具也是毛氈做的、有縫線"
+    ]
+  },
+  "texture": [
+    "tex-felt"
+  ],
+  "components": [
+    "card",
+    "callout"
+  ],
+  "motion": {
+    "ease": {
+      "enter": "elastic.out(1, 0.5)",
+      "exit": "power2.in",
+      "pop": "elastic.out(1.2, 0.4)",
+      "move": "power2.inOut",
+      "draw": "power1.inOut"
+    },
+    "dur": {
+      "enter": 0.8,
+      "exit": 0.4,
+      "pop": 0.7,
+      "move": 1.0,
+      "draw": 1.0,
+      "hold": 0.8
+    },
+    "stagger": 0.1,
+    "idle": "角色呼吸（scaleY 1→1.03）與眨眼（有限次數）",
+    "signature": [
+      "掉下來壓扁再回彈",
+      "開心時彈跳",
+      "縫線一針一針出現"
+    ]
+  },
+  "camera": {
+    "establish": 1.0,
+    "max_zoom": 1.6,
+    "budget": "15 秒內 ≤2 次",
+    "moves": [
+      "推近到角色表情",
+      "平移到下一個場景"
+    ]
+  },
+  "transition": {
+    "default": "角色走到畫面外、下一幕從另一邊走進來",
+    "chapter": "一塊毛氈布蓋過畫面"
+  },
+  "caption": {
+    "bg": "var(--surface)",
+    "ink": "var(--ink)",
+    "kw": "var(--primary)",
+    "world": "圓角毛氈布字幕條，有虛線縫邊"
+  },
+  "sound": {
+    "bgm": "木琴＋烏克麗麗",
+    "sfx_density": "2–3 個／10 秒",
+    "sfx": [
+      "軟軟的 boing",
+      "布料摩擦",
+      "小鈴鐺"
+    ],
+    "foley": [
+      "軟軟的 boing",
+      "布料摩擦",
+      "小鈴鐺"
+    ],
+    "palette": "木琴＋烏克麗麗"
+  },
+  "do": [
+    "每個動作有壓扁與回彈",
+    "角色有呼吸與眨眼",
+    "道具也是毛氈"
+  ],
+  "dont": [
+    "尖銳線條",
+    "寫實照片",
+    "快速閃爍"
+  ],
+  "board": "center",
+  "essence": [
+    "圓胖、軟、會回彈",
+    "毛氈纖維與縫線",
+    "呼吸眨眼",
+    "桌上偶戲"
+  ],
+  "not": [
+    "不是繪本水彩（不是平面畫，是有厚度的手作物）",
+    "不是扁平幾何（有材質、有軟度）"
+  ],
+  "native_moves": [
+    {
+      "name": "壓扁回彈",
+      "how": "落地時 scaleY 0.7→1.1→1，用閉式彈簧緩動",
+      "fits": [
+        "力與運動",
+        "情緒（洩氣、開心）",
+        "登場"
+      ]
+    },
+    {
+      "name": "縫線出現",
+      "how": "虛線一針一針沿邊縫出來",
+      "fits": [
+        "連結、關係",
+        "步驟",
+        "修補、和好"
+      ]
+    },
+    {
+      "name": "呼吸眨眼",
+      "how": "閒置時呼吸、偶爾眨眼",
+      "fits": [
+        "聽講中",
+        "思考",
+        "等待"
+      ]
+    }
+  ],
+  "camera_vocab": [
+    {
+      "move": "推近到表情",
+      "expresses": "它的感覺",
+      "serves": "情緒"
+    },
+    {
+      "move": "平移到下一景",
+      "expresses": "接下來",
+      "serves": "故事"
+    },
+    {
+      "move": "拉遠看整張桌",
+      "expresses": "大家都在",
+      "serves": "統整"
+    }
+  ],
+  "pitfalls": [
+    {
+      "issue": "elastic 在 seek 時跳格",
+      "fix": "用 gsap 內建 elastic 或 ink 式閉式彈簧，不用物理引擎"
+    },
+    {
+      "issue": "毛氈材質太重看不清字",
+      "fix": "tex_opacity ≤ 0.35，字幕條用 surface 底"
+    },
+    {
+      "issue": "角色太多、孩子不知道看誰",
+      "fix": "一次最多兩個角色"
+    }
+  ],
+  "variation": {
+    "structures": [
+      "一個角色一個問題",
+      "兩個朋友對話",
+      "一天的流程"
+    ],
+    "openings": [
+      "角色從上方掉下來",
+      "桌上空無一物",
+      "一塊布掀開"
+    ],
+    "endings": [
+      "角色揮手",
+      "一起跳一下",
+      "布蓋起來"
+    ]
+  },
+  "assets": {
+    "icon": {
+      "mode": "solid",
+      "stroke": 0,
+      "cap": "round",
+      "color": "primary",
+      "accent": "accent",
+      "source": "Lucide 轉實心、圓角"
+    },
+    "photo": {
+      "treatment": "none",
+      "frame": "polaroid",
+      "allowed": true,
+      "tones": [
+        "bg",
+        "primary"
+      ]
+    },
+    "illustration": {
+      "recolor": true,
+      "max_colors": 4
+    },
+    "chart": {
+      "axis": "ink-2",
+      "grid": "none",
+      "mark": "bar",
+      "label": "label"
+    },
+    "text": {
+      "label": "pill",
+      "emphasis": "circle",
+      "number": "hand",
+      "quote": "card"
+    },
+    "avoid": [
+      "尖角圖示",
+      "emoji",
+      "寫實照片"
+    ],
+    "note": "照片只放在拍立得框裡、柔化"
+  },
+  "detail": {
+    "object": {
+      "surface": "grain",
+      "edge": "clean",
+      "border": "dashed",
+      "shadow": "lift",
+      "grain": 0.08
+    },
+    "photo": {
+      "mode": "color",
+      "map": [
+        "bg",
+        "primary"
+      ],
+      "map_mix": 0,
+      "tone": {
+        "contrast": 0.95
+      },
+      "grain": 0.06,
+      "edge": "soft",
+      "overlay": "none"
+    },
+    "illustration": {
+      "mode": "palette",
+      "tones": [
+        "primary",
+        "accent",
+        "accent-2"
+      ]
+    }
+  }
+}

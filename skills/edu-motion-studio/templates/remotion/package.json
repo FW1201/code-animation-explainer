@@ -1,0 +1,22 @@
+{
+  "name": "edu-motion-studio-remotion",
+  "private": true,
+  "description": "edu-motion-studio 的 Remotion 範本：讀 style_to_remotion.py 產生的 props.json（風格卡 tokens＋分鏡＋字幕）",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "still": "remotion still src/index.ts Explainer out/still.png --props=props.json --frame=60",
+    "render": "remotion render src/index.ts Explainer out/video.mp4 --props=props.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.484",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.484"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}
