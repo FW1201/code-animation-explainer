@@ -37,11 +37,21 @@ python scripts/setup_keys.py gemini
    | 服務 | Host | Header |
    |---|---|---|
    | Gemini（Veo） | `generativelanguage.googleapis.com` | `x-goog-api-key` |
+   | Vertex AI express（`AQ.` 開頭的 key） | `aiplatform.googleapis.com` | `x-goog-api-key` |
    | ElevenLabs | `api.elevenlabs.io` | `xi-api-key` |
 
 **Header 一定要填 `x-goog-api-key`，不要選 `Authorization`、不要加 `Bearer`**：Gemini API 不接受 `Authorization: Bearer <API key>`，會回 `CREDENTIALS_MISSING`。設定頁不能自訂 Header 時，改在 Environment variables 加 `GEMINI_API_KEY=…`（明文、同環境的 session 都讀得到），再開新 session。
 
 3. 存檔後回來說「好了」；Agent 跑 `python scripts/setup_keys.py --check gemini` 驗證（代理會在送出時填上 key，Agent 看不到值）。
+
+## 兩種 Google key 不能混用
+
+| key 開頭 | 從哪裡來 | 送到哪個 Host |
+|---|---|---|
+| `AIza…` | AI Studio（Gemini API） | `generativelanguage.googleapis.com` |
+| `AQ.…` | Google Cloud 的 Vertex AI express mode | `aiplatform.googleapis.com` |
+
+`AQ.` 開頭的 key 送到 Gemini API 會得到 `403 ACCESS_DENIED`。不確定是哪一種，就讓同一筆 Network secret 同時涵蓋兩個 Host，`setup_keys.py --check` 會兩邊都試。
 
 ## 常見錯誤（精靈與 `--check` 會自動翻譯）
 

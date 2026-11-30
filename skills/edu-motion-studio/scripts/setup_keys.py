@@ -100,10 +100,18 @@ def main():
         for sid in targets:
             v, where = keys.get(SERVICES[sid]['env'], with_source=True)
             if not v and sid == 'gemini':   # 雲端環境：key 由代理注入，看不到值但可以測
-                ok, msg, _ = keys.gemini_models(None)
-                if 'CREDENTIALS_MISSING' not in msg and 'unregistered' not in msg:
-                    bad += not ok
-                    print(f'{"✓" if ok else "✗"} {SERVICES[sid]["name"]}（雲端環境 Network secret）：{msg}')
+                shown = False
+                for label, fn in (('Gemini API', keys.gemini_models), ('Vertex express', keys.vertex_express)):
+                    ok, msg, _ = fn(None)
+                    if 'CREDENTIALS_MISSING' in msg or 'unregistered' in msg:
+                        continue
+                    shown = True
+                    print(f'{"✓" if ok else "✗"} {label}（雲端環境 Network secret）：{msg}')
+                    if ok:
+                        break
+                else:
+                    bad += shown
+                if shown:
                     continue
             if not v:
                 print(f'－ {SERVICES[sid]["name"]}：沒有設定（python setup_keys.py {sid}）')
